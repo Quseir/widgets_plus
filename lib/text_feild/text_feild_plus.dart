@@ -8,7 +8,7 @@ class TextFeildPlus extends StatelessWidget {
   */
 
   TextFeildPlus({
-    Key? key,
+    super.key,
     required this.hintText,
     this.labelText,
     this.iconData,
@@ -31,7 +31,7 @@ class TextFeildPlus extends StatelessWidget {
     this.labelSize,
     this.suffixIconEnable = true,
     this.labelEnable = true,
-  }) : super(key: key);
+  });
 
   final Color? fillColor;
 
