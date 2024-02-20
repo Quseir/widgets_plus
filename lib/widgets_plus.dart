@@ -1,1 +1,1 @@
-export './buttons_widgets/buttons_default.dart';
+export 'buttons/buttons_default.dart';
