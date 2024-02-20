@@ -2,12 +2,12 @@ import '../colors/beero_colors.dart';
 
 import 'package:flutter/material.dart';
 
-class TextFeildWidget extends StatelessWidget {
+class TextFeildPlus extends StatelessWidget {
   /*
 
   */
 
-  TextFeildWidget({
+  TextFeildPlus({
     Key? key,
     required this.hintText,
     this.labelText,
