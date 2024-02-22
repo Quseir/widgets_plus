@@ -136,7 +136,7 @@ class TextFeildPlus extends StatelessWidget {
             ? Container(
                 margin: const EdgeInsets.symmetric(horizontal: 9),
                 child: Text(
-                  labelText ?? 'ssssssssss',
+                  labelText ?? 'x',
                   style: const TextStyle(fontSize: 22),
                 ),
               )
