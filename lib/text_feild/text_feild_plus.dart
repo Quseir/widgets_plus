@@ -62,17 +62,17 @@ class TextFeildPlus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      onFieldSubmitted: onFieldSubmitted,
-      keyboardType: keyboardType,
-      onChanged: onChanged,
-      onEditingComplete: onEditingComplete,
-      maxLines: maxLines ?? 1,
-      minLines: minLines ?? 1,
+      // onFieldSubmitted: onFieldSubmitted,
+      // keyboardType: keyboardType,
+      // onChanged: onChanged,
+      // onEditingComplete: onEditingComplete,
+      maxLines: 1,
+      minLines: 1,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
       */
-      validator: valid,
+      validator: (value) {},
       /*
         @controller
       */
@@ -80,83 +80,84 @@ class TextFeildPlus extends StatelessWidget {
       /*
         @obscureText
       */
-      obscureText: obscureText == null || obscureText == true ? false : true,
-      initialValue: initialValues,
+      // obscureText: obscureText == null || obscureText == true ? false : true,
+      // initialValue: initialValues,
       autofocus: false,
       decoration: InputDecoration(
         filled: true,
-        fillColor: fillColor ?? BeeroColor.grey1,
+        fillColor: Colors.white10,
 
         /*
-        @hintText
-        */
-        hintText: hintText,
+          @hintText
+          */
+        hintText: 'Enter Your Name',
         // hint Text Style
-        hintStyle: Theme.of(context).textTheme.displaySmall,
+        hintStyle: const TextStyle(
+            fontSize: 20.0,
+            color: Color(0xff9c9c9c),
+            fontWeight: FontWeight.normal),
+        hintTextDirection: TextDirection.ltr,
+
         // focus Border
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(15),
           borderSide: const BorderSide(
-            color: BeeroColor.blue,
+            color: Colors.blue,
             width: 1.5,
           ),
         ),
         //End focus Border
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(25),
-          borderSide: BorderSide(
-            color: enabledBorderColor ?? BeeroColor.grey3,
+          borderRadius: BorderRadius.circular(15),
+          borderSide: const BorderSide(
+            color: Color(0xffe1e3e1),
             width: 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(25),
-          borderSide: const BorderSide(color: BeeroColor.pink, width: 1),
+          borderSide: const BorderSide(color: Colors.pink, width: 1),
         ),
-        errorStyle: const TextStyle(fontSize: 16, color: BeeroColor.pink),
+        errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(25),
-          borderSide: const BorderSide(color: BeeroColor.pink, width: 1.5),
+          borderSide: const BorderSide(color: Colors.pink, width: 1.5),
         ),
-        // helperText: '',
-        // helperStyle: TextStyle(fontSize: 16, color: BeeroColor.green),
+        helperText: '',
+        helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
         // floating Label Behavior
         floatingLabelBehavior: FloatingLabelBehavior.always,
         // content Padding
-        contentPadding: EdgeInsets.symmetric(
-            vertical: vertical ?? 16, horizontal: horizontal ?? 20),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
         // label
         label: labelEnable == true
             ? Container(
                 margin: const EdgeInsets.symmetric(horizontal: 9),
                 child: Text(
-                  labelText!,
-                  style: TextStyle(fontSize: labelSize ?? 22),
+                  labelText ?? 'ssssssssss',
+                  style: const TextStyle(fontSize: 22),
                 ),
-                // child: Text(
-                //   labelText,
-                //   style: Theme.of(context).textTheme.displayMedium,
-                // ),
               )
             : null,
         suffixIcon: suffixIconEnable == true
             ? InkWell(
-                onTap: onTapIcon,
-                child: Icon(
-                  iconData,
-                  color: BeeroColor.grey4,
+                onTap: () {},
+                child: const Icon(
+                  Icons.person_outline,
+                  color: Color(0xff5f6368),
                 ),
               )
             : null,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
         ),
-        // labelStyle: const TextStyle(
-        //   color: BeeroColor.grey5,
-        //   fontSize: 22,
-        //   fontWeight: FontWeight.bold,
-        // ),
+        labelStyle: const TextStyle(
+          color: Color(0xff5f6368),
+          fontSize: 22,
+          fontWeight: FontWeight.normal,
+        ),
       ),
     );
   }
