@@ -147,15 +147,19 @@ class TextFeildPlus extends StatelessWidget {
             ? ClipOval(
                 child: Material(
                   color: Colors.blue, // Button color
-                  child: InkWell(
-                    splashColor: Colors.red, // Splash color
-                    onTap: () {},
-                    child: const SizedBox(
-                        width: 35,
-                        height: 34,
-                        child: Icon(
-                          Icons.person_outline,
-                        )),
+                  child: SizedBox(
+                    width: 35,
+                    height: 34,
+                    child: InkWell(
+                      splashColor: Colors.red, // Splash color
+                      onTap: () {},
+                      child: const SizedBox(
+                          width: 35,
+                          height: 34,
+                          child: Icon(
+                            Icons.person_outline,
+                          )),
+                    ),
                   ),
                 ),
               )
