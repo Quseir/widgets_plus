@@ -47,8 +47,8 @@ class TextFeildPlus extends StatelessWidget {
   final double? horizontal;
   final bool? suffixIconEnable;
   final bool? labelEnable;
-  final int? minLines;
-  final int? maxLines;
+  final int minLines;
+  final int maxLines;
   final TextEditingController? myController;
   final String? Function(String?) validator;
   final Color? enabledBorderColor;
@@ -68,8 +68,8 @@ class TextFeildPlus extends StatelessWidget {
       keyboardType: keyboardType,
       // onChanged: onChanged,
       // onEditingComplete: onEditingComplete,
-      maxLines: maxLines,
-      minLines: minLines,
+      maxLines: 1,
+      minLines: 1,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
