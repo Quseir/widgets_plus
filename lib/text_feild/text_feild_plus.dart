@@ -151,8 +151,8 @@ class TextFeildPlus extends StatelessWidget {
                     splashColor: Colors.red, // Splash color
                     onTap: () {},
                     child: const SizedBox(
-                        width: 56,
-                        height: 56,
+                        width: 35,
+                        height: 34,
                         child: Icon(
                           Icons.person_outline,
                         )),
