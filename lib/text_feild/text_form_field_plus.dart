@@ -2,19 +2,19 @@ import '../colors/beero_colors.dart';
 
 import 'package:flutter/material.dart';
 
-class TextFeildPlus extends StatelessWidget {
+class TextFormFieldPlus extends StatelessWidget {
   /*
 
   */
 
-  TextFeildPlus({
+  TextFormFieldPlus({
     super.key,
     required this.hintText,
     this.labelText,
     this.iconData,
     required this.myController,
     required this.validator,
-    this.obscureText,
+    this.obscureText = false,
     this.initialValues,
     this.keyboardType = TextInputType.text,
     this.onTapIcon,
@@ -31,15 +31,20 @@ class TextFeildPlus extends StatelessWidget {
     this.labelSize,
     this.suffixIconEnable = true,
     this.labelEnable = true,
+    this.suffixIconDefault = Icons.visibility_off_outlined,
+    this.suffixIconOther = Icons.remove_red_eye_outlined,
   });
 
   final Color? fillColor;
+
+  IconData? suffixIconDefault;
+  IconData? suffixIconOther;
 
   final String hintText;
   final String? labelText;
   final double? labelSize;
   final IconData? iconData;
-  final bool? obscureText;
+  bool? obscureText;
   final String? initialValues;
 
   final double? borderRadius;
@@ -82,11 +87,12 @@ class TextFeildPlus extends StatelessWidget {
       /*
         @obscureText
       */
-      // obscureText: obscureText == null || obscureText == true ? false : true,
+      obscureText: obscureText == null || obscureText == true ? true : false,
       initialValue: initialValues,
       autofocus: false,
       decoration: InputDecoration(
         filled: true,
+        // fill color
         fillColor: Colors.white10,
 
         /*
@@ -144,22 +150,20 @@ class TextFeildPlus extends StatelessWidget {
               )
             : null,
         suffixIcon: suffixIconEnable == true
-            ? ClipOval(
-                child: Material(
-                  color: Colors.blue, // Button color
-                  child: SizedBox(
-                    width: 35,
-                    height: 34,
-                    child: InkWell(
-                      splashColor: Colors.red, // Splash color
-                      onTap: () {},
-                      child: const SizedBox(
-                          width: 35,
-                          height: 34,
-                          child: Icon(
-                            Icons.person_outline,
-                          )),
-                    ),
+            ? Padding(
+                padding: const EdgeInsets.all(5),
+                child: CircleAvatar(
+                  backgroundColor: Colors.white10,
+                  // radius: 12,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    icon: Icon(suffixIconDefault ?? Icons.person_outlined),
+                    color: const Color(0xff5f6368),
+                    onPressed: () {
+                      suffixIconDefault = suffixIconOther;
+                      obscureText = true;
+                      print(1);
+                    },
                   ),
                 ),
               )
