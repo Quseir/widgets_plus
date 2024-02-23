@@ -68,8 +68,8 @@ class TextFeildPlus extends StatelessWidget {
       keyboardType: keyboardType,
       // onChanged: onChanged,
       // onEditingComplete: onEditingComplete,
-      maxLines: 1,
-      minLines: 1,
+      maxLines: maxLines,
+      minLines: minLines,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
