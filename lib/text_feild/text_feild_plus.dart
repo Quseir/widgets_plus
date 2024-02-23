@@ -16,15 +16,15 @@ class TextFeildPlus extends StatelessWidget {
     required this.validator,
     this.obscureText,
     this.initialValues,
-    this.keyboardType,
-    this.maxLines,
+    this.keyboardType = TextInputType.text,
     this.onTapIcon,
     this.enabledBorderColor,
     this.onChanged,
     this.onEditingComplete,
     this.onFieldSubmitted,
     this.fillColor,
-    this.minLines,
+    this.minLines = 1,
+    this.maxLines = 1,
     this.borderRadius,
     this.vertical,
     this.horizontal,
@@ -59,17 +59,17 @@ class TextFeildPlus extends StatelessWidget {
   void Function(String)? onChanged;
   final void Function(String)? onFieldSubmitted;
 
-  final double bRadius = 25.0;
+  final double bRadius = 5.0;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       // onFieldSubmitted: onFieldSubmitted,
-      // keyboardType: keyboardType,
+      keyboardType: keyboardType,
       // onChanged: onChanged,
       // onEditingComplete: onEditingComplete,
-      maxLines: 1,
-      minLines: 1,
+      maxLines: maxLines,
+      minLines: minLines,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
@@ -83,7 +83,7 @@ class TextFeildPlus extends StatelessWidget {
         @obscureText
       */
       // obscureText: obscureText == null || obscureText == true ? false : true,
-      // initialValue: initialValues,
+      initialValue: initialValues,
       autofocus: false,
       decoration: InputDecoration(
         filled: true,
