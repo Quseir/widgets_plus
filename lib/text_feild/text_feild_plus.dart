@@ -13,7 +13,7 @@ class TextFeildPlus extends StatelessWidget {
     this.labelText,
     this.iconData,
     required this.myController,
-    required this.valid,
+    required this.validator,
     this.obscureText,
     this.initialValues,
     this.keyboardType,
@@ -50,7 +50,7 @@ class TextFeildPlus extends StatelessWidget {
   final int? minLines;
   final int? maxLines;
   final TextEditingController? myController;
-  final String? Function(String?) valid;
+  final String? Function(String?) validator;
   final Color? enabledBorderColor;
   final TextInputType? keyboardType;
 
@@ -58,6 +58,8 @@ class TextFeildPlus extends StatelessWidget {
   final void Function()? onEditingComplete;
   void Function(String)? onChanged;
   final void Function(String)? onFieldSubmitted;
+
+  final double bRadius = 25.0;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +74,7 @@ class TextFeildPlus extends StatelessWidget {
       /*
         @validator
       */
-      validator: (value) {},
+      validator: validator,
       /*
         @controller
       */
@@ -90,7 +92,7 @@ class TextFeildPlus extends StatelessWidget {
         /*
           @hintText
           */
-        hintText: 'Enter Your Name',
+        hintText: hintText,
         // hint Text Style
         hintStyle: const TextStyle(
             fontSize: 20.0,
@@ -100,7 +102,7 @@ class TextFeildPlus extends StatelessWidget {
 
         // focus Border
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(borderRadius ?? 25),
           borderSide: const BorderSide(
             color: Colors.blue,
             width: 1.5,
@@ -109,19 +111,19 @@ class TextFeildPlus extends StatelessWidget {
         //End focus Border
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
           borderSide: const BorderSide(
             color: Color(0xffe1e3e1),
             width: 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
           borderSide: const BorderSide(color: Colors.pink, width: 1),
         ),
         errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
           borderSide: const BorderSide(color: Colors.pink, width: 1.5),
         ),
         helperText: '',
@@ -136,7 +138,7 @@ class TextFeildPlus extends StatelessWidget {
             ? Container(
                 margin: const EdgeInsets.symmetric(horizontal: 9),
                 child: Text(
-                  labelText ?? 'x',
+                  labelText ?? '',
                   style: const TextStyle(fontSize: 22),
                 ),
               )
@@ -151,7 +153,7 @@ class TextFeildPlus extends StatelessWidget {
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
         ),
         labelStyle: const TextStyle(
           color: Color(0xff5f6368),
