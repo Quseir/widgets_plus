@@ -2,11 +2,7 @@ import '../colors/beero_colors.dart';
 
 import 'package:flutter/material.dart';
 
-class TextFormFieldPlus extends StatelessWidget {
-  /*
-
-  */
-
+class TextFormFieldPlus extends StatefulWidget {
   TextFormFieldPlus({
     super.key,
     required this.hintText,
@@ -37,8 +33,8 @@ class TextFormFieldPlus extends StatelessWidget {
 
   final Color? fillColor;
 
-  IconData? suffixIconDefault;
-  IconData? suffixIconOther;
+  final IconData suffixIconDefault;
+  final IconData suffixIconOther;
 
   final String hintText;
   final String? labelText;
@@ -67,28 +63,40 @@ class TextFormFieldPlus extends StatelessWidget {
   final double bRadius = 5.0;
 
   @override
+  State<TextFormFieldPlus> createState() => _text_form_field_plusState();
+}
+
+class _text_form_field_plusState extends State<TextFormFieldPlus> {
+  // suffix Icon Status
+  bool suffixIconStatus = true;
+
+  late IconData? iconChange = widget.suffixIconDefault;
+
+  @override
   Widget build(BuildContext context) {
     return TextFormField(
       // onFieldSubmitted: onFieldSubmitted,
-      keyboardType: keyboardType,
+      keyboardType: widget.keyboardType,
       // onChanged: onChanged,
       // onEditingComplete: onEditingComplete,
-      maxLines: maxLines,
-      minLines: minLines,
+      maxLines: widget.maxLines,
+      minLines: widget.minLines,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
       */
-      validator: validator,
+      validator: widget.validator,
       /*
         @controller
       */
-      controller: myController,
+      controller: widget.myController,
       /*
         @obscureText
       */
-      obscureText: obscureText == null || obscureText == true ? true : false,
-      initialValue: initialValues,
+      obscureText: widget.obscureText == null || widget.obscureText == true
+          ? true
+          : false,
+      initialValue: widget.initialValues,
       autofocus: false,
       decoration: InputDecoration(
         filled: true,
@@ -98,7 +106,7 @@ class TextFormFieldPlus extends StatelessWidget {
         /*
           @hintText
           */
-        hintText: hintText,
+        hintText: widget.hintText,
         // hint Text Style
         hintStyle: const TextStyle(
             fontSize: 20.0,
@@ -108,7 +116,7 @@ class TextFormFieldPlus extends StatelessWidget {
 
         // focus Border
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? 25),
+          borderRadius: BorderRadius.circular(widget.borderRadius ?? 25),
           borderSide: const BorderSide(
             color: Colors.blue,
             width: 1.5,
@@ -117,19 +125,22 @@ class TextFormFieldPlus extends StatelessWidget {
         //End focus Border
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
+          borderRadius:
+              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
           borderSide: const BorderSide(
             color: Color(0xffe1e3e1),
             width: 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
+          borderRadius:
+              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
           borderSide: const BorderSide(color: Colors.pink, width: 1),
         ),
         errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
+          borderRadius:
+              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
           borderSide: const BorderSide(color: Colors.pink, width: 1.5),
         ),
         helperText: '',
@@ -140,16 +151,16 @@ class TextFormFieldPlus extends StatelessWidget {
         contentPadding:
             const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
         // label
-        label: labelEnable == true
+        label: widget.labelEnable == true
             ? Container(
                 margin: const EdgeInsets.symmetric(horizontal: 9),
                 child: Text(
-                  labelText ?? '',
+                  widget.labelText ?? '',
                   style: const TextStyle(fontSize: 22),
                 ),
               )
             : null,
-        suffixIcon: suffixIconEnable == true
+        suffixIcon: widget.suffixIconEnable == true
             ? Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
@@ -157,19 +168,30 @@ class TextFormFieldPlus extends StatelessWidget {
                   // radius: 12,
                   child: IconButton(
                     padding: EdgeInsets.zero,
-                    icon: Icon(suffixIconDefault ?? Icons.person_outlined),
+                    icon: Icon(iconChange ?? widget.suffixIconDefault),
                     color: const Color(0xff5f6368),
                     onPressed: () {
-                      suffixIconDefault = suffixIconOther;
-                      obscureText = true;
-                      print(1);
+                      setState(() {
+                        iconChange = (iconChange == widget.suffixIconDefault)
+                            ? widget.suffixIconOther
+                            : widget.suffixIconDefault;
+
+                        suffixIconStatus =
+                            (suffixIconStatus == true) ? false : true;
+
+                        widget.obscureText =
+                            (suffixIconStatus == true) ? false : true;
+
+                        print(suffixIconStatus);
+                      });
                     },
                   ),
                 ),
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? bRadius),
+          borderRadius:
+              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
         ),
         labelStyle: const TextStyle(
           color: Color(0xff5f6368),
