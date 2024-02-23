@@ -144,11 +144,19 @@ class TextFeildPlus extends StatelessWidget {
               )
             : null,
         suffixIcon: suffixIconEnable == true
-            ? InkWell(
-                onTap: () {},
-                child: const Icon(
-                  Icons.person_outline,
-                  color: Color(0xff5f6368),
+            ? ClipOval(
+                child: Material(
+                  color: Colors.blue, // Button color
+                  child: InkWell(
+                    splashColor: Colors.red, // Splash color
+                    onTap: () {},
+                    child: const SizedBox(
+                        width: 56,
+                        height: 56,
+                        child: Icon(
+                          Icons.person_outline,
+                        )),
+                  ),
                 ),
               )
             : null,
