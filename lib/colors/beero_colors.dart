@@ -15,6 +15,15 @@ class BeeroColor {
   static const Color red = Color(0xffEA4335);
   static const Color pink = Color(0xffCD3292);
 
+  static const Color blueGoogle = Color(0xff1a73e8);
+  static const Color blueGoogle1 = Color(0xff1967d2);
+  static const Color blueGoogle2 = Color(0xff174fa8);
+  static const Color greenGoogle = Color(0xff34a853);
+  static const Color yellowGoogle = Color(0xfffcbc03);
+  static const Color yellowGoogle1 = Color(0xfff19800);
+  static const Color yellowGoogle2 = Color(0xffea8700);
+  static const Color redGoogle = Color(0xffe84335);
+
   static const Color mapsYellow = Color(0xffd1bfab);
   static const Color mapsBlue = Color(0xff25aae2);
   static const Color mapsGreen = Color(0xff8ec63f);
