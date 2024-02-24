@@ -39,8 +39,7 @@ class ElevatedButtonPlus extends StatelessWidget {
         child: Text(
           text,
           style: const TextStyle(
-            color: Color(0xffffffff),
-          ),
+              color: Color(0xffffffff), fontWeight: FontWeight.bold),
         ),
       ),
     );
