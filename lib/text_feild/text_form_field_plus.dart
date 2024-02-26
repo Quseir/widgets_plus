@@ -29,6 +29,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.labelEnable = true,
     this.suffixIconDefault = Icons.visibility_off_outlined,
     this.suffixIconOther = Icons.remove_red_eye_outlined,
+    this.enabledBorderWidth,
   });
 
   final Color? fillColor;
@@ -52,7 +53,10 @@ class TextFormFieldPlus extends StatefulWidget {
   final int maxLines;
   final TextEditingController? myController;
   final String? Function(String?) validator;
+  //
+  final double? enabledBorderWidth;
   final Color? enabledBorderColor;
+  //
   final TextInputType? keyboardType;
 
   final void Function()? onTapIcon;
@@ -101,7 +105,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
       decoration: InputDecoration(
         filled: true,
         // fill color
-        fillColor: Colors.white10,
+        fillColor: widget.fillColor ?? Colors.white10,
 
         /*
           @hintText
@@ -127,9 +131,9 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         enabledBorder: OutlineInputBorder(
           borderRadius:
               BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-          borderSide: const BorderSide(
-            color: Color(0xffe1e3e1),
-            width: 1,
+          borderSide: BorderSide(
+            color: widget.enabledBorderColor ?? const Color(0xffe1e3e1),
+            width: widget.enabledBorderWidth ?? 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
@@ -181,14 +185,21 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
 
                         widget.obscureText =
                             (suffixIconStatus == true) ? false : true;
-
-                        print(suffixIconStatus);
                       });
                     },
                   ),
                 ),
               )
-            : null,
+            : Padding(
+                padding: const EdgeInsets.all(5),
+                child: CircleAvatar(
+                    backgroundColor: Colors.white10,
+                    // radius: 12,
+                    child: Icon(
+                      iconChange ?? widget.suffixIconDefault,
+                      color: const Color(0xff5f6368),
+                    )),
+              ),
         border: OutlineInputBorder(
           borderRadius:
               BorderRadius.circular(widget.borderRadius ?? widget.bRadius),

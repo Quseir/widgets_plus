@@ -1,6 +1,5 @@
+import 'package:widgets_plus/colors/beero_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../colors/beero_colors.dart';
 
 class ElevatedButtonPlus extends StatelessWidget {
   ElevatedButtonPlus({
@@ -12,6 +11,8 @@ class ElevatedButtonPlus extends StatelessWidget {
     this.borderRadius,
     required this.text,
     required this.onPressed,
+    this.widthRatio,
+    this.heightRatio,
   });
 
   final double? width;
@@ -24,10 +25,21 @@ class ElevatedButtonPlus extends StatelessWidget {
   final String text;
   void Function()? onPressed;
 
+  double? widthRatio;
+  final double? heightRatio;
+
   @override
   Widget build(BuildContext context) {
+    double mediaQueryWidth = MediaQuery.of(context).size.width;
+    // double mediaQueryHeight = MediaQuery.of(context).size.height;
+
     return SizedBox(
-      // width: 300,
+      width: widthRatio! == 0
+          ? null
+          : widthRatio! > 0
+              ? mediaQueryWidth * widthRatio!
+              : double.infinity,
+      height: MediaQuery.of(context).size.height * 0.06,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
@@ -39,7 +51,7 @@ class ElevatedButtonPlus extends StatelessWidget {
         child: Text(
           text,
           style: const TextStyle(
-              color: Color(0xffffffff), fontWeight: FontWeight.bold),
+              color: Color(0xffffffff), fontWeight: FontWeight.w800),
         ),
       ),
     );
