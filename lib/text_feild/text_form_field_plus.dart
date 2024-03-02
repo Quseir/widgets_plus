@@ -152,8 +152,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // floating Label Behavior
         floatingLabelBehavior: FloatingLabelBehavior.always,
         // content Padding
-        contentPadding:
-            const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
+        // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
         // label
         label: widget.labelEnable == true
             ? Container(
