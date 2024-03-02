@@ -30,6 +30,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.suffixIconDefault = Icons.visibility_off_outlined,
     this.suffixIconOther = Icons.remove_red_eye_outlined,
     this.enabledBorderWidth,
+    this.helperText,
   });
 
   final Color? fillColor;
@@ -58,6 +59,8 @@ class TextFormFieldPlus extends StatefulWidget {
   final Color? enabledBorderColor;
   //
   final TextInputType? keyboardType;
+
+  final String? helperText;
 
   final void Function()? onTapIcon;
   final void Function()? onEditingComplete;
@@ -147,7 +150,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
               BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
           borderSide: const BorderSide(color: Colors.pink, width: 1.5),
         ),
-        helperText: '',
+        helperText: widget.helperText,
         helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
         // floating Label Behavior
         floatingLabelBehavior: FloatingLabelBehavior.always,
