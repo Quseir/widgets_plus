@@ -119,7 +119,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             fontSize: 20.0,
             color: Color(0xff9c9c9c),
             fontWeight: FontWeight.normal),
-        hintTextDirection: TextDirection.ltr,
+        // hintTextDirection: TextDirection.ltr,
 
         // focus Border
         focusedBorder: OutlineInputBorder(
