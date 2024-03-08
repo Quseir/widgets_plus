@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class Otp extends StatefulWidget {
-  Otp({
+class OtpPlus extends StatefulWidget {
+  OtpPlus({
     super.key,
     this.hintText,
     this.maxLength,
@@ -32,10 +32,10 @@ class Otp extends StatefulWidget {
   final dynamic screen;
 
   @override
-  State<Otp> createState() => _OtpState();
+  State<OtpPlus> createState() => _OtpState();
 }
 
-class _OtpState extends State<Otp> {
+class _OtpState extends State<OtpPlus> {
   CodeStatus? codeStatus;
 
   @override
