@@ -14,7 +14,7 @@ class WidgetsPlus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // theme: Themes.light,
+      theme: Themes.light,
       darkTheme: Themes.dark,
       themeMode: ThemeMode.light,
     );
