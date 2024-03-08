@@ -115,43 +115,43 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
           */
         hintText: widget.hintText,
         // hint Text Style
-        hintStyle: const TextStyle(
-            fontSize: 20.0,
-            color: Color(0xff9c9c9c),
-            fontWeight: FontWeight.normal),
+        // hintStyle: const TextStyle(
+        //     fontSize: 20.0,
+        //     color: Color(0xff9c9c9c),
+        //     fontWeight: FontWeight.normal),
         // hintTextDirection: TextDirection.ltr,
 
         // focus Border
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(widget.borderRadius ?? 25),
-          borderSide: const BorderSide(
-            color: Colors.blue,
-            width: 1.5,
-          ),
-        ),
+        // focusedBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(widget.borderRadius ?? 25),
+        //   borderSide: const BorderSide(
+        //     color: Colors.blue,
+        //     width: 1.5,
+        //   ),
+        // ),
         //End focus Border
 
-        enabledBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-          borderSide: BorderSide(
-            color: widget.enabledBorderColor ?? const Color(0xffe1e3e1),
-            width: widget.enabledBorderWidth ?? 1,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-          borderSide: const BorderSide(color: Colors.pink, width: 1),
-        ),
-        errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-          borderSide: const BorderSide(color: Colors.pink, width: 1.5),
-        ),
+        // enabledBorder: OutlineInputBorder(
+        //   borderRadius:
+        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
+        //   borderSide: BorderSide(
+        //     color: widget.enabledBorderColor ?? const Color(0xffe1e3e1),
+        //     width: widget.enabledBorderWidth ?? 1,
+        //   ),
+        // ),
+        // errorBorder: OutlineInputBorder(
+        //   borderRadius:
+        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
+        //   borderSide: const BorderSide(color: Colors.pink, width: 1),
+        // ),
+        // errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
+        // focusedErrorBorder: OutlineInputBorder(
+        //   borderRadius:
+        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
+        //   borderSide: const BorderSide(color: Colors.pink, width: 1.5),
+        // ),
         helperText: widget.helperText,
-        helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
+        // helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
         // floating Label Behavior
         floatingLabelBehavior: FloatingLabelBehavior.always,
         // content Padding
@@ -202,15 +202,15 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
                       color: const Color(0xff5f6368),
                     )),
               ),
-        border: OutlineInputBorder(
-          borderRadius:
-              BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-        ),
-        labelStyle: const TextStyle(
-          color: Color(0xff5f6368),
-          fontSize: 22,
-          fontWeight: FontWeight.normal,
-        ),
+        // border: OutlineInputBorder(
+        //   borderRadius:
+        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
+        // ),
+        // labelStyle: const TextStyle(
+        //   color: Color(0xff5f6368),
+        //   fontSize: 22,
+        //   fontWeight: FontWeight.normal,
+        // ),
       ),
     );
   }
