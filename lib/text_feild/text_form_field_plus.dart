@@ -33,6 +33,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.suffixIconOther = Icons.remove_red_eye_outlined,
     this.enabledBorderWidth,
     this.helperText,
+    this.filled,
   });
 
   final Color? fillColor;
@@ -52,6 +53,7 @@ class TextFormFieldPlus extends StatefulWidget {
   final double? horizontal;
   final bool? suffixIconEnable;
   final bool? labelEnable;
+  final bool? filled;
   final int minLines;
   final int maxLines;
   final TextEditingController? myController;
@@ -109,7 +111,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
       autofocus: false,
       decoration: InputDecoration(
         // fill
-        filled: true,
+        filled: widget.filled ?? false,
         // fill color
         fillColor: widget.fillColor ?? ColorsThemes.veryLightWhite,
         //
@@ -127,7 +129,16 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
 
         //
-
+        // label
+        label: widget.labelEnable == true
+            ? Container(
+                margin: const EdgeInsets.symmetric(horizontal: 9),
+                child: Text(
+                  widget.labelText ?? '',
+                  style: const TextStyle(fontSize: 22),
+                ),
+              )
+            : null,
         suffixIcon: widget.suffixIconEnable == true
             ? Padding(
                 padding: const EdgeInsets.all(5),
