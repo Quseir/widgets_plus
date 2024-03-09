@@ -1,3 +1,5 @@
+import 'package:widgets_plus/themes/colors.themes.dart';
+
 import '../colors/beero_colors.dart';
 
 import 'package:flutter/material.dart';
@@ -114,68 +116,35 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
           @hintText
           */
         hintText: widget.hintText,
-        // hint Text Style
-        // hintStyle: const TextStyle(
-        //     fontSize: 20.0,
-        //     color: Color(0xff9c9c9c),
-        //     fontWeight: FontWeight.normal),
-        // hintTextDirection: TextDirection.ltr,
 
-        // focus Border
-        // focusedBorder: OutlineInputBorder(
-        //   borderRadius: BorderRadius.circular(widget.borderRadius ?? 25),
-        //   borderSide: const BorderSide(
-        //     color: Colors.blue,
-        //     width: 1.5,
-        //   ),
-        // ),
-        //End focus Border
-
-        // enabledBorder: OutlineInputBorder(
-        //   borderRadius:
-        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-        //   borderSide: BorderSide(
-        //     color: widget.enabledBorderColor ?? const Color(0xffe1e3e1),
-        //     width: widget.enabledBorderWidth ?? 1,
-        //   ),
-        // ),
-        // errorBorder: OutlineInputBorder(
-        //   borderRadius:
-        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-        //   borderSide: const BorderSide(color: Colors.pink, width: 1),
-        // ),
-        // errorStyle: const TextStyle(fontSize: 16, color: Colors.pink),
-        // focusedErrorBorder: OutlineInputBorder(
-        //   borderRadius:
-        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-        //   borderSide: const BorderSide(color: Colors.pink, width: 1.5),
-        // ),
         helperText: widget.helperText,
         // helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
         // floating Label Behavior
         floatingLabelBehavior: FloatingLabelBehavior.always,
         // content Padding
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
+
+        //
         // label
-        label: widget.labelEnable == true
-            ? Container(
-                margin: const EdgeInsets.symmetric(horizontal: 9),
-                child: Text(
-                  widget.labelText ?? '',
-                  style: const TextStyle(fontSize: 22),
-                ),
-              )
-            : null,
+        // label: widget.labelEnable == true
+        //     ? Container(
+        //         margin: const EdgeInsets.symmetric(horizontal: 9),
+        //         child: Text(
+        //           widget.labelText ?? '',
+        //           style: const TextStyle(fontSize: 22),
+        //         ),
+        //       )
+        //     : null,
         suffixIcon: widget.suffixIconEnable == true
             ? Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                  backgroundColor: Colors.white10,
+                  backgroundColor: ColorsThemes.darkGray,
                   // radius: 12,
                   child: IconButton(
                     padding: EdgeInsets.zero,
                     icon: Icon(iconChange ?? widget.suffixIconDefault),
-                    color: const Color(0xff5f6368),
+                    color: ColorsThemes.darkGray,
                     onPressed: () {
                       setState(() {
                         iconChange = (iconChange == widget.suffixIconDefault)
@@ -195,11 +164,11 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             : Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                    backgroundColor: Colors.white10,
+                    backgroundColor: ColorsThemes.darkGray,
                     // radius: 12,
                     child: Icon(
                       iconChange ?? widget.suffixIconDefault,
-                      color: const Color(0xff5f6368),
+                      color: ColorsThemes.darkGray,
                     )),
               ),
         // border: OutlineInputBorder(
