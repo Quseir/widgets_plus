@@ -12,12 +12,12 @@ class Themes {
 
     appBarTheme: const AppBarTheme(
       color: ColorsThemes.appWhite,
-      foregroundColor: ColorsThemes.grey6,
+      foregroundColor: ColorsThemes.veryDarkGray1,
     ),
 
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        color: ColorsThemes.veryDarkGray,
+        color: ColorsThemes.veryDarkGray1,
       ),
       displayMedium: TextStyle(
         color: ColorsThemes.veryDarkGray1,
