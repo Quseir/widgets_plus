@@ -108,9 +108,11 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
       initialValue: widget.initialValues,
       autofocus: false,
       decoration: InputDecoration(
+        // fill
         filled: true,
         // fill color
-        fillColor: widget.fillColor ?? Colors.white10,
+        fillColor: widget.fillColor ?? ColorsThemes.veryLightWhite,
+        //
 
         /*
           @hintText
@@ -125,16 +127,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
 
         //
-        // label
-        // label: widget.labelEnable == true
-        //     ? Container(
-        //         margin: const EdgeInsets.symmetric(horizontal: 9),
-        //         child: Text(
-        //           widget.labelText ?? '',
-        //           style: const TextStyle(fontSize: 22),
-        //         ),
-        //       )
-        //     : null,
+
         suffixIcon: widget.suffixIconEnable == true
             ? Padding(
                 padding: const EdgeInsets.all(5),
@@ -171,15 +164,6 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
                       color: ColorsThemes.darkGray,
                     )),
               ),
-        // border: OutlineInputBorder(
-        //   borderRadius:
-        //       BorderRadius.circular(widget.borderRadius ?? widget.bRadius),
-        // ),
-        // labelStyle: const TextStyle(
-        //   color: Color(0xff5f6368),
-        //   fontSize: 22,
-        //   fontWeight: FontWeight.normal,
-        // ),
       ),
     );
   }

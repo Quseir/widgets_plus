@@ -18,6 +18,7 @@ class OtpPlus extends StatefulWidget {
     required this.screen,
     this.validate = false,
     this.validateText,
+    this.fillColor,
   });
 
   final String? hintText;
@@ -28,6 +29,7 @@ class OtpPlus extends StatefulWidget {
   final double? fontSize;
   final Color? hintColor;
   final Color? textColor;
+  final Color? fillColor;
 
   TextEditingController? controller;
   final bool? suffixIconEnable;
@@ -50,6 +52,8 @@ class _OtpState extends State<OtpPlus> {
       // autofocus: true,
       controller: widget.controller,
       decoration: InputDecoration(
+        // fill color
+        fillColor: widget.fillColor ?? ColorsThemes.appWhite,
         errorText: widget.validate ? widget.validateText : null,
         // label
         labelText: 'Code',
@@ -127,7 +131,7 @@ class _OtpState extends State<OtpPlus> {
       style: widget.style ??
           TextStyle(
             fontSize: widget.fontSize ?? 20.0,
-            color: widget.textColor ?? const Color(0xff5f6368),
+            color: widget.textColor ?? ColorsThemes.grey5,
             letterSpacing: 15,
           ),
       keyboardType: TextInputType.number,
