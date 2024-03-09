@@ -139,7 +139,6 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             ? Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                  backgroundColor: ColorsThemes.darkGray,
                   // radius: 12,
                   child: IconButton(
                     padding: EdgeInsets.zero,
@@ -164,12 +163,12 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             : Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                    backgroundColor: ColorsThemes.darkGray,
+
                     // radius: 12,
                     child: Icon(
-                      iconChange ?? widget.suffixIconDefault,
-                      color: ColorsThemes.darkGray,
-                    )),
+                  iconChange ?? widget.suffixIconDefault,
+                  color: ColorsThemes.darkGray,
+                )),
               ),
         // border: OutlineInputBorder(
         //   borderRadius:
