@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/themes/colors.themes.dart';
 
 class OtpPlus extends StatefulWidget {
   OtpPlus({
@@ -16,6 +17,7 @@ class OtpPlus extends StatefulWidget {
     this.code,
     required this.screen,
     this.validate = false,
+    this.validateText,
   });
 
   final String? hintText;
@@ -33,6 +35,7 @@ class OtpPlus extends StatefulWidget {
   final dynamic screen;
 
   bool validate;
+  final String? validateText;
 
   @override
   State<OtpPlus> createState() => _OtpState();
@@ -47,51 +50,11 @@ class _OtpState extends State<OtpPlus> {
       // autofocus: true,
       controller: widget.controller,
       decoration: InputDecoration(
-        errorText: widget.validate ? 'value can\'t be empty' : null,
+        errorText: widget.validate ? widget.validateText : null,
         // label
         labelText: 'Code',
-        // labelStyle: const TextStyle(fontSize: 23, color: Colors.black54),
-        // End label
 
-        // hint
-        // hintStyle: TextStyle(
-        //   // hint font size
-        //   fontSize: widget.fontSize ?? 20.0,
-        //   // hint color
-        //   color: widget.hintColor ?? const Color(0xff9c9c9c),
-        //   fontWeight: FontWeight.normal,
-        // ),
         hintText: widget.hintText ?? 'Code',
-        // End hint
-
-        // border
-        // border: OutlineInputBorder(
-        //   borderRadius:
-        //       BorderRadius.all(Radius.circular(widget.borderRadius ?? 25)),
-        // ),
-
-        // enabled border
-        // enabledBorder: OutlineInputBorder(
-        //   borderSide: BorderSide(
-        //     width: 1,
-        //     //
-        //     color: widget.textColor ?? const Color(0xffe1e3e1),
-        //   ),
-        //   borderRadius:
-        //       BorderRadius.all(Radius.circular(widget.borderRadius ?? 25)),
-        // ),
-        // focused border
-        // focusedBorder: OutlineInputBorder(
-        //   borderSide: BorderSide(
-        //     width: 1,
-        //     color: widget.textColor ?? Colors.blue,
-        //   ),
-        //   borderRadius:
-        //       BorderRadius.all(Radius.circular(widget.borderRadius ?? 25)),
-        // ),
-        //
-        //
-        //
 
         prefixIcon: codeStatus == CodeStatus.update
             ? Padding(
@@ -130,7 +93,7 @@ class _OtpState extends State<OtpPlus> {
                           // radius: 12,
                           child: Icon(
                             Icons.error_outline_outlined,
-                            color: Colors.orange,
+                            color: ColorsThemes.pink,
                           ),
                         ),
                       )
