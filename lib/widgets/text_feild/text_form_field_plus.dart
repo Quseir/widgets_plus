@@ -1,6 +1,6 @@
 import 'package:widgets_plus/themes/colors.themes.dart';
 
-import '../colors/beero_colors.dart';
+import '../../colors/beero_colors.dart';
 
 import 'package:flutter/material.dart';
 
