@@ -7,6 +7,7 @@ import 'colors.themes.dart';
 class Themes {
   static final light = ThemeData(
     package: 'widgets_plus',
+    fontFamily: 'SegoeUI',
 
     primaryColor: Colors.green,
     brightness: Brightness.light,
@@ -28,7 +29,6 @@ class Themes {
         color: ColorsThemes.veryDarkGray1,
       ),
     ),
-    fontFamily: 'SegoeUI',
 
     // textfield, textformfield
 // Theme.of(context).textTheme.displayMedium,
@@ -133,6 +133,7 @@ class Themes {
         textStyle: const TextStyle(
           fontSize: 18,
           fontFamily: 'SegoeUI',
+          package: 'widgets_plus',
         ),
         shape: RoundedRectangleBorder(
           borderRadius:
