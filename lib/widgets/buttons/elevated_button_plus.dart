@@ -43,6 +43,8 @@ class ElevatedButtonPlus extends StatelessWidget {
       height: MediaQuery.of(context).size.height * 0.06,
       child: ElevatedButton(
         onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+            backgroundColor: backgroundColor, foregroundColor: textColor),
         child: Text(
           text,
         ),
