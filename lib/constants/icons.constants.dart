@@ -1,6 +1,6 @@
-abstract class Icons {
+abstract class WPIcons {
   // private
-  Icons._();
+  WPIcons._();
   //
   //
   static const String path = "assets/icons";
