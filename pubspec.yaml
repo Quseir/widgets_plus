@@ -36,19 +36,19 @@ flutter:
   fonts:
     - family: SegoeUI
       fonts:
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeui.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeuib.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeuii.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeuil.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeuisl.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/segoeuiz.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguibl.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguibli.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguiemj.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguihis.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguili.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguisb.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguisbi.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguisli.ttf
-        - asset: packages/widgets_plus/assets/fonts/Segoe UI/seguisym.ttf
+        - asset: assets/fonts/Segoe UI/segoeui.ttf
+        - asset: assets/fonts/Segoe UI/segoeuib.ttf
+        - asset: assets/fonts/Segoe UI/segoeuii.ttf
+        - asset: assets/fonts/Segoe UI/segoeuil.ttf
+        - asset: assets/fonts/Segoe UI/segoeuisl.ttf
+        - asset: assets/fonts/Segoe UI/segoeuiz.ttf
+        - asset: assets/fonts/Segoe UI/seguibl.ttf
+        - asset: assets/fonts/Segoe UI/seguibli.ttf
+        - asset: assets/fonts/Segoe UI/seguiemj.ttf
+        - asset: assets/fonts/Segoe UI/seguihis.ttf
+        - asset: assets/fonts/Segoe UI/seguili.ttf
+        - asset: assets/fonts/Segoe UI/seguisb.ttf
+        - asset: assets/fonts/Segoe UI/seguisbi.ttf
+        - asset: assets/fonts/Segoe UI/seguisli.ttf
+        - asset: assets/fonts/Segoe UI/seguisym.ttf
           weight: 700
