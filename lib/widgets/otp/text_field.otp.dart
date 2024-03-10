@@ -22,6 +22,7 @@ class OtpPlus extends StatefulWidget {
     this.filled,
     this.labelEnable = false,
     this.labelText,
+    this.autoNavigation = false,
   });
 
   final String? hintText;
@@ -44,6 +45,8 @@ class OtpPlus extends StatefulWidget {
 
   bool validate;
   final String? validateText;
+
+  final bool? autoNavigation;
 
   @override
   State<OtpPlus> createState() => _OtpState();
@@ -158,8 +161,12 @@ class _OtpState extends State<OtpPlus> {
         if (currentCode.length == 6 && (currentCode == widget.code)) {
           codeStatus = CodeStatus.success;
           widget.validate = false;
-          Navigator.of(context)
-              .push(MaterialPageRoute(builder: (context) => widget.screen));
+          //
+          // Automatic navigation after entering the value correctly
+          if (widget.autoNavigation == true) {
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (context) => widget.screen));
+          }
         } else if (currentCode.length == 6 && (currentCode != widget.code)) {
           codeStatus = CodeStatus.failed;
           widget.validate = true;
