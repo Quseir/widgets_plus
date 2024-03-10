@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/settings/button.settings.dart';
+import 'package:widgets_plus/settings/textfield.settings.dart';
 
 import 'colors.themes.dart';
 
@@ -9,15 +11,13 @@ class Themes {
 
     // Background Color
     scaffoldBackgroundColor: ColorsThemes.appWhite,
-
     appBarTheme: const AppBarTheme(
       color: ColorsThemes.appWhite,
-      foregroundColor: ColorsThemes.veryDarkGray1,
+      foregroundColor: ColorsThemes.grey6,
     ),
-
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        color: ColorsThemes.veryDarkGray1,
+        color: ColorsThemes.veryDarkGray,
       ),
       displayMedium: TextStyle(
         color: ColorsThemes.veryDarkGray1,
@@ -26,7 +26,6 @@ class Themes {
         color: ColorsThemes.veryDarkGray1,
       ),
     ),
-
     fontFamily: 'SegoeUI',
 
     // textfield, textformfield
@@ -49,18 +48,22 @@ class Themes {
       ),
       // border
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
         borderSide: BorderSide(
-          width: 1.5,
+          width: TextFieldSettings.borderSideWidthMedium,
           //
           color: ColorsThemes.gray,
         ),
       ),
       // disabled Border
       disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
         borderSide: BorderSide(
-          width: 1.5,
+          width: TextFieldSettings.borderSideWidthMedium,
           //
           color: ColorsThemes.gray,
         ),
@@ -68,27 +71,35 @@ class Themes {
       // enabled border
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          width: 1.5,
+          width: TextFieldSettings.borderSideWidthMedium,
           //
           color: ColorsThemes.gray,
         ),
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
       ),
       // focused border
       focusedBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          width: 1.5,
+          width: TextFieldSettings.borderSideWidthMedium,
           color: ColorsThemes.blue,
         ),
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(
+          Radius.circular(
+            TextFieldSettings.borderRadius,
+          ),
+        ),
       ),
       // error Border
       errorBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          width: 1.5,
+          width: TextFieldSettings.borderSideWidthMedium,
           color: ColorsThemes.pink,
         ),
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
       ),
       errorStyle: TextStyle(
         color: ColorsThemes.pink,
@@ -96,10 +107,12 @@ class Themes {
       // focused Error Border
       focusedErrorBorder: OutlineInputBorder(
         borderSide: BorderSide(
-          width: 2,
+          width: TextFieldSettings.borderSideWidthLarge,
           color: ColorsThemes.pink,
         ),
-        borderRadius: BorderRadius.all(Radius.circular(20)),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
       ),
       counterStyle: TextStyle(
         color: ColorsThemes.grey4,
@@ -108,14 +121,32 @@ class Themes {
       fillColor: ColorsThemes.veryLightWhite,
       filled: true,
     ),
+
+// elevated Button Theme
+
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: ColorsThemes.blue,
+        foregroundColor: ColorsThemes.appWhite,
+        textStyle: const TextStyle(
+          fontSize: 18,
+          fontFamily: 'SegoeUI',
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.circular(ButtonSettings.borderRadius), // <-- Radius
+        ),
+      ),
+    ),
   );
 
   static final dark = ThemeData(
     primaryColor: Colors.red,
     brightness: Brightness.dark,
     inputDecorationTheme: const InputDecorationTheme(
-        fillColor: Colors.white10,
-        filled: true,
-        focusColor: Colors.amberAccent),
+      fillColor: Colors.white10,
+      filled: true,
+      focusColor: Colors.amberAccent,
+    ),
   );
 }
