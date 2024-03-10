@@ -6,6 +6,8 @@ import 'colors.themes.dart';
 
 class Themes {
   static final light = ThemeData(
+    package: 'widgets_plus',
+
     primaryColor: Colors.green,
     brightness: Brightness.light,
 
