@@ -24,9 +24,9 @@ flutter:
 
   # To add assets to your package, add an assets section, like this:
   assets:
-    - assets/icons/
-    - assets/images/
-    - assets/logos/
+    - packages/widgets_plus/assets/icons/
+    - packages/widgets_plus/assets/images/
+    - packages/widgets_plus/assets/logos/
   
  
 
