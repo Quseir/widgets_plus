@@ -8,4 +8,5 @@ abstract class WPImages {
 
   // Success
   static const String success = "$path/success-icon.png";
+  static const String failed = "$path/failed-icon.png";
 }
