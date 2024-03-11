@@ -128,7 +128,6 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // content Padding
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
 
-        //
         // label
         label: widget.labelEnable == true
             ? Container(
