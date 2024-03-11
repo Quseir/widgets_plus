@@ -4,7 +4,7 @@ abstract class WPImages {
   WPImages._();
   //
   // path
-  static const String path = "packages/widgets_plus/assets/images";
+  static const String path = "assets/images";
 
   // Success
   static const String success = "$path/success-icon.png";
