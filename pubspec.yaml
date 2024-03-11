@@ -24,12 +24,10 @@ flutter:
 
   # To add assets to your package, add an assets section, like this:
   assets:
-    - packages/widgets_plus/assets/icons/
-    - packages/widgets_plus/assets/images/
-    - packages/widgets_plus/assets/logos/
+    - assets/icons/
+    - assets/images/
+    - assets/logos/
   
- 
-
   fonts:
     - family: SegoeUI
       fonts:
