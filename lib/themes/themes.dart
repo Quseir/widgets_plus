@@ -13,20 +13,20 @@ class Themes {
     brightness: Brightness.light,
 
     // Background Color
-    scaffoldBackgroundColor: ColorsThemes.appWhite,
+    scaffoldBackgroundColor: WPColors.appWhite,
     appBarTheme: const AppBarTheme(
-      color: ColorsThemes.appWhite,
-      foregroundColor: ColorsThemes.grey6,
+      color: WPColors.appWhite,
+      foregroundColor: WPColors.grey6,
     ),
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        color: ColorsThemes.veryDarkGray,
+        color: WPColors.veryDarkGray,
       ),
       displayMedium: TextStyle(
-        color: ColorsThemes.veryDarkGray1,
+        color: WPColors.veryDarkGray1,
       ),
       displaySmall: TextStyle(
-        color: ColorsThemes.veryDarkGray1,
+        color: WPColors.veryDarkGray1,
       ),
     ),
 
@@ -37,7 +37,7 @@ class Themes {
       contentPadding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
       labelStyle: TextStyle(
         fontSize: 23,
-        color: ColorsThemes.grey4,
+        color: WPColors.grey4,
         decorationThickness: 60,
       ),
       // hint
@@ -45,7 +45,7 @@ class Themes {
         // hint font size
         fontSize: 20.0,
         // hint color
-        color: ColorsThemes.grey4,
+        color: WPColors.grey4,
         fontWeight: FontWeight.normal,
       ),
       // border
@@ -56,7 +56,7 @@ class Themes {
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           //
-          color: ColorsThemes.gray,
+          color: WPColors.gray,
         ),
       ),
       // disabled Border
@@ -67,7 +67,7 @@ class Themes {
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           //
-          color: ColorsThemes.gray,
+          color: WPColors.gray,
         ),
       ),
       // enabled border
@@ -75,7 +75,7 @@ class Themes {
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           //
-          color: ColorsThemes.gray,
+          color: WPColors.gray,
         ),
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
@@ -85,7 +85,7 @@ class Themes {
       focusedBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
-          color: ColorsThemes.blue,
+          color: WPColors.blue,
         ),
         borderRadius: BorderRadius.all(
           Radius.circular(
@@ -97,30 +97,30 @@ class Themes {
       errorBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
-          color: ColorsThemes.pink,
+          color: WPColors.pink,
         ),
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
       ),
       errorStyle: TextStyle(
-        color: ColorsThemes.pink,
+        color: WPColors.pink,
       ),
       // focused Error Border
       focusedErrorBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthLarge,
-          color: ColorsThemes.pink,
+          color: WPColors.pink,
         ),
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
       ),
       counterStyle: TextStyle(
-        color: ColorsThemes.grey4,
+        color: WPColors.grey4,
       ),
       errorMaxLines: 1,
-      fillColor: ColorsThemes.veryLightWhite,
+      fillColor: WPColors.veryLightWhite,
       filled: true,
     ),
 
@@ -128,8 +128,8 @@ class Themes {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorsThemes.blue,
-        foregroundColor: ColorsThemes.appWhite,
+        backgroundColor: WPColors.blue,
+        foregroundColor: WPColors.appWhite,
         textStyle: const TextStyle(
           fontSize: 18,
           fontFamily: 'SegoeUI',

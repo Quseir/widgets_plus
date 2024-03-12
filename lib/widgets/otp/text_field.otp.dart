@@ -64,7 +64,7 @@ class _OtpState extends State<OtpPlus> {
         // fill
         filled: widget.filled ?? false,
         // fill color
-        fillColor: widget.fillColor ?? ColorsThemes.veryLightWhite,
+        fillColor: widget.fillColor ?? WPColors.veryLightWhite,
         errorText: widget.validate ? widget.validateText : null,
 
         hintText: widget.hintText ?? 'Code',
@@ -117,7 +117,7 @@ class _OtpState extends State<OtpPlus> {
                           // radius: 12,
                           child: Icon(
                             Icons.error_outline_outlined,
-                            color: ColorsThemes.pink,
+                            color: WPColors.pink,
                           ),
                         ),
                       )
@@ -151,7 +151,7 @@ class _OtpState extends State<OtpPlus> {
       style: widget.style ??
           TextStyle(
             fontSize: widget.fontSize ?? 20.0,
-            color: widget.textColor ?? ColorsThemes.grey5,
+            color: widget.textColor ?? WPColors.grey5,
             letterSpacing: 15,
           ),
       keyboardType: TextInputType.number,

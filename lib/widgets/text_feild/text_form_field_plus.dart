@@ -1,6 +1,6 @@
 import 'package:widgets_plus/themes/colors.themes.dart';
 
-import '../../colors/beero_colors.dart';
+import '../../colors/main.colors.dart';
 
 import 'package:flutter/material.dart';
 
@@ -113,7 +113,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // fill
         filled: widget.filled ?? false,
         // fill color
-        fillColor: widget.fillColor ?? ColorsThemes.veryLightWhite,
+        fillColor: widget.fillColor ?? WPColors.veryLightWhite,
         //
 
         /*
@@ -142,12 +142,12 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             ? Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                  backgroundColor: ColorsThemes.appWhite.withOpacity(0),
+                  backgroundColor: WPColors.appWhite.withOpacity(0),
                   // radius: 12,
                   child: IconButton(
                     padding: EdgeInsets.zero,
                     icon: Icon(iconChange ?? widget.suffixIconDefault),
-                    color: ColorsThemes.darkGray,
+                    color: WPColors.darkGray,
                     onPressed: () {
                       setState(() {
                         iconChange = (iconChange == widget.suffixIconDefault)
@@ -167,11 +167,11 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
             : Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                    backgroundColor: ColorsThemes.appWhite.withOpacity(0),
+                    backgroundColor: WPColors.appWhite.withOpacity(0),
                     // radius: 12,
                     child: Icon(
                       iconChange ?? widget.suffixIconDefault,
-                      color: ColorsThemes.darkGray,
+                      color: WPColors.darkGray,
                     )),
               ),
       ),

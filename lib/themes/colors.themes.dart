@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ColorsThemes {
+class WPColors {
   static const Color gray = Color(0xffe1e3e1);
 
   static const Color appWhite = Color(0xfffbfbfb);

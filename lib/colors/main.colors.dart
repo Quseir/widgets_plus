@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class BeeroColor {
+class WPColorss {
   static const Color grey0 = Color(0xfffafafa);
   static const Color grey1 = Color(0xfff8f8f8);
   static const Color grey2 = Color(0xfff1f2f3);
