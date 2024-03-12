@@ -32,6 +32,15 @@ class WPTextStyle extends StatelessWidget {
     };
   }
 
+  WPTextStyle.titleLarge(this.text, {super.key}) {
+    getStyle = (context) {
+      return Theme.of(context)
+          .textTheme
+          .titleLarge!
+          .merge(const TextStyle(fontWeight: FontWeight.bold));
+    };
+  }
+
   // ...
 
   @override
