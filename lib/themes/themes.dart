@@ -9,24 +9,24 @@ class Themes {
     package: 'widgets_plus',
     fontFamily: 'SegoeUI',
 
-    primaryColor: Colors.green,
+    primaryColor: WPColors.fireboxBlack,
     brightness: Brightness.light,
 
     // Background Color
     scaffoldBackgroundColor: WPColors.appWhite,
     appBarTheme: const AppBarTheme(
       color: WPColors.appWhite,
-      foregroundColor: WPColors.grey6,
+      foregroundColor: WPColors.fireboxBlack,
     ),
     textTheme: const TextTheme(
       displayLarge: TextStyle(
-        color: WPColors.veryDarkGray,
+        color: WPColors.fireboxBlack,
       ),
       displayMedium: TextStyle(
-        color: WPColors.veryDarkGray1,
+        color: WPColors.fireboxBlack,
       ),
       displaySmall: TextStyle(
-        color: WPColors.veryDarkGray1,
+        color: WPColors.fireboxBlack,
       ),
     ),
 
