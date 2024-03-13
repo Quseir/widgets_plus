@@ -13,3 +13,5 @@ export 'themes/textstyle.themes.dart';
 export 'constants/logos.constants.dart';
 export 'constants/icons.constants.dart';
 export 'constants/images.constants.dart';
+
+export './settings/dimensions.dart';
