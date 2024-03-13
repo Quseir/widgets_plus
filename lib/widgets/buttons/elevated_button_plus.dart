@@ -42,7 +42,7 @@ class ElevatedButtonPlus extends StatelessWidget {
                   ? double.infinity
                   : null,
       //
-      height: height,
+      height: height ?? mediaQueryHeight * 0.06,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
