@@ -30,7 +30,8 @@ class Aavatar extends StatelessWidget {
     this.storyColor = Colors.blue,
     this.storyBorderwidth = 2.5,
     this.onlineColor = Colors.green,
-    this.image = WPImages.avatarManDefault,
+    this.image =
+        "packages/widgets_plus/assets/images/avatar/avatar-man-default.jpg",
   });
 
   final bool isStory;
@@ -71,10 +72,10 @@ class Aavatar extends StatelessWidget {
                       // 70
                       width: size / 100 * 90.90,
                       height: size / 100 * 90.90,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         image: DecorationImage(
-                          image: AssetImage(imagesPath[r],
-                              package: 'widgets_plus'),
+                          image: AssetImage(
+                              "packages/widgets_plus/assets/images/avatar/avatar-man-default.jpg"),
                           fit: BoxFit.cover,
                         ),
                         shape: BoxShape.circle,
@@ -91,10 +92,10 @@ class Aavatar extends StatelessWidget {
                     // 72
                     width: size / 100 * 93.51,
                     height: size / 100 * 93.51,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       image: DecorationImage(
-                        image:
-                            AssetImage(imagesPath[r], package: 'widgets_plus'),
+                        image: AssetImage(
+                            "packages/widgets_plus/assets/images/avatar/avatar-man-default.jpg"),
                         fit: BoxFit.cover,
                       ),
                       shape: BoxShape.circle,
