@@ -30,7 +30,8 @@ class Aavatar extends StatelessWidget {
     this.storyColor = Colors.blue,
     this.storyBorderwidth = 2.5,
     this.onlineColor = Colors.green,
-    this.image = "assets/images/avatar-man-default.jpg",
+    this.image =
+        "packages/widgets_plus/assets/images/avatar/avatar-man-default.jpg",
   });
 
   final bool isStory;
