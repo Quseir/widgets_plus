@@ -2,20 +2,23 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
+import 'package:widgets_plus/constants/images.constants.dart';
 
 List imagesPath = <String>[
-  'assets/images/avatar-man-default.jpg',
-  'assets/images/avatar-man-blue.jpg',
-  'assets/images/avatar-man-green.jpg',
-  'assets/images/avatar-man-orange.jpg',
-  'assets/images/avatar-man-red.jpg',
-  'assets/images/avatar-man-pink.jpg',
-  'assets/images/avatar-girl-default.jpg',
-  'assets/images/avatar-girl-blue.jpg',
-  'assets/images/avatar-girl-green.jpg',
-  'assets/images/avatar-girl-orange.jpg',
-  'assets/images/avatar-girl-red.jpg',
-  'assets/images/avatar-girl-pink.jpg',
+  // man
+  WPImages.avatarManDefault,
+  WPImages.avatarManBlue,
+  WPImages.avatarManGreen,
+  WPImages.avatarManOrange,
+  WPImages.avatarManRed,
+  WPImages.avatarManPink,
+  //
+  WPImages.avatarGirlDefault,
+  WPImages.avatarGirlBlue,
+  WPImages.avatarGirlGreen,
+  WPImages.avatarGirlOrange,
+  WPImages.avatarGirlRed,
+  WPImages.avatarGirlPink,
 ];
 
 class Aavatar extends StatelessWidget {
