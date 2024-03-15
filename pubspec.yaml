@@ -31,8 +31,6 @@ flutter:
     # - packages/widgets_plus/assets/icons/
     # - packages/widgets_plus/assets/images/avatar/
     # - packages/widgets_plus/assets/logos/
-  
- 
 
   fonts:
     - family: SegoeUI
