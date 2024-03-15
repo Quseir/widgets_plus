@@ -1,0 +1,125 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:widgets_plus/colors/avatar.colors.dart';
+
+List imagesPath = <String>[
+  'assets/images/avatar-man-default.jpg',
+  'assets/images/avatar-man-blue.jpg',
+  'assets/images/avatar-man-green.jpg',
+  'assets/images/avatar-man-orange.jpg',
+  'assets/images/avatar-man-red.jpg',
+  'assets/images/avatar-man-pink.jpg',
+  'assets/images/avatar-girl-default.jpg',
+  'assets/images/avatar-girl-blue.jpg',
+  'assets/images/avatar-girl-green.jpg',
+  'assets/images/avatar-girl-orange.jpg',
+  'assets/images/avatar-girl-red.jpg',
+  'assets/images/avatar-girl-pink.jpg',
+];
+
+class Aavatar extends StatelessWidget {
+  const Aavatar({
+    super.key,
+    this.isStory = true,
+    this.isOnline = true,
+    this.size = 77,
+    this.storyColor = Colors.blue,
+    this.storyBorderwidth = 2.5,
+    this.onlineColor = Colors.green,
+    this.image = "assets/images/avatar-man-default.jpg",
+  });
+
+  final bool isStory;
+  final bool isOnline;
+  final String image;
+  final double size;
+  final Color storyColor;
+  final double storyBorderwidth;
+  final Color onlineColor;
+
+  @override
+  Widget build(BuildContext context) {
+    int min = 0;
+    int max = 11;
+    Random rnd = Random();
+    var r = min + rnd.nextInt(max - min);
+
+    return SizedBox(
+      // 77
+      width: size,
+      height: size,
+      child: Stack(
+        children: <Widget>[
+          isStory
+              ? Container(
+                  // 74
+                  width: size / 100 * 96.10,
+                  height: size / 100 * 96.10,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        width: size / 100 * 2.8,
+                        color: storyColor,
+                      )),
+                  child: Padding(
+                    padding: const EdgeInsets.all(3.0),
+                    child: Container(
+                      // 70
+                      width: size / 100 * 90.90,
+                      height: size / 100 * 90.90,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(imagesPath[r]),
+                          fit: BoxFit.cover,
+                        ),
+                        shape: BoxShape.circle,
+                        color: AvatarColors.gray,
+                      ),
+                    ),
+                  ),
+                )
+
+              // No Story
+              : Padding(
+                  padding: const EdgeInsets.all(3.0),
+                  child: Container(
+                    // 72
+                    width: size / 100 * 93.51,
+                    height: size / 100 * 93.51,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(imagesPath[r]),
+                        fit: BoxFit.cover,
+                      ),
+                      shape: BoxShape.circle,
+                      color: AvatarColors.gray,
+                    ),
+                  ),
+                ),
+
+          // online
+          isOnline
+              ? Positioned(
+                  // bottom: 8,
+                  // left: 56.5,
+                  bottom: 8,
+                  left: size / 100 * 70.13,
+                  child: Container(
+                    width: size / 100 * 25.97,
+                    height: size / 100 * 25.97,
+                    decoration: BoxDecoration(
+                        color: AvatarColors.onLine,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: size / 100 * 2.8,
+                          color: AvatarColors.white,
+                        )),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ],
+      ),
+    );
+  }
+}
