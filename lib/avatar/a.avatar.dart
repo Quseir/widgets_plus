@@ -73,8 +73,7 @@ class Aavatar extends StatelessWidget {
                       height: size / 100 * 90.90,
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                          image: AssetImage(imagesPath[r],
-                              package: 'widgets_plus'),
+                          image: AssetImage(imagesPath[r]),
                           fit: BoxFit.cover,
                         ),
                         shape: BoxShape.circle,
@@ -93,10 +92,7 @@ class Aavatar extends StatelessWidget {
                     height: size / 100 * 93.51,
                     decoration: BoxDecoration(
                       image: DecorationImage(
-                        image: AssetImage(
-                          imagesPath[r],
-                          package: 'widgets_plus',
-                        ),
+                        image: AssetImage(imagesPath[r]),
                         fit: BoxFit.cover,
                       ),
                       shape: BoxShape.circle,
