@@ -110,13 +110,15 @@ class AvatarWithName extends StatelessWidget {
           ),
         ),
         SizedBox(height: heightBetweenImageAndName),
-        Text(
-          name,
-          style: styleName ??
-              Theme.of(context)
-                  .textTheme
-                  .titleSmall!
-                  .copyWith(fontSize: size / 100 * 18.18),
+        SizedBox(
+          width: size,
+          child: Text(
+            name,
+            style: styleName ??
+                Theme.of(context).textTheme.titleSmall!.copyWith(
+                      fontSize: size / 100 * 18.18,
+                    ),
+          ),
         ),
       ],
     );
