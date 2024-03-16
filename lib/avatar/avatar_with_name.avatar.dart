@@ -116,7 +116,7 @@ class AvatarWithName extends StatelessWidget {
               Theme.of(context)
                   .textTheme
                   .titleSmall!
-                  .copyWith(fontSize: size / 100 * 15.38),
+                  .copyWith(fontSize: size / 100 * 18.18),
         ),
       ],
     );
