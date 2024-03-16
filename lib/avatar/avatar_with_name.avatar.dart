@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
 
-class AvatarWithoutName extends StatelessWidget {
-  const AvatarWithoutName({
+class AvatarWithName extends StatelessWidget {
+  const AvatarWithName({
     super.key,
     this.isStory = true,
     this.isOnline = true,
