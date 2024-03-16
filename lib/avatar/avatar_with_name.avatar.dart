@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
+import 'package:widgets_plus/colors/main.colors.dart';
 
 class AvatarWithName extends StatelessWidget {
   const AvatarWithName({
@@ -16,6 +17,8 @@ class AvatarWithName extends StatelessWidget {
     this.heightBetweenImageAndName = 5,
     this.name = 'Anonymouse',
     this.styleName,
+    this.nameSize,
+    this.nameColor = WPColors.fireboxBlack,
   });
 
   final bool isStory;
@@ -26,6 +29,8 @@ class AvatarWithName extends StatelessWidget {
   final String name;
   final Color storyColor;
   final double storyBorderwidth;
+  final double? nameSize;
+  final Color nameColor;
   final Color onlineColor;
   final TextStyle? styleName;
 
@@ -114,10 +119,14 @@ class AvatarWithName extends StatelessWidget {
           width: size,
           child: Text(
             name,
-            style: styleName ??
-                Theme.of(context).textTheme.titleSmall!.copyWith(
-                      fontSize: size / 100 * 18.18,
-                    ),
+            style: Theme.of(context).textTheme.titleSmall!.merge(
+                  TextStyle(
+                      fontSize: nameSize != null
+                          ? nameSize! / 100 * 18.18
+                          : size / 100 * 18.18,
+                      overflow: TextOverflow.ellipsis,
+                      color: nameColor),
+                ),
           ),
         ),
       ],
