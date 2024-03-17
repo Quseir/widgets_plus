@@ -5,8 +5,8 @@ import 'package:widgets_plus/extensions/loose_substring.extension.dart';
 
 enum MessageStatus { sent, received, read }
 
-class Cavatar extends StatelessWidget {
-  const Cavatar({
+class AvatarCardMessage extends StatelessWidget {
+  const AvatarCardMessage({
     super.key,
     this.isStory = true,
     this.isOnline = true,
