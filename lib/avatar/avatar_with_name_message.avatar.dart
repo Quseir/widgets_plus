@@ -58,7 +58,8 @@ class AvatarCardMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.sizeOf(context).width;
+    double screenWidth =
+        MediaQuery.sizeOf(context).width - size - 30 - paddingValue * 2;
 
     int substrings = (14.60 * screenWidth / 100).round();
 
@@ -155,10 +156,7 @@ class AvatarCardMessage extends StatelessWidget {
           const SizedBox(width: 10),
           Container(
             constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width -
-                  size -
-                  30 -
-                  paddingValue * 2,
+              maxWidth: screenWidth,
             ),
             child: SizedBox(
               height: size,
