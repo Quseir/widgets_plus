@@ -23,7 +23,10 @@ class AvatarCardMessage extends StatelessWidget {
         'This is text that expresses the message instead of leaving it blank for better viewing and display',
     this.messageColor = WPColors.fireboxBlack,
     this.messageTime,
+    this.paddingValue = 0,
   });
+
+  final double paddingValue;
 
   // is story [true, false]
   final bool isStory;
@@ -152,7 +155,10 @@ class AvatarCardMessage extends StatelessWidget {
           const SizedBox(width: 10),
           Container(
             constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width - size - 30 * 2,
+              maxWidth: MediaQuery.sizeOf(context).width -
+                  size -
+                  30 -
+                  paddingValue * 2,
             ),
             child: SizedBox(
               height: size,
