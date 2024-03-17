@@ -24,6 +24,9 @@ class AvatarCardMessage extends StatelessWidget {
     this.messageColor = WPColors.fireboxBlack,
     this.messageTime,
     this.paddingValue = 0,
+    this.horizontal = 15,
+    this.vertical = 15,
+    this.borderColor = AvatarColors.gray,
   });
 
   final double paddingValue;
@@ -56,6 +59,10 @@ class AvatarCardMessage extends StatelessWidget {
   // color green [Colors.online]
   final Color onlineColor;
 
+  final double horizontal;
+  final double vertical;
+  final Color borderColor;
+
   @override
   Widget build(BuildContext context) {
     double screenWidth =
@@ -64,14 +71,14 @@ class AvatarCardMessage extends StatelessWidget {
     int substrings = (14.60 * screenWidth / 100).round();
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 15,
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontal,
+        vertical: vertical,
       ),
       decoration: BoxDecoration(
         border: Border.all(
           width: 1.5,
-          color: AvatarColors.gray,
+          color: borderColor,
           strokeAlign: BorderSide.strokeAlignOutside,
         ),
         borderRadius: BorderRadius.circular(15),
