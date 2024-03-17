@@ -4,7 +4,11 @@ library widgets_plus;
 export 'widgets/buttons/elevated_button_plus.dart';
 export 'widgets/text_feild/text_form_field_plus.dart';
 export 'widgets/otp/text_field.otp.dart';
+
 export 'package:widgets_plus/avatar/a.avatar.dart';
+export 'package:widgets_plus/avatar/avatar_without_name.avatar.dart';
+export 'package:widgets_plus/avatar/avatar_with_name.avatar.dart';
+export 'package:widgets_plus/avatar/avatar_with_name_message.avatar.dart';
 
 //
 export 'themes/themes.dart';
