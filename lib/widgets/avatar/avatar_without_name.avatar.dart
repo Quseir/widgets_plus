@@ -94,7 +94,7 @@ class AvatarWithoutName extends StatelessWidget {
                     width: size / 100 * 25.97,
                     height: size / 100 * 25.97,
                     decoration: BoxDecoration(
-                        color: AvatarColors.onLine,
+                        color: onlineColor,
                         shape: BoxShape.circle,
                         border: Border.all(
                           width: size / 100 * 2.8,
