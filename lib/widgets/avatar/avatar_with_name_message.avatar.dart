@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/colors/main.colors.dart';
 import 'package:widgets_plus/extensions/loose_substring.extension.dart';
+import 'package:widgets_plus/widgets/avatar/avatar_without_name.avatar.dart';
 
 enum MessageStatus { sent, received, read }
 
@@ -85,81 +86,21 @@ class AvatarCardMessage extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SizedBox(
-            // 77
-            width: size,
-            height: size,
-            child: Stack(
-              children: <Widget>[
-                isStory
-                    ? Container(
-                        // 74
-                        width: size / 100 * 96.10,
-                        height: size / 100 * 96.10,
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              width: size / 100 * 2.8,
-                              color: storyColor,
-                            )),
-                        child: Padding(
-                          padding: const EdgeInsets.all(3.0),
-                          child: Container(
-                            // 70
-                            width: size / 100 * 90.90,
-                            height: size / 100 * 90.90,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: AssetImage(image),
-                                fit: BoxFit.cover,
-                              ),
-                              shape: BoxShape.circle,
-                              color: AvatarColors.gray,
-                            ),
-                          ),
-                        ),
-                      )
-
-                    // No Story
-                    : Padding(
-                        padding: const EdgeInsets.all(3.0),
-                        child: Container(
-                          // 72
-                          width: size / 100 * 93.51,
-                          height: size / 100 * 93.51,
-                          decoration: const BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(
-                                  "assets/images/avatar-man-default.jpg"),
-                              fit: BoxFit.cover,
-                            ),
-                            shape: BoxShape.circle,
-                            color: AvatarColors.gray,
-                          ),
-                        ),
-                      ),
-
-                // online
-                isOnline
-                    ? Positioned(
-                        bottom: 8,
-                        left: size / 100 * 70.13,
-                        child: Container(
-                          width: size / 100 * 25.97,
-                          height: size / 100 * 25.97,
-                          decoration: BoxDecoration(
-                              color: AvatarColors.onLine,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                width: size / 100 * 2.8,
-                                color: AvatarColors.white,
-                              )),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
-              ],
-            ),
+          //
+          //
+          //
+          AvatarWithoutName(
+            isStory: true,
+            image: image,
+            isOnline: isOnline,
+            onlineColor: onlineColor,
+            size: size,
+            storyBorderwidth: storyBorderwidth,
+            storyColor: storyColor,
           ),
+          //
+          //
+          //
           const SizedBox(width: 10),
           Container(
             constraints: BoxConstraints(
