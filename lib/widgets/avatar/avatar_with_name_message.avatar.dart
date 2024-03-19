@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/colors/main.colors.dart';
 import 'package:widgets_plus/extensions/loose_substring.extension.dart';
+import 'package:widgets_plus/extensions/timeago.extension.dart';
 import 'package:widgets_plus/widgets/avatar/avatar_without_name.avatar.dart';
 
 enum MessageStatus { sent, received, read }
@@ -76,14 +77,14 @@ class AvatarCardMessage extends StatelessWidget {
         horizontal: horizontal,
         vertical: vertical,
       ),
-      decoration: BoxDecoration(
-        border: Border.all(
-          width: 1.5,
-          color: borderColor,
-          strokeAlign: BorderSide.strokeAlignOutside,
-        ),
-        borderRadius: BorderRadius.circular(15),
-      ),
+      decoration: const BoxDecoration(
+          // border: Border.all(
+          //   width: 1.5,
+          //   color: borderColor,
+          //   strokeAlign: BorderSide.strokeAlignOutside,
+          // ),
+          // borderRadius: BorderRadius.circular(15),
+          ),
       child: Row(
         children: [
           //
@@ -173,7 +174,7 @@ class AvatarCardMessage extends StatelessWidget {
                         // time
                         //
                         TextSpan(
-                          text: messageTime.toString(),
+                          text: messageTime!.toTimeAgo(),
                           style: Theme.of(context).textTheme.titleSmall!.merge(
                                 isbold
                                     ? const TextStyle(

@@ -1,26 +1,29 @@
-extension DateTimeExtension on DateTime {
-  String timeAgo({bool numericDates = true}) {
-    final date2 = DateTime.now();
-    final difference = date2.difference(this);
+extension TimeAgo on DateTime {
+  String toTimeAgo() {
+    DateTime currentDate = DateTime.now();
 
-    if ((difference.inDays / 7).floor() >= 1) {
-      return (numericDates) ? '1 week ago' : 'Last week';
-    } else if (difference.inDays >= 2) {
-      return '${difference.inDays} days ago';
-    } else if (difference.inDays >= 1) {
-      return (numericDates) ? '1 day ago' : 'Yesterday';
-    } else if (difference.inHours >= 2) {
-      return '${difference.inHours} hours ago';
-    } else if (difference.inHours >= 1) {
-      return (numericDates) ? '1 hour ago' : 'An hour ago';
-    } else if (difference.inMinutes >= 2) {
-      return '${difference.inMinutes} minutes ago';
-    } else if (difference.inMinutes >= 1) {
-      return (numericDates) ? '1 minute ago' : 'A minute ago';
-    } else if (difference.inSeconds >= 3) {
-      return '${difference.inSeconds} seconds ago';
-    } else {
-      return 'Just now';
+    var different = currentDate.difference(this);
+
+    if (different.inDays > 365) {
+      return "${(different.inDays / 365).floor()} ${(different.inDays / 365).floor() == 1 ? "year" : "years"} ago";
     }
+    if (different.inDays > 30) {
+      return "${(different.inDays / 30).floor()} ${(different.inDays / 30).floor() == 1 ? "month" : "months"} ago";
+    }
+    if (different.inDays > 7) {
+      return "${(different.inDays / 7).floor()} ${(different.inDays / 7).floor() == 1 ? "week" : "weeks"} ago";
+    }
+    if (different.inDays > 0) {
+      return "${different.inDays} ${different.inDays == 1 ? "day" : "days"} ago";
+    }
+    if (different.inHours > 0) {
+      return "${different.inHours} ${different.inHours == 1 ? "hour" : "hours"} ago";
+    }
+    if (different.inMinutes > 0) {
+      return "${different.inMinutes} ${different.inMinutes == 1 ? "minute" : "minutes"} ago";
+    }
+    if (different.inMinutes == 0) return 'Just Now';
+
+    return toString();
   }
 }
