@@ -103,100 +103,115 @@ class AvatarCardMessage extends StatelessWidget {
           //
           //
           const SizedBox(width: 10),
-          Container(
-            constraints: BoxConstraints(
-              maxWidth: screenWidth,
-            ),
-            child: SizedBox(
-              height: size,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: Theme.of(context).textTheme.titleLarge!.merge(
-                          isbold
-                              ? const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 18,
-                                )
-                              : const TextStyle(
-                                  fontSize: 18,
-                                ),
-                        ),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
-                  const SizedBox(height: 3),
-                  // '✓ ✔ ⤴ ⤵ ⤶ ⤷ ⤸ ⤹ ⤺ ⤻'
-                  RichText(
-                    text: TextSpan(
-                      text: status == MessageStatus.sent
-                          ? ''
-                          : status == MessageStatus.received
-                              ? '✓ '
-                              : status == MessageStatus.read
-                                  ? '✓ '
-                                  : '',
-                      style: Theme.of(context).textTheme.titleMedium!.merge(
-                            TextStyle(
-                              color: status == MessageStatus.received
-                                  ? WPColors.fireboxBlack.withOpacity(0.6)
-                                  : status == MessageStatus.read
-                                      ? WPColors.blue
-                                      : WPColors.fireboxBlack.withOpacity(0.6),
+          Row(
+            children: [
+              Container(
+                constraints: BoxConstraints(
+                  maxWidth: screenWidth,
+                ),
+                child: SizedBox(
+                  height: size,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: Theme.of(context).textTheme.titleLarge!.merge(
+                              isbold
+                                  ? const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 18,
+                                    )
+                                  : const TextStyle(
+                                      fontSize: 18,
+                                    ),
                             ),
-                          ),
-                      children: <TextSpan>[
-                        //
-                        // message
-                        //
-                        TextSpan(
-                          // string.substring(1, 4);
-                          text: '${message.substringLoose(0, substrings)} ...',
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                      const SizedBox(height: 3),
+                      // '✓ ✔ ⤴ ⤵ ⤶ ⤷ ⤸ ⤹ ⤺ ⤻'
+                      RichText(
+                        text: TextSpan(
+                          text: status == MessageStatus.sent
+                              ? ''
+                              : status == MessageStatus.received
+                                  ? '✓ '
+                                  : status == MessageStatus.read
+                                      ? '✓ '
+                                      : '',
                           style: Theme.of(context).textTheme.titleMedium!.merge(
-                                isbold
-                                    ? const TextStyle(
-                                        color: WPColors.fireboxBlack,
-                                        fontWeight: FontWeight.w600,
-                                        overflow: TextOverflow.ellipsis,
-                                      )
-                                    : TextStyle(
-                                        color: WPColors.fireboxBlack
-                                            .withOpacity(0.6),
-                                        fontWeight: FontWeight.w500,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
+                                TextStyle(
+                                  color: status == MessageStatus.received
+                                      ? WPColors.fireboxBlack.withOpacity(0.6)
+                                      : status == MessageStatus.read
+                                          ? WPColors.blue
+                                          : WPColors.fireboxBlack
+                                              .withOpacity(0.6),
+                                ),
                               ),
-                        ),
-                        //
-                        // time
-                        //
-                        TextSpan(
-                          text: messageTime!.toTimeAgo(),
-                          style: Theme.of(context).textTheme.titleSmall!.merge(
-                                isbold
-                                    ? const TextStyle(
-                                        color: WPColors.fireboxBlack,
-                                        fontWeight: FontWeight.w600,
-                                        overflow: TextOverflow.ellipsis,
-                                      )
-                                    : TextStyle(
-                                        color: WPColors.fireboxBlack
-                                            .withOpacity(0.6),
-                                        fontWeight: FontWeight.w500,
-                                        overflow: TextOverflow.ellipsis,
+                          children: <TextSpan>[
+                            //
+                            // message
+                            //
+                            TextSpan(
+                              // string.substring(1, 4);
+                              text:
+                                  '${message.substringLoose(0, substrings)} ...',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium!
+                                  .merge(
+                                    isbold
+                                        ? const TextStyle(
+                                            color: WPColors.fireboxBlack,
+                                            fontWeight: FontWeight.w600,
+                                            overflow: TextOverflow.ellipsis,
+                                          )
+                                        : TextStyle(
+                                            color: WPColors.fireboxBlack
+                                                .withOpacity(0.6),
+                                            fontWeight: FontWeight.w500,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                  ),
+                            ),
+                            //
+                            // time
+                            //
+                            TextSpan(
+                              text: messageTime!.toTimeAgo(),
+                              style:
+                                  Theme.of(context).textTheme.titleSmall!.merge(
+                                        isbold
+                                            ? const TextStyle(
+                                                color: WPColors.fireboxBlack,
+                                                fontWeight: FontWeight.w600,
+                                                overflow: TextOverflow.ellipsis,
+                                              )
+                                            : TextStyle(
+                                                color: WPColors.fireboxBlack
+                                                    .withOpacity(0.6),
+                                                fontWeight: FontWeight.w500,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                       ),
-                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    maxLines: 2,
+                        maxLines: 2,
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
+              const Icon(
+                Icons.circle,
+                size: 15,
+                color: Colors.blue,
+              )
+            ],
           ),
         ],
       ),
