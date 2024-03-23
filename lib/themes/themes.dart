@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:widgets_plus/settings/button.settings.dart';
 import 'package:widgets_plus/settings/textfield.settings.dart';
 
@@ -10,6 +11,7 @@ class Themes {
     fontFamily: 'SegoeUI',
 
     primaryColor: WPColors.fireboxBlack,
+
     brightness: Brightness.light,
 
     // Background Color
@@ -17,17 +19,6 @@ class Themes {
     appBarTheme: const AppBarTheme(
       color: WPColors.appWhite,
       foregroundColor: WPColors.fireboxBlack,
-    ),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: WPColors.fireboxBlack,
-      ),
-      displayMedium: TextStyle(
-        color: WPColors.fireboxBlack,
-      ),
-      displaySmall: TextStyle(
-        color: WPColors.fireboxBlack,
-      ),
     ),
 
     // textfield, textformfield
@@ -144,12 +135,32 @@ class Themes {
   );
 
   static final dark = ThemeData(
-    primaryColor: Colors.red,
+    package: 'widgets_plus',
+    fontFamily: 'SegoeUI',
+    primaryColor: WPColors.appWhite,
     brightness: Brightness.dark,
     inputDecorationTheme: const InputDecorationTheme(
       fillColor: Colors.white10,
       filled: true,
       focusColor: Colors.amberAccent,
+    ),
+    //
+    // elevated Button Theme
+    //
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: WPColors.blue,
+        foregroundColor: WPColors.appWhite,
+        textStyle: const TextStyle(
+          fontSize: 18,
+          fontFamily: 'SegoeUI',
+          package: 'widgets_plus',
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.circular(ButtonSettings.borderRadius), // <-- Radius
+        ),
+      ),
     ),
   );
 }
