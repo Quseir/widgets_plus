@@ -34,6 +34,9 @@ class WPColors {
   static const Color veryDarkGray2 = Color(0xff282828);
   static const Color charcoalBlack = Color(0xff181818);
 
+  static const Color greyWidgets = Color(0xfffafafa);
+  static const Color greyApp = Color(0xfff3f6fb);
+  static const Color greyApp1 = Color(0xffe3ecfa);
   static const Color grey0 = Color(0xfffafafa);
   static const Color grey1 = Color(0xfff8f8f8);
   static const Color grey2 = Color(0xfff1f2f3);
@@ -47,6 +50,24 @@ class WPColors {
   static const Color yellow = Color(0xffFF9300);
   static const Color red = Color(0xffEA4335);
   static const Color pink = Color(0xffCD3292);
+
+  static const Color blueGoogle = Color(0xff1a73e8);
+  static const Color blueGoogle1 = Color(0xff1967d2);
+  static const Color blueGoogle2 = Color(0xff174fa8);
+  static const Color greenGoogle = Color(0xff34a853);
+  static const Color yellowGoogle = Color(0xfffcbc03);
+  static const Color yellowGoogle1 = Color(0xfff19800);
+  static const Color yellowGoogle2 = Color(0xffea8700);
+  static const Color redGoogle = Color(0xffe84335);
+
+  //
+  static const Color labanitaLightBlue = Color(0xff6bc3e7);
+  static const Color labanitaDarkBlue = Color(0xff08295a);
+  static const Color labanitaYellow = Color(0xffeaa119);
+  static const Color labanitaOrange = Color(0xffd55111);
+  static const Color labanitaDarkBeige = Color(0xffe48e7f);
+  static const Color labanitaLightBeige = Color(0xffebb6a8);
+//
 
   static const Color mapsYellow = Color(0xffd1bfab);
   static const Color mapsBlue = Color(0xff25aae2);

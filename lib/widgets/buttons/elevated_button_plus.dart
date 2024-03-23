@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/widgets/buttons/enum.button.dart';
 
 class ElevatedButtonPlus extends StatelessWidget {
   ElevatedButtonPlus({
@@ -54,5 +55,3 @@ class ElevatedButtonPlus extends StatelessWidget {
     );
   }
 }
-
-enum ButtonWidthStatus { normal, newSize, infinity }
