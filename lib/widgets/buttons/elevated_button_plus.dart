@@ -29,8 +29,20 @@ class ElevatedButtonPlus extends StatelessWidget {
 
   ButtonWidthStatus widthStatus;
 
+  late double WPWidth;
+  late double WPAreaWidth;
+  late double WPHeight;
+
   @override
   Widget build(BuildContext context) {
+    //
+    //
+    WPWidth = MediaQuery.of(context).size.width;
+    WPAreaWidth = MediaQuery.of(context).size.width - 30 * 2;
+    WPHeight = MediaQuery.of(context).size.height;
+
+    //
+    //
     double mediaQueryWidth = MediaQuery.of(context).size.width;
     double mediaQueryHeight = MediaQuery.of(context).size.height;
 

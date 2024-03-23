@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/extensions/dark_mode.extension.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
-import 'package:widgets_plus/widgets_plus.dart';
 
 import 'enum.button.dart';
 
@@ -54,8 +53,16 @@ class WPGotoButton extends StatefulWidget {
 }
 
 class _WPGotoButtonState extends State<WPGotoButton> {
+  late double WPWidth;
+  late double WPAreaWidth;
+  late double WPHeight;
+
   @override
   Widget build(BuildContext context) {
+    WPWidth = MediaQuery.of(context).size.width;
+    WPAreaWidth = MediaQuery.of(context).size.width - 30 * 2;
+    WPHeight = MediaQuery.of(context).size.height;
+
     //
     double mediaQueryWidth = MediaQuery.of(context).size.width;
     double mediaQueryHeight = MediaQuery.of(context).size.height;

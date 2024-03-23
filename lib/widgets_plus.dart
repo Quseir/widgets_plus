@@ -20,33 +20,3 @@ export 'themes/textstyle.themes.dart';
 export 'constants/logos.constants.dart';
 export 'constants/icons.constants.dart';
 export 'constants/images.constants.dart';
-
-late double WPWidth;
-late double WPHeight;
-
-late double WPAreaWidth;
-
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    WPWidth = MediaQuery.of(context).size.width;
-    WPAreaWidth = MediaQuery.of(context).size.width - 30 * 2;
-    WPHeight = MediaQuery.of(context).size.height;
-
-    return MaterialApp(
-      title: 'Material App',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Material App Bar'),
-        ),
-        body: const Center(
-          child: Text('Hello World'),
-        ),
-      ),
-    );
-  }
-}
