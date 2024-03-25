@@ -25,11 +25,11 @@ class Themes {
 
     // textfield, textformfield
 // Theme.of(context).textTheme.displayMedium,
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       //
       alignLabelWithHint: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-      labelStyle: const TextStyle(
+      contentPadding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+      labelStyle: TextStyle(
         fontSize: 23,
         color: WPColors.grey4,
         decorationThickness: 60,
@@ -39,11 +39,11 @@ class Themes {
         // hint font size
         fontSize: 20.0,
         // hint color
-        color: WPColors.appWhite.withOpacity(0.5),
+        color: WPColors.grey4,
         fontWeight: FontWeight.normal,
       ),
       // border
-      border: const OutlineInputBorder(
+      border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
@@ -54,7 +54,7 @@ class Themes {
         ),
       ),
       // disabled Border
-      disabledBorder: const OutlineInputBorder(
+      disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
@@ -65,7 +65,7 @@ class Themes {
         ),
       ),
       // enabled border
-      enabledBorder: const OutlineInputBorder(
+      enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           //
@@ -76,7 +76,7 @@ class Themes {
         )),
       ),
       // focused border
-      focusedBorder: const OutlineInputBorder(
+      focusedBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           color: WPColors.blue,
@@ -88,7 +88,7 @@ class Themes {
         ),
       ),
       // error Border
-      errorBorder: const OutlineInputBorder(
+      errorBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           color: WPColors.pink,
@@ -97,11 +97,11 @@ class Themes {
           TextFieldSettings.borderRadius,
         )),
       ),
-      errorStyle: const TextStyle(
+      errorStyle: TextStyle(
         color: WPColors.pink,
       ),
       // focused Error Border
-      focusedErrorBorder: const OutlineInputBorder(
+      focusedErrorBorder: OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthLarge,
           color: WPColors.pink,
@@ -110,7 +110,7 @@ class Themes {
           TextFieldSettings.borderRadius,
         )),
       ),
-      counterStyle: const TextStyle(
+      counterStyle: TextStyle(
         color: WPColors.grey4,
       ),
       errorMaxLines: 1,
