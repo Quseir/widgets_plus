@@ -19,11 +19,6 @@ class Themes {
     // Background Color
     scaffoldBackgroundColor: WPColors.appWhite,
 
-    appBarTheme: const AppBarTheme(
-      color: WPColors.appWhite,
-      foregroundColor: WPColors.fireboxBlack,
-    ),
-
     // textfield, textformfield
 // Theme.of(context).textTheme.displayMedium,
     inputDecorationTheme: InputDecorationTheme(
