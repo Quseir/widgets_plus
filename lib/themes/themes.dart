@@ -153,15 +153,56 @@ class Themes {
     //
 
     textTheme: const TextTheme().copyWith(
-      bodySmall: const TextStyle(color: Colors.red),
-      bodyMedium: const TextStyle(color: Colors.red),
-      bodyLarge: const TextStyle(color: Colors.red),
-      labelSmall: const TextStyle(color: Colors.red),
-      labelMedium: const TextStyle(color: Colors.red),
-      labelLarge: const TextStyle(color: Colors.red),
-      displaySmall: const TextStyle(color: Colors.red),
-      displayMedium: const TextStyle(color: Colors.red),
-      displayLarge: const TextStyle(color: Colors.red),
+      // display
+      displayLarge: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      displayMedium: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      displaySmall: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      // headline
+      headlineLarge: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      headlineMedium: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      headlineSmall: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      // title
+      titleLarge: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      titleMedium: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      titleSmall: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      // body
+      bodyLarge: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      bodyMedium: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      bodySmall: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      // label
+      labelLarge: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      labelMedium: const TextStyle(
+        color: WPColors.appWhite,
+      ),
+      labelSmall: const TextStyle(
+        color: WPColors.appWhite,
+      ),
     ),
 
     bottomAppBarTheme: const BottomAppBarTheme(
