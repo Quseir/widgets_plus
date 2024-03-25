@@ -10,12 +10,15 @@ class Themes {
     package: 'widgets_plus',
     fontFamily: 'SegoeUI',
 
+    primaryColorLight: WPColors.fireboxLight,
     primaryColor: WPColors.fireboxBlack,
+    primaryColorDark: WPColors.fireboxDark,
 
     brightness: Brightness.light,
 
     // Background Color
     scaffoldBackgroundColor: WPColors.appWhite,
+
     appBarTheme: const AppBarTheme(
       color: WPColors.appWhite,
       foregroundColor: WPColors.fireboxBlack,
@@ -137,8 +140,19 @@ class Themes {
   static final dark = ThemeData(
     package: 'widgets_plus',
     fontFamily: 'SegoeUI',
+    //
+
+    //
+    primaryColorLight: WPColors.appWhiteLight,
     primaryColor: WPColors.appWhite,
-    brightness: Brightness.dark,
+    primaryColorDark: WPColors.appWhiteDark,
+    //
+
+    // Background Color
+    scaffoldBackgroundColor: WPColors.fireboxBlack,
+    //
+
+    //
     inputDecorationTheme: const InputDecorationTheme(
       fillColor: Colors.white10,
       filled: true,

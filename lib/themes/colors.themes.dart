@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 class WPColors {
   static const Color gray = Color(0xffe1e3e1);
 
+  static const Color appWhiteLight = Color(0xfffbfbfb);
   static const Color appWhite = Color(0xfffbfbfb);
+  static const Color appWhiteDark = Color(0xffd1d1d1);
   static const Color veryLightWhite = Color(0xffF8F8F8);
   static const Color veryLightGray = Color(0xffE8E8E8);
   static const Color lightGray = Color(0xffD8D8D8);
@@ -33,6 +35,12 @@ class WPColors {
   static const Color veryDarkGray1 = Color(0xff383838);
   static const Color veryDarkGray2 = Color(0xff282828);
   static const Color charcoalBlack = Color(0xff181818);
+
+  //
+
+  static const Color rust = Color(0xffe8594b);
+  static const Color seafoamGreen = Color(0xff20be79);
+  //
 
   static const Color greyWidgets = Color(0xfffafafa);
   static const Color greyApp = Color(0xfff3f6fb);
@@ -75,7 +83,9 @@ class WPColors {
   static const Color mapsLightBrown = Color(0xffbca586);
   static const Color mapsDarkBrown = Color(0xff9c8679);
 
+  static const Color fireboxLight = Color(0xff2d2c31);
   static const Color fireboxBlack = Color(0xff1c1b22);
+  static const Color fireboxDark = Color(0xff131121);
   static const Color fireboxLightBlack = Color(0xff2b2a33);
   static const Color firefoxFayrouz = Color(0xff00ddff);
   static const Color firefoxLightFayrouz = Color(0xff80ebff);
