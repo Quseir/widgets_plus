@@ -19,6 +19,8 @@ class Themes {
     // Background Color
     scaffoldBackgroundColor: WPColors.appWhite,
 
+    bottomAppBarTheme: const BottomAppBarTheme(color: Colors.pink),
+
     // textfield, textformfield
 // Theme.of(context).textTheme.displayMedium,
     inputDecorationTheme: InputDecorationTheme(
@@ -147,6 +149,8 @@ class Themes {
     // Background Color
     scaffoldBackgroundColor: WPColors.fireboxBlack,
     //
+
+    bottomAppBarTheme: const BottomAppBarTheme(color: Colors.amber),
 
     //
     inputDecorationTheme: const InputDecorationTheme(
