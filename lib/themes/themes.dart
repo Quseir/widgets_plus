@@ -152,6 +152,18 @@ class Themes {
     scaffoldBackgroundColor: WPColors.fireboxBlack,
     //
 
+    textTheme: const TextTheme().copyWith(
+      bodySmall: const TextStyle(color: Colors.red),
+      bodyMedium: const TextStyle(color: Colors.red),
+      bodyLarge: const TextStyle(color: Colors.red),
+      labelSmall: const TextStyle(color: Colors.red),
+      labelMedium: const TextStyle(color: Colors.red),
+      labelLarge: const TextStyle(color: Colors.red),
+      displaySmall: const TextStyle(color: Colors.red),
+      displayMedium: const TextStyle(color: Colors.red),
+      displayLarge: const TextStyle(color: Colors.red),
+    ),
+
     bottomAppBarTheme: const BottomAppBarTheme(
       color: WPColors.fireboxBlack,
     ),
