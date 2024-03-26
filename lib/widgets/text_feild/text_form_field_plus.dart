@@ -140,7 +140,13 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
                 margin: const EdgeInsets.symmetric(horizontal: 9),
                 child: Text(
                   widget.labelText ?? '',
-                  style: const TextStyle(fontSize: 22),
+                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                        color: Theme.of(context)
+                            .textTheme
+                            .titleLarge!
+                            .color!
+                            .withOpacity(0.85),
+                      ),
                 ),
               )
             : null,
