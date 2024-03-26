@@ -25,17 +25,17 @@ class Themes {
 
     // textfield, textformfield
 // Theme.of(context).textTheme.displayMedium,
-    inputDecorationTheme: const InputDecorationTheme(
+    inputDecorationTheme: InputDecorationTheme(
       //
       alignLabelWithHint: true,
-      contentPadding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-      labelStyle: TextStyle(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+      labelStyle: const TextStyle(
         fontSize: 23,
         color: WPColors.grey4,
         decorationThickness: 60,
       ),
       // hint
-      hintStyle: TextStyle(
+      hintStyle: const TextStyle(
         // hint font size
         fontSize: 20.0,
         // hint color
@@ -43,7 +43,7 @@ class Themes {
         fontWeight: FontWeight.normal,
       ),
       // border
-      border: OutlineInputBorder(
+      border: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
@@ -54,7 +54,7 @@ class Themes {
         ),
       ),
       // disabled Border
-      disabledBorder: OutlineInputBorder(
+      disabledBorder: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(
           TextFieldSettings.borderRadius,
         )),
@@ -65,7 +65,7 @@ class Themes {
         ),
       ),
       // enabled border
-      enabledBorder: OutlineInputBorder(
+      enabledBorder: const OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           //
@@ -76,7 +76,7 @@ class Themes {
         )),
       ),
       // focused border
-      focusedBorder: OutlineInputBorder(
+      focusedBorder: const OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           color: WPColors.blue,
@@ -88,7 +88,7 @@ class Themes {
         ),
       ),
       // error Border
-      errorBorder: OutlineInputBorder(
+      errorBorder: const OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthMedium,
           color: WPColors.pink,
@@ -97,11 +97,11 @@ class Themes {
           TextFieldSettings.borderRadius,
         )),
       ),
-      errorStyle: TextStyle(
+      errorStyle: const TextStyle(
         color: WPColors.pink,
       ),
       // focused Error Border
-      focusedErrorBorder: OutlineInputBorder(
+      focusedErrorBorder: const OutlineInputBorder(
         borderSide: BorderSide(
           width: TextFieldSettings.borderSideWidthLarge,
           color: WPColors.pink,
@@ -110,12 +110,11 @@ class Themes {
           TextFieldSettings.borderRadius,
         )),
       ),
-      counterStyle: TextStyle(
+      counterStyle: const TextStyle(
         color: WPColors.grey4,
       ),
       errorMaxLines: 1,
-      fillColor: WPColors.veryLightWhite,
-      filled: true,
+      fillColor: WPColors.fireboxBlack.withOpacity(0.015),
     ),
 
 // elevated Button Theme
@@ -209,12 +208,102 @@ class Themes {
       color: WPColors.fireboxBlack,
     ),
 
-    //
-    inputDecorationTheme: const InputDecorationTheme(
-      fillColor: Colors.white10,
-      filled: true,
-      focusColor: Colors.amberAccent,
+    inputDecorationTheme: InputDecorationTheme(
+      //
+      alignLabelWithHint: true,
+      //
+      contentPadding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+      //
+      labelStyle: TextStyle(
+        fontSize: 23,
+        color: WPColors.appWhite.withOpacity(0.8),
+        decorationThickness: 60,
+      ),
+
+      // hint
+      hintStyle: TextStyle(
+        // hint font size
+        fontSize: 20.0,
+        // hint color
+        color: WPColors.appWhite.withOpacity(0.3),
+        fontWeight: FontWeight.normal,
+      ),
+      // border
+      border: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthMedium,
+          //
+          color: WPColors.appWhite.withOpacity(0.3),
+        ),
+      ),
+      // disabled Border
+      disabledBorder: OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthMedium,
+          //
+          color: WPColors.appWhite.withOpacity(0.3),
+        ),
+      ),
+      // enabled border
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthMedium,
+          //
+          color: WPColors.appWhite.withOpacity(0.3),
+        ),
+        borderRadius: const BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
+      ),
+      // focused border
+      focusedBorder: const OutlineInputBorder(
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthMedium,
+          color: WPColors.blue,
+        ),
+        borderRadius: BorderRadius.all(
+          Radius.circular(
+            TextFieldSettings.borderRadius,
+          ),
+        ),
+      ),
+      // error Border
+      errorBorder: const OutlineInputBorder(
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthMedium,
+          color: WPColors.pink,
+        ),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
+      ),
+      errorStyle: const TextStyle(
+        color: WPColors.pink,
+      ),
+      // focused Error Border
+      focusedErrorBorder: const OutlineInputBorder(
+        borderSide: BorderSide(
+          width: TextFieldSettings.borderSideWidthLarge,
+          color: WPColors.pink,
+        ),
+        borderRadius: BorderRadius.all(Radius.circular(
+          TextFieldSettings.borderRadius,
+        )),
+      ),
+      counterStyle: const TextStyle(
+        color: WPColors.grey4,
+      ),
+      errorMaxLines: 1,
+
+      fillColor: WPColors.appWhite.withOpacity(0.025),
     ),
+
     //
     // elevated Button Theme
     //

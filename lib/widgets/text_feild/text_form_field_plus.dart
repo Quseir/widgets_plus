@@ -111,7 +111,8 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
         // fill
         filled: widget.filled ?? false,
         // fill color
-        fillColor: widget.fillColor ?? WPColors.veryLightWhite,
+        fillColor: widget.fillColor ??
+            Theme.of(context).inputDecorationTheme.fillColor,
         //
 
         /*
