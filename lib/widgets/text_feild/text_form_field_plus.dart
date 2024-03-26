@@ -32,6 +32,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.enabledBorderWidth,
     this.helperText,
     this.filled,
+    this.hintStyleColor,
   });
 
   final Color? fillColor;
@@ -59,6 +60,7 @@ class TextFormFieldPlus extends StatefulWidget {
   //
   final double? enabledBorderWidth;
   final Color? enabledBorderColor;
+  final Color? hintStyleColor;
   //
   final TextInputType? keyboardType;
 
@@ -119,6 +121,11 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
           @hintText
           */
         hintText: widget.hintText,
+
+        hintStyle: TextStyle(
+          color: widget.hintStyleColor ??
+              Theme.of(context).inputDecorationTheme.hintStyle!.color,
+        ),
 
         helperText: widget.helperText,
         // helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
