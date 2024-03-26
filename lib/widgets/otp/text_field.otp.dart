@@ -58,15 +58,14 @@ class _OtpState extends State<OtpPlus> {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      // autofocus: true,
       controller: widget.controller,
       decoration: InputDecoration(
         // fill
         filled: widget.filled ?? false,
         // fill color
-        fillColor: widget.fillColor ?? WPColors.veryLightWhite,
+        fillColor: widget.fillColor ??
+            Theme.of(context).inputDecorationTheme.fillColor,
         errorText: widget.validate ? widget.validateText : null,
-
         hintText: widget.hintText ?? 'Code',
 
         // label
@@ -79,72 +78,83 @@ class _OtpState extends State<OtpPlus> {
                 ),
               )
             : null,
-
         prefixIcon: codeStatus == CodeStatus.update
             ? Padding(
                 padding: const EdgeInsets.all(5),
-                child: CircleAvatar(
-                  backgroundColor: Colors.white10,
-                  // radius: 12,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    icon: const Icon(
-                      Icons.refresh_outlined,
-                      color: Colors.black45,
+                child: Container(
+                  margin: const EdgeInsetsDirectional.symmetric(horizontal: 5),
+                  child: CircleAvatar(
+                    backgroundColor: WPColors.appWhite.withOpacity(0),
+                    // radius: 12,
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(
+                        Icons.refresh_outlined,
+                        color: WPColors.darkGray,
+                      ),
+                      color: const Color(0xff5f6368),
+                      onPressed: () {},
                     ),
-                    color: const Color(0xff5f6368),
-                    onPressed: () {},
                   ),
                 ),
               )
             : codeStatus == CodeStatus.success
-                ? const Padding(
-                    padding: EdgeInsets.all(5),
-                    child: CircleAvatar(
-                      backgroundColor: Colors.white10,
-                      // radius: 12,
-                      child: Icon(
-                        Icons.task_alt_outlined,
-                        color: Colors.green,
+                ? Container(
+                    margin:
+                        const EdgeInsetsDirectional.symmetric(horizontal: 5),
+                    child: Padding(
+                      padding: const EdgeInsets.all(5),
+                      child: CircleAvatar(
+                        backgroundColor: WPColors.appWhite.withOpacity(0),
+                        // radius: 12,
+                        child: const Icon(
+                          Icons.task_alt_outlined,
+                          color: Colors.green,
+                        ),
                       ),
                     ),
                   )
                 : codeStatus == CodeStatus.failed
-                    ? const Padding(
-                        padding: EdgeInsets.all(5),
-                        child: CircleAvatar(
-                          backgroundColor: Colors.white10,
-                          // radius: 12,
-                          child: Icon(
-                            Icons.error_outline_outlined,
-                            color: WPColors.pink,
+                    ? Container(
+                        margin: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 5,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(5),
+                          child: CircleAvatar(
+                            backgroundColor: WPColors.appWhite.withOpacity(0),
+                            // radius: 12,
+                            child: const Icon(
+                              Icons.error_outline_outlined,
+                              color: WPColors.pink,
+                            ),
                           ),
                         ),
                       )
                     : null,
         suffixIcon: widget.controller!.text.isNotEmpty
-            ? Padding(
-                padding: const EdgeInsets.all(5),
-                child: CircleAvatar(
-                  backgroundColor: Colors.white10,
-                  // radius: 12,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    icon: const Icon(Icons.close_outlined),
-                    color: const Color(0xff5f6368),
-                    onPressed: () {
-                      widget.controller!.clear();
-                      codeStatus = CodeStatus.update;
-                      widget.validate = false;
-                      setState(() {});
-                    },
+            ? Container(
+                margin: const EdgeInsetsDirectional.symmetric(horizontal: 5),
+                child: Padding(
+                  padding: const EdgeInsets.all(5),
+                  child: CircleAvatar(
+                    backgroundColor: WPColors.appWhite.withOpacity(0),
+                    // radius: 12,
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(Icons.close_outlined),
+                      color: const Color(0xff5f6368),
+                      onPressed: () {
+                        widget.controller!.clear();
+                        codeStatus = CodeStatus.update;
+                        widget.validate = false;
+                        setState(() {});
+                      },
+                    ),
                   ),
                 ),
               )
-            : const CircleAvatar(
-                backgroundColor: Colors.white10,
-                // radius: 12,
-              ),
+            : null,
       ),
       maxLength: widget.maxLength ?? 6,
       textAlign: widget.textAlign ?? TextAlign.center,
