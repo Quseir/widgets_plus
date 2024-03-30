@@ -117,6 +117,11 @@ class Themes {
       fillColor: WPColors.fireboxBlack.withOpacity(0.015),
     ),
 
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: WPColors.deepBurgundy,
+      elevation: 0,
+    ),
+
 // elevated Button Theme
 
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -302,6 +307,11 @@ class Themes {
       errorMaxLines: 1,
 
       fillColor: WPColors.appWhite.withOpacity(0.025),
+    ),
+
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: WPColors.deepBurgundy,
+      elevation: 0,
     ),
 
     //
