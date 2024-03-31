@@ -13,6 +13,7 @@ class AvatarWithoutName extends StatelessWidget {
     this.storyBorderwidth = 2.5,
     this.onlineColor = Colors.green,
     required this.image,
+    this.onLineBorderColor,
   });
 
   final bool isStory;
@@ -20,6 +21,7 @@ class AvatarWithoutName extends StatelessWidget {
   final String image;
   final double size;
   final Color storyColor;
+  final Color? onLineBorderColor;
   final double storyBorderwidth;
   final Color onlineColor;
 
@@ -98,7 +100,7 @@ class AvatarWithoutName extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           width: size / 100 * 2.8,
-                          color: AvatarColors.white,
+                          color: onLineBorderColor ?? Colors.transparent,
                         )),
                   ),
                 )

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/colors/main.colors.dart';
+
 import 'package:widgets_plus/widgets/avatar/avatar_without_name.avatar.dart';
 
 class AvatarWithName extends StatelessWidget {
