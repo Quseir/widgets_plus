@@ -59,12 +59,14 @@ class AvatarWithName extends StatelessWidget {
             name,
             style: Theme.of(context).textTheme.titleSmall!.merge(
                   TextStyle(
-                      fontSize: nameSize != null
-                          ? nameSize! / 100 * 18.18
-                          : size / 100 * 18.18,
-                      overflow: TextOverflow.ellipsis,
-                      color: nameColor ?? Theme.of(context).primaryColor),
+                    fontSize: nameSize != null
+                        ? nameSize! / 100 * 18.18
+                        : size / 100 * 18.18,
+                    overflow: TextOverflow.ellipsis,
+                    color: nameColor ?? Theme.of(context).primaryColor,
+                  ),
                 ),
+            textAlign: TextAlign.center,
           ),
         ),
       ],
