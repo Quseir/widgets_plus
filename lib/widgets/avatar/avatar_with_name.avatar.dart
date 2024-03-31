@@ -16,7 +16,7 @@ class AvatarWithName extends StatelessWidget {
     this.name = 'Anonymouse',
     this.styleName,
     this.nameSize,
-    this.nameColor = WPColors.fireboxBlack,
+    this.nameColor,
   });
 
   final bool isStory;
@@ -28,7 +28,7 @@ class AvatarWithName extends StatelessWidget {
   final Color storyColor;
   final double storyBorderwidth;
   final double? nameSize;
-  final Color nameColor;
+  final Color? nameColor;
   final Color onlineColor;
   final TextStyle? styleName;
 
@@ -62,7 +62,7 @@ class AvatarWithName extends StatelessWidget {
                           ? nameSize! / 100 * 18.18
                           : size / 100 * 18.18,
                       overflow: TextOverflow.ellipsis,
-                      color: nameColor),
+                      color: nameColor ?? Theme.of(context).primaryColor),
                 ),
           ),
         ),
