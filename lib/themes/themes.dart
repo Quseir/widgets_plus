@@ -14,6 +14,12 @@ class Themes {
     primaryColor: WPColors.fireboxBlack,
     primaryColorDark: WPColors.fireboxDark,
 
+//
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+//
+
     brightness: Brightness.light,
 
     // Background Color
@@ -151,6 +157,12 @@ class Themes {
     primaryColor: WPColors.appWhite,
     primaryColorDark: WPColors.appWhiteDark,
     //
+
+    //
+    splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+//
 
     // Background Color
     scaffoldBackgroundColor: WPColors.fireboxBlack,
