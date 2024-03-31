@@ -100,7 +100,8 @@ class AvatarWithoutName extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           width: size / 100 * 2.8,
-                          color: onLineBorderColor ?? Colors.transparent,
+                          color: onLineBorderColor ??
+                              Theme.of(context).primaryColor.withOpacity(0),
                         )),
                   ),
                 )
