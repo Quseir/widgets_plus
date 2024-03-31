@@ -101,7 +101,7 @@ class AvatarWithoutName extends StatelessWidget {
                         border: Border.all(
                           width: size / 100 * 2.8,
                           color: onLineBorderColor ??
-                              Theme.of(context).primaryColor.withOpacity(0),
+                              Theme.of(context).scaffoldBackgroundColor,
                         )),
                   ),
                 )
