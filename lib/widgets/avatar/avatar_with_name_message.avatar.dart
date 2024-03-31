@@ -165,12 +165,12 @@ class AvatarCardMessage extends StatelessWidget {
                                   .merge(
                                     isbold
                                         ? const TextStyle(
-                                            color: WPColors.fireboxBlack,
                                             fontWeight: FontWeight.w600,
                                             overflow: TextOverflow.ellipsis,
                                           )
                                         : TextStyle(
-                                            color: WPColors.fireboxBlack
+                                            color: Theme.of(context)
+                                                .primaryColor
                                                 .withOpacity(0.6),
                                             fontWeight: FontWeight.w500,
                                             overflow: TextOverflow.ellipsis,
@@ -186,7 +186,6 @@ class AvatarCardMessage extends StatelessWidget {
                                   Theme.of(context).textTheme.titleSmall!.merge(
                                         isbold
                                             ? const TextStyle(
-                                                color: WPColors.fireboxBlack,
                                                 fontWeight: FontWeight.w600,
                                                 overflow: TextOverflow.ellipsis,
                                               )
