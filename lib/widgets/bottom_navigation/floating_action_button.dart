@@ -20,13 +20,20 @@ class WPFloatingActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return isEnableButton
-        ? FloatingActionButton(
-            tooltip: 'Increment',
-            shape: RoundedRectangleBorder(
+        ? Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                  width: 2.5, color: Theme.of(context).scaffoldBackgroundColor),
               borderRadius: BorderRadius.circular(30),
             ),
-            onPressed: onPressed,
-            child: icon,
+            child: FloatingActionButton(
+              tooltip: 'Increment',
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+              onPressed: onPressed,
+              child: icon,
+            ),
           )
         : const SizedBox.shrink();
   }
