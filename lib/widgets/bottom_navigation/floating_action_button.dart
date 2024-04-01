@@ -23,7 +23,7 @@ class WPFloatingActionButton extends StatelessWidget {
         ? Container(
             decoration: BoxDecoration(
               border: Border.all(
-                  width: 2.5, color: Theme.of(context).scaffoldBackgroundColor),
+                  width: 3.5, color: Theme.of(context).scaffoldBackgroundColor),
               borderRadius: BorderRadius.circular(30),
             ),
             child: FloatingActionButton(
