@@ -14,12 +14,6 @@ class Themes {
     primaryColor: WPColors.fireboxBlack,
     primaryColorDark: WPColors.fireboxDark,
 
-//
-    splashColor: Colors.transparent,
-    highlightColor: Colors.transparent,
-    hoverColor: Colors.transparent,
-//
-
     brightness: Brightness.light,
 
     // Background Color
@@ -123,11 +117,34 @@ class Themes {
       fillColor: WPColors.fireboxBlack.withOpacity(0.015),
     ),
 
+    //
+    // splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+    //
+
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: WPColors.deepBurgundy,
+      backgroundColor: WPColors.pink,
       elevation: 0,
+      foregroundColor: WPColors.appWhite,
     ),
 
+    //
+    // Bottom Navigation Bar Theme
+    //
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: WPColors.appWhiteDark.withOpacity(0.1),
+      selectedItemColor: WPColors.fireboxDark,
+      elevation: 0,
+      selectedLabelStyle: const TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 13,
+      ),
+      unselectedLabelStyle: const TextStyle(
+        fontSize: 13,
+      ),
+      unselectedItemColor: WPColors.fireboxDark.withOpacity(0.55),
+    ),
 // elevated Button Theme
 
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -147,6 +164,21 @@ class Themes {
     ),
   );
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
   static final dark = ThemeData(
     package: 'widgets_plus',
     fontFamily: 'SegoeUI',
@@ -157,12 +189,6 @@ class Themes {
     primaryColor: WPColors.appWhite,
     primaryColorDark: WPColors.appWhiteDark,
     //
-
-    //
-    splashColor: Colors.transparent,
-    highlightColor: Colors.transparent,
-    hoverColor: Colors.transparent,
-//
 
     // Background Color
     scaffoldBackgroundColor: WPColors.fireboxBlack,
@@ -322,9 +348,16 @@ class Themes {
     ),
 
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: WPColors.deepBurgundy,
+      backgroundColor: WPColors.pink,
       elevation: 0,
+      foregroundColor: WPColors.appWhite,
     ),
+
+    //
+    // splashColor: Colors.transparent,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+    //
 
     //
     // elevated Button Theme
@@ -343,6 +376,19 @@ class Themes {
               BorderRadius.circular(ButtonSettings.borderRadius), // <-- Radius
         ),
       ),
+    ),
+
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: WPColors.fireboxLight,
+      selectedItemColor: WPColors.appWhite,
+      selectedLabelStyle: const TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 13,
+      ),
+      unselectedLabelStyle: const TextStyle(
+        fontSize: 13,
+      ),
+      unselectedItemColor: WPColors.appWhite.withOpacity(0.55),
     ),
   );
 }
