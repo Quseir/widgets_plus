@@ -127,6 +127,7 @@ class Themes {
       backgroundColor: WPColors.pink,
       elevation: 0,
       foregroundColor: WPColors.appWhite,
+      focusElevation: 0,
     ),
 
     //
@@ -351,6 +352,7 @@ class Themes {
       backgroundColor: WPColors.pink,
       elevation: 0,
       foregroundColor: WPColors.appWhite,
+      focusElevation: 0,
     ),
 
     //
