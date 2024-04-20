@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+
+import 'colors.themes.dart';
+
+class WPBottomNavigationBarTheme {
+  // private class
+  WPBottomNavigationBarTheme._();
+
+  //
+  // Light Bottom Navigation Bar ThemeData
+  //
+  static BottomNavigationBarThemeData light = BottomNavigationBarThemeData(
+    backgroundColor: WPColors.appWhiteDark.withOpacity(0.1),
+    selectedItemColor: WPColors.fireboxDark,
+    elevation: 0,
+    selectedLabelStyle: const TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 13,
+    ),
+    unselectedLabelStyle: const TextStyle(
+      fontSize: 13,
+    ),
+    unselectedItemColor: WPColors.fireboxDark.withOpacity(0.55),
+  );
+
+  //
+  //  Dark Bottom Navigation Bar ThemeData
+  //
+  static BottomNavigationBarThemeData dark = BottomNavigationBarThemeData(
+    backgroundColor: WPColors.fireboxLight,
+    selectedItemColor: WPColors.appWhite,
+    selectedLabelStyle: const TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 13,
+    ),
+    unselectedLabelStyle: const TextStyle(
+      fontSize: 13,
+    ),
+    unselectedItemColor: WPColors.appWhite.withOpacity(0.55),
+  );
+}
