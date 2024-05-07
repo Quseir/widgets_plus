@@ -1,13 +1,17 @@
+import 'package:ects/core/themes/badge_theme.dart';
+import 'package:ects/core/themes/icon_button_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/themes/floating_action_button_theme.dart';
+import 'package:ects/core/themes/bottom_app_bar_theme.dart';
+import 'package:ects/core/themes/bottom_navigation_bar_theme.dart';
+import 'package:ects/core/themes/color_scheme.dart';
+import 'package:ects/core/themes/elevated_button_theme.dart';
+import 'package:ects/core/themes/floating_action_button_theme.dart';
+import 'package:ects/core/themes/input_decoration_theme.dart';
+import 'package:ects/core/themes/text_themes.dart';
 
-import 'bottom_app_bar_theme.dart';
-import 'bottom_navigation_bar_theme.dart';
-import 'color_scheme.dart';
 import 'colors.themes.dart';
-import 'elevated_button_theme.dart';
-import 'input_decoration_theme.dart';
-import 'text_themes.dart';
+import 'divider_theme.dart';
+import 'filled_button_theme.dart';
 
 class Themes {
   Themes._();
@@ -54,9 +58,30 @@ class Themes {
     //
     bottomNavigationBarTheme: WPBottomNavigationBarTheme.light,
     //
-    // elevated Button Theme
+    // Elevated Button Theme
     //
     elevatedButtonTheme: WPElevatedButton.light,
+    //
+    // Icon Button Theme
+    //
+    iconButtonTheme: WPIconButtonTheme.light,
+    //
+    // Badge Theme
+    //
+    badgeTheme: WPBadgeThemeData.light,
+    //
+    // Button Theme
+    //
+    // buttonTheme: WPButtonTheme.light,
+
+    //
+    // Filled Button Theme
+    //
+    filledButtonTheme: WPFilledButtonTheme.light,
+    //
+    // Divider Theme
+    //
+    dividerTheme: WPDividerTheme.light,
   );
 
 //
@@ -110,5 +135,26 @@ class Themes {
     // bottom Navigation Bar Theme
     //
     bottomNavigationBarTheme: WPBottomNavigationBarTheme.dark,
+    //
+    // Icon Button Theme
+    //
+    iconButtonTheme: WPIconButtonTheme.dark,
+    //
+    // Badge Theme
+    //
+    badgeTheme: WPBadgeThemeData.dark,
+    //
+    // Button Theme
+    //
+    // buttonTheme: WPButtonTheme.dark,
+
+    //
+    // Filled Button Theme
+    //
+    filledButtonTheme: WPFilledButtonTheme.dark,
+    //
+    // Divider Theme
+    //
+    dividerTheme: WPDividerTheme.dark,
   );
 }
