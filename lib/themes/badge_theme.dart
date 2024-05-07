@@ -1,5 +1,6 @@
-import 'package:ects/core/themes/colors.themes.dart';
 import 'package:flutter/material.dart';
+
+import 'colors.themes.dart';
 
 class WPBadgeThemeData {
   // private class

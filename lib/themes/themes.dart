@@ -1,17 +1,17 @@
-import 'package:ects/core/themes/badge_theme.dart';
-import 'package:ects/core/themes/icon_button_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:ects/core/themes/bottom_app_bar_theme.dart';
-import 'package:ects/core/themes/bottom_navigation_bar_theme.dart';
-import 'package:ects/core/themes/color_scheme.dart';
-import 'package:ects/core/themes/elevated_button_theme.dart';
-import 'package:ects/core/themes/floating_action_button_theme.dart';
-import 'package:ects/core/themes/input_decoration_theme.dart';
-import 'package:ects/core/themes/text_themes.dart';
 
+import 'badge_theme.dart';
+import 'bottom_app_bar_theme.dart';
+import 'bottom_navigation_bar_theme.dart';
+import 'color_scheme.dart';
 import 'colors.themes.dart';
 import 'divider_theme.dart';
+import 'elevated_button_theme.dart';
 import 'filled_button_theme.dart';
+import 'floating_action_button_theme.dart';
+import 'icon_button_theme.dart';
+import 'input_decoration_theme.dart';
+import 'text_themes.dart';
 
 class Themes {
   Themes._();

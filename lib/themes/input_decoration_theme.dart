@@ -1,5 +1,5 @@
-import 'package:ects/core/settings/textfield.settings.dart';
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/settings/textfield.settings.dart';
 
 import 'colors.themes.dart';
 

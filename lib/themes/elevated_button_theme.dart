@@ -1,5 +1,5 @@
-import 'package:ects/core/settings/button.settings.dart';
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/settings/button.settings.dart';
 
 import 'colors.themes.dart';
 
