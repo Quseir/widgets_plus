@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/themes/colors.themes.dart';
+
+import '../../themes/colors.themes.dart';
 
 class OtpPlus extends StatefulWidget {
-  OtpPlus({
+  const OtpPlus({
     super.key,
     this.hintText,
     this.maxLength,
@@ -35,7 +36,7 @@ class OtpPlus extends StatefulWidget {
   final Color? textColor;
   final Color? fillColor;
 
-  TextEditingController? controller;
+  final TextEditingController? controller;
   final bool? suffixIconEnable;
   final bool? filled;
   final bool? labelEnable;
@@ -43,7 +44,7 @@ class OtpPlus extends StatefulWidget {
   final String? labelText;
   final dynamic screen;
 
-  bool validate;
+  final bool validate;
   final String? validateText;
 
   final bool? autoNavigation;
@@ -54,6 +55,8 @@ class OtpPlus extends StatefulWidget {
 
 class _OtpState extends State<OtpPlus> {
   CodeStatus? codeStatus;
+  //
+  late bool validate = widget.validate;
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +150,7 @@ class _OtpState extends State<OtpPlus> {
                       onPressed: () {
                         widget.controller!.clear();
                         codeStatus = CodeStatus.update;
-                        widget.validate = false;
+                        validate = false;
                         setState(() {});
                       },
                     ),
@@ -170,7 +173,7 @@ class _OtpState extends State<OtpPlus> {
         setState(() {});
         if (currentCode.length == 6 && (currentCode == widget.code)) {
           codeStatus = CodeStatus.success;
-          widget.validate = false;
+          validate = false;
           //
           // Automatic navigation after entering the value correctly
           if (widget.autoNavigation == true) {
@@ -179,7 +182,7 @@ class _OtpState extends State<OtpPlus> {
           }
         } else if (currentCode.length == 6 && (currentCode != widget.code)) {
           codeStatus = CodeStatus.failed;
-          widget.validate = true;
+          validate = true;
         } else {
           codeStatus = CodeStatus.update;
         }

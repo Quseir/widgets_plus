@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
 
 class WPFloatingActionButton extends StatelessWidget {
-  WPFloatingActionButton({
+  const WPFloatingActionButton({
     super.key,
     this.isEnableButton = false,
     this.onPressed,
@@ -15,7 +15,7 @@ class WPFloatingActionButton extends StatelessWidget {
 
   final bool isEnableButton;
   final Widget icon;
-  void Function()? onPressed;
+  final void Function()? onPressed;
 
   @override
   Widget build(BuildContext context) {

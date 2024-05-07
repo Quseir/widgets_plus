@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/widgets/buttons/enum.button.dart';
+
+import 'enum.button.dart';
 
 class ElevatedButtonPlus extends StatelessWidget {
-  ElevatedButtonPlus({
+  const ElevatedButtonPlus({
     super.key,
     this.width,
     this.height,
@@ -23,24 +24,14 @@ class ElevatedButtonPlus extends StatelessWidget {
   final double? borderRadius;
 
   final String text;
-  void Function()? onPressed;
+  final void Function()? onPressed;
 
   final double? heightRatio;
 
-  ButtonWidthStatus widthStatus;
-
-  late double WPWidth;
-  late double WPAreaWidth;
-  late double WPHeight;
+  final ButtonWidthStatus widthStatus;
 
   @override
   Widget build(BuildContext context) {
-    //
-    //
-    WPWidth = MediaQuery.of(context).size.width;
-    WPAreaWidth = MediaQuery.of(context).size.width - 30 * 2;
-    WPHeight = MediaQuery.of(context).size.height;
-
     //
     //
     double mediaQueryWidth = MediaQuery.of(context).size.width;

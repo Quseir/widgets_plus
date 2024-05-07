@@ -1,5 +1,7 @@
 library widgets_plus;
 
+import 'package:flutter/material.dart';
+
 //
 export 'widgets/buttons/elevated_button_plus.dart';
 export 'widgets/text_feild/text_form_field_plus.dart';
@@ -17,4 +19,9 @@ export 'themes/textstyle.themes.dart';
 //
 export 'constants/logos.constants.dart';
 export 'constants/icons.constants.dart';
-export 'constants/images.constants.dart';
+
+BuildContext context = context;
+
+double wpWidth = MediaQuery.of(context).size.width;
+double wpAreaWidth = wpWidth - 30 * 2;
+double wpHeight = MediaQuery.of(context).size.height;

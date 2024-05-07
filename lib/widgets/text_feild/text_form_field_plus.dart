@@ -1,9 +1,9 @@
-import 'package:widgets_plus/themes/colors.themes.dart';
-
 import 'package:flutter/material.dart';
 
+import '../../themes/colors.themes.dart';
+
 class TextFormFieldPlus extends StatefulWidget {
-  TextFormFieldPlus({
+  const TextFormFieldPlus({
     super.key,
     required this.hintText,
     this.labelText,
@@ -44,7 +44,7 @@ class TextFormFieldPlus extends StatefulWidget {
   final String? labelText;
   final double? labelSize;
   final IconData? iconData;
-  bool? obscureText;
+  final bool? obscureText;
   final String? initialValues;
 
   final double? borderRadius;
@@ -68,18 +68,20 @@ class TextFormFieldPlus extends StatefulWidget {
 
   final void Function()? onTapIcon;
   final void Function()? onEditingComplete;
-  void Function(String)? onChanged;
+  final void Function(String)? onChanged;
   final void Function(String)? onFieldSubmitted;
 
   final double bRadius = 5.0;
 
   @override
-  State<TextFormFieldPlus> createState() => _text_form_field_plusState();
+  State<TextFormFieldPlus> createState() => TextFormFieldPlusState();
 }
 
-class _text_form_field_plusState extends State<TextFormFieldPlus> {
+class TextFormFieldPlusState extends State<TextFormFieldPlus> {
   // suffix Icon Status
   bool suffixIconStatus = true;
+  //
+  late bool obscureTextBool;
 
   late IconData? iconChange = widget.suffixIconDefault;
 
@@ -169,7 +171,7 @@ class _text_form_field_plusState extends State<TextFormFieldPlus> {
                         suffixIconStatus =
                             (suffixIconStatus == true) ? false : true;
 
-                        widget.obscureText =
+                        obscureTextBool =
                             (suffixIconStatus == true) ? false : true;
                       });
                     },

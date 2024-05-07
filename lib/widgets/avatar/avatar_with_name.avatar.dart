@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:widgets_plus/widgets/avatar/avatar_without_name.avatar.dart';
+import 'avatar_without_name.avatar.dart';
 
 class AvatarWithName extends StatelessWidget {
   const AvatarWithName({

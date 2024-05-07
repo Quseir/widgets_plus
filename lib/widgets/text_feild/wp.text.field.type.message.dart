@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/themes/colors.themes.dart';
+import 'package:widgets_plus/constants/icons.constants.dart';
+
+import '../../themes/colors.themes.dart';
 
 class WPTextFieldTypeMessage extends StatefulWidget {
   const WPTextFieldTypeMessage({
@@ -20,6 +22,7 @@ class WPTextFieldTypeMessage extends StatefulWidget {
     this.attachFileOnPressed,
     this.emojiViewOnPressed,
     this.sendOnPressed,
+    this.recordOnPressed,
 
     //
   });
@@ -50,16 +53,18 @@ class WPTextFieldTypeMessage extends StatefulWidget {
   final void Function()? attachFileOnPressed;
   final void Function()? emojiViewOnPressed;
   final void Function()? sendOnPressed;
+  final void Function()? recordOnPressed;
 
   @override
   State<WPTextFieldTypeMessage> createState() => WPTextFieldState();
 }
 
 class WPTextFieldState extends State<WPTextFieldTypeMessage> {
+  CodeStatus? codeStatus;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      print(constraints.maxWidth.toString());
       return Container(
         margin: const EdgeInsets.only(bottom: 5, top: 5),
         padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -90,12 +95,20 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
             ),
             Container(
               constraints: BoxConstraints(
-                maxWidth: constraints.maxWidth - 105,
+                maxWidth: constraints.maxWidth - 150,
               ),
               child: TextField(
                 keyboardType: widget.keyboardType,
                 maxLines: widget.maxLines,
                 minLines: widget.minLines,
+                onChanged: (value) {
+                  setState(() {});
+                  if (value.isEmpty && (value == '')) {
+                    codeStatus = CodeStatus.record;
+                  } else {
+                    codeStatus = CodeStatus.send;
+                  }
+                },
 
                 /*
                     @controller
@@ -184,11 +197,33 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
                 ),
               ),
             ),
+            codeStatus == CodeStatus.send
+                ? CircleAvatar(
+                    backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      icon: Icon(widget.sendIcon),
+                      color: WPColors.blue,
+                      onPressed: widget.sendOnPressed,
+                    ),
+                  )
+                : CircleAvatar(
+                    backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(Icons.mic),
+                      color: WPColors.green,
+                      onPressed: widget.recordOnPressed,
+                    ),
+                  ),
+            const SizedBox(
+              width: 5,
+            ),
             CircleAvatar(
               backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
               child: IconButton(
                 padding: EdgeInsets.zero,
-                icon: Icon(widget.sendIcon),
+                icon: Image.asset(ImagesConst.onboardingImageScreenOne),
                 color: WPColors.blue,
                 onPressed: widget.sendOnPressed,
               ),
@@ -199,3 +234,5 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
     });
   }
 }
+
+enum CodeStatus { send, record }

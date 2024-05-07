@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/extensions/dark_mode.extension.dart';
+
 import 'package:widgets_plus/themes/colors.themes.dart';
 
+import '../../widgets_plus.dart';
 import 'enum.button.dart';
 
 class WPGotoButton extends StatefulWidget {
-  WPGotoButton({
+  const WPGotoButton({
     super.key,
     this.width,
     this.height,
@@ -35,9 +37,9 @@ class WPGotoButton extends StatefulWidget {
   final double? borderRadius;
 
   final String text;
-  void Function()? onTap;
+  final void Function()? onTap;
 
-  ButtonWidthStatus widthStatus;
+  final ButtonWidthStatus widthStatus;
 
   final IconData prefixIcon;
   final IconData suffixIcon;
@@ -45,24 +47,16 @@ class WPGotoButton extends StatefulWidget {
   final double prefixIconSize;
   final double suffixIconSize;
 
-  bool isOnTapDown = false;
-  int num = 0;
-
   @override
   State<WPGotoButton> createState() => _WPGotoButtonState();
 }
 
 class _WPGotoButtonState extends State<WPGotoButton> {
-  late double WPWidth;
-  late double WPAreaWidth;
-  late double WPHeight;
+  bool isOnTapDown = false;
+  int num = 0;
 
   @override
   Widget build(BuildContext context) {
-    WPWidth = MediaQuery.of(context).size.width;
-    WPAreaWidth = MediaQuery.of(context).size.width - 30 * 2;
-    WPHeight = MediaQuery.of(context).size.height;
-
     //
     double mediaQueryWidth = MediaQuery.of(context).size.width;
     double mediaQueryHeight = MediaQuery.of(context).size.height;
@@ -70,7 +64,7 @@ class _WPGotoButtonState extends State<WPGotoButton> {
 
     return SizedBox(
       width: widget.widthStatus == ButtonWidthStatus.normal
-          ? WPAreaWidth
+          ? wpAreaWidth
           : widget.widthStatus == ButtonWidthStatus.newSize
               ? widget.width
               : widget.widthStatus == ButtonWidthStatus.infinity
@@ -82,17 +76,17 @@ class _WPGotoButtonState extends State<WPGotoButton> {
         onTap: widget.onTap,
         onTapDown: (a) {
           setState(() {
-            widget.isOnTapDown = true;
+            isOnTapDown = true;
           });
         },
         onTapUp: (s) {
           setState(() {
-            widget.isOnTapDown = false;
+            isOnTapDown = false;
           });
         },
         onTapCancel: () {
           setState(() {
-            widget.isOnTapDown = false;
+            isOnTapDown = false;
           });
         },
         child: Container(
@@ -121,10 +115,10 @@ class _WPGotoButtonState extends State<WPGotoButton> {
             //
             borderRadius: BorderRadius.circular(25),
             color: context.isDarkMode == false
-                ? widget.isOnTapDown == true
+                ? isOnTapDown == true
                     ? Colors.blue
                     : widget.lightColor.withOpacity(0.01)
-                : widget.isOnTapDown == false
+                : isOnTapDown == false
                     ? Theme.of(context).primaryColor.withOpacity(0.07)
                     : widget.lightColor,
 
@@ -153,14 +147,14 @@ class _WPGotoButtonState extends State<WPGotoButton> {
                   Icon(
                     widget.prefixIcon,
                     size: widget.prefixIconSize,
-                    color: widget.isOnTapDown == true
+                    color: isOnTapDown == true
                         ? widget.textLightColor
                         : Theme.of(context).primaryColor,
                   ),
                   const SizedBox(width: 10),
                   Text(
                     widget.text,
-                    style: widget.isOnTapDown == true
+                    style: isOnTapDown == true
                         ? Theme.of(context)
                             .textTheme
                             .titleMedium!
@@ -175,7 +169,7 @@ class _WPGotoButtonState extends State<WPGotoButton> {
               Icon(
                 widget.suffixIcon,
                 size: widget.suffixIconSize,
-                color: widget.isOnTapDown == true
+                color: isOnTapDown == true
                     ? WPColors.greyApp
                     : Theme.of(context).primaryColor,
               ),

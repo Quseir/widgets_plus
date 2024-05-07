@@ -1,7 +1,5 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/colors/avatar.colors.dart';
+import 'package:widgets_plus/themes/colors.themes.dart';
 
 class AvatarWithoutName extends StatelessWidget {
   const AvatarWithoutName({
@@ -27,11 +25,6 @@ class AvatarWithoutName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int min = 0;
-    int max = 11;
-    Random rnd = Random();
-    var r = min + rnd.nextInt(max - min);
-
     return SizedBox(
       // 77
       width: size,
@@ -61,7 +54,7 @@ class AvatarWithoutName extends StatelessWidget {
                           fit: BoxFit.cover,
                         ),
                         shape: BoxShape.circle,
-                        color: AvatarColors.gray,
+                        color: WPColors.gray,
                       ),
                     ),
                   ),
@@ -80,7 +73,7 @@ class AvatarWithoutName extends StatelessWidget {
                         fit: BoxFit.cover,
                       ),
                       shape: BoxShape.circle,
-                      color: AvatarColors.gray,
+                      color: WPColors.gray,
                     ),
                   ),
                 ),
