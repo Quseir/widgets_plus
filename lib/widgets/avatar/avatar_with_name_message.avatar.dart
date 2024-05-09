@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/extensions/loose_substring.extension.dart';
 import 'package:widgets_plus/extensions/timeago.extension.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
@@ -28,7 +29,7 @@ class AvatarCardMessage extends StatelessWidget {
     this.paddingValue = 0,
     this.horizontal = 15,
     this.vertical = 15,
-    this.borderColor = WPColors.gray,
+    this.borderColor = AvatarColors.gray,
   });
 
   final double paddingValue;
@@ -174,20 +175,22 @@ class AvatarCardMessage extends StatelessWidget {
                             //
                             TextSpan(
                               text: messageTime!.toTimeAgo(),
-                              style:
-                                  Theme.of(context).textTheme.titleSmall!.merge(
-                                        isbold
-                                            ? const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                overflow: TextOverflow.ellipsis,
-                                              )
-                                            : TextStyle(
-                                                color: WPColors.fireboxBlack
-                                                    .withOpacity(0.6),
-                                                fontWeight: FontWeight.w500,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                      ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium!
+                                  .merge(
+                                    isbold
+                                        ? const TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                            overflow: TextOverflow.ellipsis,
+                                          )
+                                        : TextStyle(
+                                            color: WPColors.fireboxBlack
+                                                .withOpacity(0.6),
+                                            fontWeight: FontWeight.w500,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                  ),
                             ),
                           ],
                         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
 
 class MultiAvatarWithoutName extends StatelessWidget {
@@ -93,105 +94,6 @@ class MultiAvatarWithoutName extends StatelessWidget {
           'right': null
         }
       },
-      // 'three': {
-      //   0: {'bottom': null, 'right': 0.0, 'top': 0.0, 'left': 0.0},
-      //   1: {
-      //     'top': null,
-      //     'left': 0.0,
-      //     'bottom': threeImageSize / 100 * 12.99,
-      //     'right': null
-      //   },
-      //   2: {
-      //     'top': null,
-      //     'left': null,
-      //     'bottom': threeImageSize / 100 * 12.99,
-      //     'right': 0.0
-      //   },
-      // },
-      // 'four': {
-      //   0: {
-      //     'bottom': null,
-      //     'right': fourImageSize / 100 * 75,
-      //     'top': fourImageSize / 100 * 60,
-      //     'left': null
-      //   },
-      //   1: {
-      //     'top': fourImageSize / 100 * 60,
-      //     'left': fourImageSize / 100 * 75,
-      //     'bottom': null,
-      //     'right': null
-      //   },
-      //   2: {
-      //     'top': null,
-      //     'left': null,
-      //     'bottom': fourImageSize / 100 * 60,
-      //     'right': fourImageSize / 100 * 75,
-      //   },
-      //   3: {
-      //     'top': null,
-      //     'left': fourImageSize / 100 * 75,
-      //     'bottom': fourImageSize / 100 * 60,
-      //     'right': null,
-      //   },
-      // },
-      // 'five': {
-      //   0: {
-      //     'bottom': null,
-      //     'right': fourImageSize / 100 * 5,
-      //     'top': fourImageSize / 100 * 70,
-      //     'left': null
-      //   },
-      //   1: {
-      //     'top': fourImageSize / 100 * 70,
-      //     'left': fourImageSize / 100 * 5,
-      //     'bottom': null,
-      //     'right': null
-      //   },
-      //   2: {
-      //     'top': null,
-      //     'left': null,
-      //     'bottom': fourImageSize / 100 * 70,
-      //     'right': fourImageSize / 100 * 5,
-      //   },
-      //   3: {
-      //     'top': null,
-      //     'left': fourImageSize / 100 * 5,
-      //     'bottom': fourImageSize / 100 * 70,
-      //     'right': null,
-      //   },
-      //   4: {
-      //     'top': null,
-      //     'left': 0.0,
-      //     'bottom': fourImageSize / 100 * 37,
-      //     'right': 0.0,
-      //   },
-      // },
-      // 'six': {
-      //   0: {
-      //     'bottom': null,
-      //     'right': fourImageSize / 100 * 5,
-      //     'top': fourImageSize / 100 * 70,
-      //     'left': null
-      //   },
-      //   1: {
-      //     'top': fourImageSize / 100 * 70,
-      //     'left': fourImageSize / 100 * 5,
-      //     'bottom': null,
-      //     'right': null
-      //   },
-      //   2: {
-      //     'top': null,
-      //     'left': null,
-      //     'bottom': fourImageSize / 100 * 70,
-      //     'right': fourImageSize / 100 * 5,
-      //   },
-      //   3: {
-      //     'top': null,
-      //     'left': fourImageSize / 100 * 5,
-      //     'bottom': fourImageSize / 100 * 70,
-      //     'right': null,
-      //   },
-      // },
     };
 
     return SizedBox(
@@ -202,29 +104,32 @@ class MultiAvatarWithoutName extends StatelessWidget {
           ? Stack(
               children: <Widget>[
                 avatar[0]['story'] == true
-                    ? Container(
-                        // 74
-                        width: size / 100 * 96.10,
-                        height: size / 100 * 96.10,
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              width: size / 100 * 2.8,
-                              color: storyColor,
-                            )),
-                        child: Padding(
-                          padding: const EdgeInsets.all(3.0),
-                          child: Container(
-                            // 70
-                            width: size / 100 * 90.90,
-                            height: size / 100 * 90.90,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: AssetImage(avatar[0]['image']),
-                                fit: BoxFit.cover,
-                              ),
+                    ? GestureDetector(
+                        onTap: avatar[0]['onTap'],
+                        child: Container(
+                          // 74
+                          width: size / 100 * 96.10,
+                          height: size / 100 * 96.10,
+                          decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: WPColors.gray,
+                              border: Border.all(
+                                width: size / 100 * 2.8,
+                                color: storyColor,
+                              )),
+                          child: Padding(
+                            padding: const EdgeInsets.all(3.0),
+                            child: Container(
+                              // 70
+                              width: size / 100 * 90.90,
+                              height: size / 100 * 90.90,
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: AssetImage(avatar[0]['image']),
+                                  fit: BoxFit.cover,
+                                ),
+                                shape: BoxShape.circle,
+                                color: AvatarColors.gray,
+                              ),
                             ),
                           ),
                         ),
@@ -243,7 +148,7 @@ class MultiAvatarWithoutName extends StatelessWidget {
                               fit: BoxFit.cover,
                             ),
                             shape: BoxShape.circle,
-                            color: WPColors.gray,
+                            color: AvatarColors.gray,
                           ),
                         ),
                       ),
@@ -297,21 +202,25 @@ class MultiAvatarWithoutName extends StatelessWidget {
                         left: positionedList['two'][index]['left'],
                         bottom: positionedList['two'][index]['bottom'],
                         right: positionedList['two'][index]['right'],
-                        child: Container(
-                          width: twoImageSize / 100 * 93.51,
-                          height: twoImageSize / 100 * 93.51,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(
-                                  avatar[randomAvatar[index]]['image']),
-                              fit: BoxFit.cover,
+                        child: GestureDetector(
+                          onTap: avatar[randomAvatar[index]]['onTap'],
+                          child: Container(
+                            width: twoImageSize / 100 * 93.51,
+                            height: twoImageSize / 100 * 93.51,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(
+                                    avatar[randomAvatar[index]]['image']),
+                                fit: BoxFit.cover,
+                              ),
+                              border: Border.all(
+                                width: size / 100 * borderWidth,
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                              ),
+                              shape: BoxShape.circle,
+                              color: AvatarColors.gray,
                             ),
-                            border: Border.all(
-                              width: size / 100 * borderWidth,
-                              color: Theme.of(context).scaffoldBackgroundColor,
-                            ),
-                            shape: BoxShape.circle,
-                            color: WPColors.gray,
                           ),
                         ),
                       );
@@ -381,22 +290,25 @@ class MultiAvatarWithoutName extends StatelessWidget {
                               left: positionedList['three'][index]['left'],
                               bottom: positionedList['three'][index]['bottom'],
                               right: positionedList['three'][index]['right'],
-                              child: Container(
-                                width: threeImageSize / 100 * 93.51,
-                                height: threeImageSize / 100 * 93.51,
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                        avatar[randomAvatar[index]]['image']),
-                                    fit: BoxFit.contain,
+                              child: GestureDetector(
+                                onTap: avatar[randomAvatar[index]]['onTap'],
+                                child: Container(
+                                  width: threeImageSize / 100 * 93.51,
+                                  height: threeImageSize / 100 * 93.51,
+                                  decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                      image: AssetImage(
+                                          avatar[randomAvatar[index]]['image']),
+                                      fit: BoxFit.contain,
+                                    ),
+                                    border: Border.all(
+                                      width: threeImageSize / 100 * borderWidth,
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor,
+                                    ),
+                                    shape: BoxShape.circle,
+                                    color: AvatarColors.gray,
                                   ),
-                                  border: Border.all(
-                                    width: threeImageSize / 100 * borderWidth,
-                                    color: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                  ),
-                                  shape: BoxShape.circle,
-                                  color: WPColors.gray,
                                 ),
                               ),
                             );
@@ -434,24 +346,27 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                   bottom: positionedList['four'][index]
                                       ['bottom'],
                                   right: positionedList['four'][index]['right'],
-                                  child: Container(
-                                    width: fourImageSize / 100 * 93.51,
-                                    height: fourImageSize / 100 * 93.51,
-                                    decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                        image: AssetImage(
-                                            avatar[randomAvatar[index]]
-                                                ['image']),
-                                        fit: BoxFit.cover,
+                                  child: GestureDetector(
+                                    onTap: avatar[randomAvatar[index]]['onTap'],
+                                    child: Container(
+                                      width: fourImageSize / 100 * 93.51,
+                                      height: fourImageSize / 100 * 93.51,
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage(
+                                              avatar[randomAvatar[index]]
+                                                  ['image']),
+                                          fit: BoxFit.cover,
+                                        ),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          width:
+                                              fourImageSize / 100 * borderWidth,
+                                          color: Theme.of(context)
+                                              .scaffoldBackgroundColor,
+                                        ),
+                                        color: AvatarColors.gray,
                                       ),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        width:
-                                            fourImageSize / 100 * borderWidth,
-                                        color: Theme.of(context)
-                                            .scaffoldBackgroundColor,
-                                      ),
-                                      color: WPColors.gray,
                                     ),
                                   ),
                                 );
@@ -491,25 +406,29 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                           ['bottom'],
                                       right: positionedList['five'][index]
                                           ['right'],
-                                      child: Container(
-                                        width: fourImageSize / 100 * 93.51,
-                                        height: fourImageSize / 100 * 93.51,
-                                        decoration: BoxDecoration(
-                                          image: DecorationImage(
-                                            image: AssetImage(
-                                                avatar[randomAvatar[index]]
-                                                    ['image']),
-                                            fit: BoxFit.cover,
+                                      child: GestureDetector(
+                                        onTap: avatar[randomAvatar[index]]
+                                            ['onTap'],
+                                        child: Container(
+                                          width: fourImageSize / 100 * 93.51,
+                                          height: fourImageSize / 100 * 93.51,
+                                          decoration: BoxDecoration(
+                                            image: DecorationImage(
+                                              image: AssetImage(
+                                                  avatar[randomAvatar[index]]
+                                                      ['image']),
+                                              fit: BoxFit.cover,
+                                            ),
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              width: fourImageSize /
+                                                  100 *
+                                                  borderWidth,
+                                              color: Theme.of(context)
+                                                  .scaffoldBackgroundColor,
+                                            ),
+                                            color: AvatarColors.gray,
                                           ),
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            width: fourImageSize /
-                                                100 *
-                                                borderWidth,
-                                            color: Theme.of(context)
-                                                .scaffoldBackgroundColor,
-                                          ),
-                                          color: WPColors.gray,
                                         ),
                                       ),
                                     );
@@ -551,29 +470,38 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                                     [index]['bottom'],
                                                 right: positionedList['six']
                                                     [index]['right'],
-                                                child: Container(
-                                                  width: fourImageSize /
-                                                      100 *
-                                                      93.51,
-                                                  height: fourImageSize /
-                                                      100 *
-                                                      93.51,
-                                                  decoration: BoxDecoration(
-                                                    image: DecorationImage(
-                                                      image: AssetImage(avatar[
-                                                          randomAvatar[
-                                                              index]]['image']),
-                                                      fit: BoxFit.cover,
+                                                //
+                                                //
+                                                //
+                                                child: GestureDetector(
+                                                  onTap: avatar[
+                                                          randomAvatar[index]]
+                                                      ['onTap'],
+                                                  child: Container(
+                                                    width: fourImageSize /
+                                                        100 *
+                                                        93.51,
+                                                    height: fourImageSize /
+                                                        100 *
+                                                        93.51,
+                                                    decoration: BoxDecoration(
+                                                      image: DecorationImage(
+                                                        image: AssetImage(
+                                                            avatar[randomAvatar[
+                                                                    index]]
+                                                                ['image']),
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                      shape: BoxShape.circle,
+                                                      border: Border.all(
+                                                        width: fourImageSize /
+                                                            100 *
+                                                            borderWidth,
+                                                        color: Theme.of(context)
+                                                            .scaffoldBackgroundColor,
+                                                      ),
+                                                      color: AvatarColors.gray,
                                                     ),
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(
-                                                      width: fourImageSize /
-                                                          100 *
-                                                          borderWidth,
-                                                      color: Theme.of(context)
-                                                          .scaffoldBackgroundColor,
-                                                    ),
-                                                    color: WPColors.gray,
                                                   ),
                                                 ),
                                               )

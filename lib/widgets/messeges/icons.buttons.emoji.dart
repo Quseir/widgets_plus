@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/constants/icons.constants.dart';
+import 'package:widgets_plus/constants/images.constant.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
 
 class WPIconImageButtonMessage extends StatefulWidget {

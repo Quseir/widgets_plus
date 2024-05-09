@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/extensions/loose_substring.extension.dart';
 import 'package:widgets_plus/extensions/timeago.extension.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
 
-import '../../widgets_plus.dart';
 import 'multi_avatar_without_name.avatar.dart';
 
 enum MessageStatus { sent, received, read }
@@ -28,7 +28,7 @@ class AvatarCardMessage2 extends StatelessWidget {
     this.paddingValue = 0,
     this.horizontal = 15,
     this.vertical = 15,
-    this.borderColor = WPColors.gray,
+    this.borderColor = AvatarColors.gray,
     required this.avatar,
   });
 
@@ -69,6 +69,7 @@ class AvatarCardMessage2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double wpWidth = MediaQuery.of(context).size.width;
     double screenWidth = wpWidth - size - 30 - paddingValue * 2;
 
     int substrings = (14.60 * screenWidth / 100).round();

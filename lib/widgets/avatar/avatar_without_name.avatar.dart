@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
 
 class AvatarWithoutName extends StatelessWidget {
   const AvatarWithoutName({
     super.key,
-    this.isStory = true,
-    this.isOnline = true,
+    this.isStory,
+    this.isOnline,
+    this.isEdit,
+    this.onTap,
     this.size = 77,
     this.storyColor = Colors.blue,
     this.storyBorderwidth = 2.5,
@@ -14,8 +17,11 @@ class AvatarWithoutName extends StatelessWidget {
     this.onLineBorderColor,
   });
 
-  final bool isStory;
-  final bool isOnline;
+  final bool? isStory;
+  final bool? isOnline;
+  final bool? isEdit;
+
+  final void Function()? onTap;
   final String image;
   final double size;
   final Color storyColor;
@@ -31,7 +37,7 @@ class AvatarWithoutName extends StatelessWidget {
       height: size,
       child: Stack(
         children: <Widget>[
-          isStory
+          isStory == true
               ? Container(
                   // 74
                   width: size / 100 * 96.10,
@@ -54,7 +60,7 @@ class AvatarWithoutName extends StatelessWidget {
                           fit: BoxFit.cover,
                         ),
                         shape: BoxShape.circle,
-                        color: WPColors.gray,
+                        color: AvatarColors.gray,
                       ),
                     ),
                   ),
@@ -73,13 +79,13 @@ class AvatarWithoutName extends StatelessWidget {
                         fit: BoxFit.cover,
                       ),
                       shape: BoxShape.circle,
-                      color: WPColors.gray,
+                      color: AvatarColors.gray,
                     ),
                   ),
                 ),
 
           // online
-          isOnline
+          isOnline == true && isEdit == false
               ? Positioned(
                   // bottom: 8,
                   // left: 56.5,
@@ -96,6 +102,39 @@ class AvatarWithoutName extends StatelessWidget {
                           color: onLineBorderColor ??
                               Theme.of(context).scaffoldBackgroundColor,
                         )),
+                  ),
+                )
+              : const SizedBox.shrink(),
+
+          // isEdit
+          isEdit == true && isOnline == false
+              ? Positioned(
+                  bottom: 8,
+                  left: size / 100 * 70.13,
+                  child: GestureDetector(
+                    child: GestureDetector(
+                      //
+                      onTap: onTap,
+
+                      child: Container(
+                        width: size / 100 * 28,
+                        height: size / 100 * 28,
+                        decoration: BoxDecoration(
+                          color: WPColors.grey2,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            width: size / 100 * 2.8,
+                            color: onLineBorderColor ??
+                                Theme.of(context).scaffoldBackgroundColor,
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.edit,
+                          size: size / 100 * 18,
+                          color: WPColors.fireboxBlack,
+                        ),
+                      ),
+                    ),
                   ),
                 )
               : const SizedBox.shrink(),

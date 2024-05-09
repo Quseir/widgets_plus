@@ -35,8 +35,8 @@ class ImagesConst {
   //
   //
 
-  static const String path = "packages/widgets_plus/assets/images";
-  static const String avatarPath = "packages/widgets_plus/assets/images/avatar";
+  static const String path = "$assets/images";
+  static const String avatarPath = "$path/avatar";
 
   // Success
   static const String success = "$path/success-icon.png";

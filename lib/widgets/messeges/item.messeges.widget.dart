@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/constants/images.constant.dart';
 import 'package:widgets_plus/widgets_plus.dart';
 
-import '../../constants/icons.constants.dart';
 import '../../themes/colors.themes.dart';
 import 'icons.buttons.emoji.dart';
 
