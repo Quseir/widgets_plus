@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/constants/images.constant.dart';
+import 'package:widgets_plus/themes/colors.themes.dart';
 import 'package:widgets_plus/widgets_plus.dart';
 
-import '../../themes/colors.themes.dart';
 import 'icons.buttons.emoji.dart';
 
 class ItemMesseges extends StatefulWidget {
@@ -135,6 +135,8 @@ class _ChatMessegesState extends State<ItemMesseges> {
 
   @override
   Widget build(BuildContext context) {
+    double wpWidth = MediaQuery.of(context).size.width;
+
     //
     //
     //
