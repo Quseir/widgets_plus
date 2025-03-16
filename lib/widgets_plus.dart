@@ -20,8 +20,8 @@ export 'themes/textstyle.themes.dart';
 export 'constants/logos.constants.dart';
 export 'constants/icons.constants.dart';
 
-BuildContext context = context;
+// BuildContext context = context;
 
-double wpWidth = MediaQuery.of(context).size.width;
-double wpAreaWidth = wpWidth - 30 * 2;
-double wpHeight = MediaQuery.of(context).size.height;
+// double wpWidth = MediaQuery.of(context).size.width;
+// double wpAreaWidth = wpWidth - 30 * 2;
+// double wpHeight = MediaQuery.of(context).size.height;
