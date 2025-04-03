@@ -15,9 +15,11 @@ class ElevatedButtonPlus extends StatelessWidget {
     required this.onPressed,
     this.heightRatio,
     required this.widthStatus,
-    this.enabled = true, // الخاصية الجديدة (true/false)
+    this.enabled = true,
+    this.isLoading = false,
   });
 
+  final bool isLoading;
   final double? width;
   final double? height;
   final Color? backgroundColor;
@@ -63,17 +65,19 @@ class ElevatedButtonPlus extends StatelessWidget {
                     borderRadius: BorderRadius.circular(borderRadius!),
                   )
                 : null,
-            shadowColor:
-                enabled ? null : Colors.transparent, // إزالة الظل عند التعطيل
+            shadowColor: enabled ? null : Colors.transparent,
           ),
-          child: Text(
-            text,
-            style: TextStyle(
-              color: enabled
-                  ? textColor
-                  : disabledTextColor ?? defaultDisabledTextColor,
-            ),
-          ),
+          child: isLoading
+              ? CircularProgressIndicator(
+                  color: enabled ? textColor : disabledTextColor)
+              : Text(
+                  text,
+                  style: TextStyle(
+                    color: enabled
+                        ? textColor
+                        : disabledTextColor ?? defaultDisabledTextColor,
+                  ),
+                ),
         ));
   }
 }
