@@ -68,8 +68,11 @@ class ElevatedButtonPlus extends StatelessWidget {
             shadowColor: enabled ? null : Colors.transparent,
           ),
           child: isLoading
-              ? CircularProgressIndicator(
-                  color: enabled ? textColor : disabledTextColor)
+              ? Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: CircularProgressIndicator(
+                      color: enabled ? textColor : disabledTextColor),
+                )
               : Text(
                   text,
                   style: TextStyle(
