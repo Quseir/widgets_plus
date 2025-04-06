@@ -39,8 +39,12 @@ class ElevatedButtonPlus extends StatelessWidget {
     final mediaQueryHeight = MediaQuery.of(context).size.height;
 
     // ألوان افتراضية عند التعطيل
-    final defaultDisabledColor = Colors.grey[400];
-    final defaultDisabledTextColor = Colors.grey[600];
+    // final defaultDisabledColor = Colors.grey[400];
+    // final defaultDisabledTextColor = Colors.grey[600];
+
+    final disabledColor = backgroundColor!.withValues(alpha: 30);
+    final defaultDisabledColor = backgroundColor!.withValues(alpha: 30);
+    final defaultDisabledTextColor = backgroundColor!.withValues(alpha: 30);
 
     return SizedBox(
         width: widthStatus == ButtonWidthStatus.normal
@@ -53,10 +57,10 @@ class ElevatedButtonPlus extends StatelessWidget {
         height: height ?? mediaQueryHeight * 0.06,
         child: ElevatedButton(
           onPressed: enabled ? onPressed : null, // التعطيل هنا
+
           style: ElevatedButton.styleFrom(
-            backgroundColor: enabled
-                ? backgroundColor
-                : disabledColor ?? defaultDisabledColor,
+            disabledBackgroundColor: backgroundColor!.withValues(alpha: 0.25),
+            backgroundColor: backgroundColor,
             foregroundColor: enabled
                 ? textColor
                 : disabledTextColor ?? defaultDisabledTextColor,
@@ -68,11 +72,14 @@ class ElevatedButtonPlus extends StatelessWidget {
             shadowColor: enabled ? null : Colors.transparent,
           ),
           child: isLoading
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 10.0, horizontal: 10.0),
+              ? SizedBox(
+                  width: 20,
+                  height: 20,
                   child: CircularProgressIndicator(
-                      color: enabled ? textColor : disabledTextColor),
+                    strokeWidth: 3,
+                    // color: enabled ? textColor : disabledTextColor,
+                    color: backgroundColor,
+                  ),
                 )
               : Text(
                   text,
