@@ -137,11 +137,12 @@ class AvatarCardMessage extends StatelessWidget {
                           style: Theme.of(context).textTheme.titleMedium!.merge(
                                 TextStyle(
                                   color: status == MessageStatus.received
-                                      ? WPColors.fireboxBlack.withOpacity(0.6)
+                                      ? WPColors.fireboxBlack
+                                          .withValues(alpha: 0.6)
                                       : status == MessageStatus.read
                                           ? WPColors.blue
                                           : WPColors.fireboxBlack
-                                              .withOpacity(0.6),
+                                              .withValues(alpha: 0.6),
                                 ),
                               ),
                           children: <TextSpan>[
@@ -164,7 +165,7 @@ class AvatarCardMessage extends StatelessWidget {
                                         : TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColor
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                             fontWeight: FontWeight.w500,
                                             overflow: TextOverflow.ellipsis,
                                           ),
@@ -186,7 +187,7 @@ class AvatarCardMessage extends StatelessWidget {
                                           )
                                         : TextStyle(
                                             color: WPColors.fireboxBlack
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                             fontWeight: FontWeight.w500,
                                             overflow: TextOverflow.ellipsis,
                                           ),

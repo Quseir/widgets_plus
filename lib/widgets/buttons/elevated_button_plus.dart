@@ -17,6 +17,7 @@ class ElevatedButtonPlus extends StatelessWidget {
     required this.widthStatus,
     this.enabled = true,
     this.isLoading = false,
+    this.fontWeight,
   });
 
   final bool isLoading;
@@ -32,6 +33,7 @@ class ElevatedButtonPlus extends StatelessWidget {
   final double? heightRatio;
   final ButtonWidthStatus widthStatus;
   final bool enabled; // جديد
+  final FontWeight? fontWeight; // جديد
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +44,8 @@ class ElevatedButtonPlus extends StatelessWidget {
     // final defaultDisabledColor = Colors.grey[400];
     // final defaultDisabledTextColor = Colors.grey[600];
 
-    final disabledColor = backgroundColor!.withValues(alpha: 30);
-    final defaultDisabledColor = backgroundColor!.withValues(alpha: 30);
+    // final disabledColor = backgroundColor!.withValues(alpha: 30);
+    // final defaultDisabledColor = backgroundColor!.withValues(alpha: 30);
     final defaultDisabledTextColor = backgroundColor!.withValues(alpha: 30);
 
     return SizedBox(
@@ -84,6 +86,7 @@ class ElevatedButtonPlus extends StatelessWidget {
               : Text(
                   text,
                   style: TextStyle(
+                    fontWeight: fontWeight ?? FontWeight.bold,
                     color: enabled
                         ? textColor
                         : disabledTextColor ?? defaultDisabledTextColor,

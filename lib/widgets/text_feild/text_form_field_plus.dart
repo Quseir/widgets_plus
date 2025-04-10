@@ -147,7 +147,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
                             .textTheme
                             .titleLarge!
                             .color!
-                            .withOpacity(0.85),
+                            .withValues(alpha: 0.85),
                       ),
                 ),
               )
@@ -156,7 +156,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
             ? Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                  backgroundColor: WPColors.appWhite.withOpacity(0),
+                  backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                   // radius: 12,
                   child: IconButton(
                     padding: EdgeInsets.zero,
@@ -181,7 +181,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
             : Padding(
                 padding: const EdgeInsets.all(5),
                 child: CircleAvatar(
-                    backgroundColor: WPColors.appWhite.withOpacity(0),
+                    backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                     // radius: 12,
                     child: Icon(
                       iconChange ?? widget.suffixIconDefault,

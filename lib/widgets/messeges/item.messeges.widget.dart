@@ -2,7 +2,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/constants/images.constant.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
-import 'package:widgets_plus/widgets_plus.dart';
 
 import 'icons.buttons.emoji.dart';
 
@@ -360,7 +359,8 @@ class _ChatMessegesState extends State<ItemMesseges> {
                   }),
                   child: Icon(
                     Icons.more_vert_outlined,
-                    color: Theme.of(context).primaryColor.withOpacity(0.4),
+                    color:
+                        Theme.of(context).primaryColor.withValues(alpha: 0.4),
                   ),
                 ),
               ],

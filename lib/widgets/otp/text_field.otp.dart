@@ -87,7 +87,7 @@ class _OtpState extends State<OtpPlus> {
                 child: Container(
                   margin: const EdgeInsetsDirectional.symmetric(horizontal: 5),
                   child: CircleAvatar(
-                    backgroundColor: WPColors.appWhite.withOpacity(0),
+                    backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                     // radius: 12,
                     child: IconButton(
                       padding: EdgeInsets.zero,
@@ -108,7 +108,7 @@ class _OtpState extends State<OtpPlus> {
                     child: Padding(
                       padding: const EdgeInsets.all(5),
                       child: CircleAvatar(
-                        backgroundColor: WPColors.appWhite.withOpacity(0),
+                        backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                         // radius: 12,
                         child: const Icon(
                           Icons.task_alt_outlined,
@@ -125,7 +125,8 @@ class _OtpState extends State<OtpPlus> {
                         child: Padding(
                           padding: const EdgeInsets.all(5),
                           child: CircleAvatar(
-                            backgroundColor: WPColors.appWhite.withOpacity(0),
+                            backgroundColor:
+                                WPColors.appWhite.withValues(alpha: 0),
                             // radius: 12,
                             child: const Icon(
                               Icons.error_outline_outlined,
@@ -141,7 +142,7 @@ class _OtpState extends State<OtpPlus> {
                 child: Padding(
                   padding: const EdgeInsets.all(5),
                   child: CircleAvatar(
-                    backgroundColor: WPColors.appWhite.withOpacity(0),
+                    backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                     // radius: 12,
                     child: IconButton(
                       padding: EdgeInsets.zero,

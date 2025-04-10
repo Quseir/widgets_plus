@@ -71,10 +71,10 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
         decoration: BoxDecoration(
           border: Border.all(
             width: widget.borderWidth,
-            color: WPColors.fireboxDark.withOpacity(0.07),
+            color: WPColors.fireboxDark.withValues(alpha: 0.07),
           ),
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          color: WPColors.fireboxBlack.withOpacity(0.005),
+          color: WPColors.fireboxBlack.withValues(alpha: 0.005),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -83,7 +83,7 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
             Padding(
               padding: const EdgeInsets.all(5),
               child: CircleAvatar(
-                backgroundColor: WPColors.appWhite.withOpacity(0),
+                backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                 child: IconButton(
                     padding: EdgeInsets.zero,
                     icon: const Icon(
@@ -128,7 +128,7 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
                       */
                   hintText: widget.hintText,
                   hintStyle: TextStyle(
-                    color: widget.hintStyleColor?.withOpacity(0.2) ??
+                    color: widget.hintStyleColor?.withValues(alpha: 0.2) ??
                         Theme.of(context).inputDecorationTheme.hintStyle!.color,
                   ),
                   contentPadding: const EdgeInsets.only(
@@ -186,7 +186,7 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
                   suffixIcon: Padding(
                     padding: const EdgeInsets.all(5),
                     child: CircleAvatar(
-                      backgroundColor: WPColors.appWhite.withOpacity(0),
+                      backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         icon: Icon(widget.suffixIcon),
@@ -199,7 +199,8 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
             ),
             codeStatus == CodeStatus.send
                 ? CircleAvatar(
-                    backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
+                    backgroundColor:
+                        WPColors.fireboxBlack.withValues(alpha: 0.05),
                     child: IconButton(
                       padding: EdgeInsets.zero,
                       icon: Icon(widget.sendIcon),
@@ -208,7 +209,8 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
                     ),
                   )
                 : CircleAvatar(
-                    backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
+                    backgroundColor:
+                        WPColors.fireboxBlack.withValues(alpha: 0.05),
                     child: IconButton(
                       padding: EdgeInsets.zero,
                       icon: const Icon(Icons.mic),
@@ -220,7 +222,7 @@ class WPTextFieldState extends State<WPTextFieldTypeMessage> {
               width: 5,
             ),
             CircleAvatar(
-              backgroundColor: WPColors.fireboxBlack.withOpacity(0.05),
+              backgroundColor: WPColors.fireboxBlack.withValues(alpha: 0.05),
               child: IconButton(
                 padding: EdgeInsets.zero,
                 icon: Image.asset(ImagesConst.onboardingImageScreenOne),

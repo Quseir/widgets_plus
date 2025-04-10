@@ -10,7 +10,7 @@ class WPBottomNavigationBarTheme {
   // Light Bottom Navigation Bar ThemeData
   //
   static BottomNavigationBarThemeData light = BottomNavigationBarThemeData(
-    backgroundColor: WPColors.appWhiteDark.withOpacity(0.1),
+    backgroundColor: WPColors.appWhiteDark.withValues(alpha: 0.1),
     selectedItemColor: WPColors.fireboxDark,
     elevation: 0,
     selectedLabelStyle: const TextStyle(
@@ -20,7 +20,7 @@ class WPBottomNavigationBarTheme {
     unselectedLabelStyle: const TextStyle(
       fontSize: 13,
     ),
-    unselectedItemColor: WPColors.fireboxDark.withOpacity(0.55),
+    unselectedItemColor: WPColors.fireboxDark.withValues(alpha: 0.55),
   );
 
   //
@@ -36,6 +36,6 @@ class WPBottomNavigationBarTheme {
     unselectedLabelStyle: const TextStyle(
       fontSize: 13,
     ),
-    unselectedItemColor: WPColors.appWhite.withOpacity(0.55),
+    unselectedItemColor: WPColors.appWhite.withValues(alpha: 0.55),
   );
 }

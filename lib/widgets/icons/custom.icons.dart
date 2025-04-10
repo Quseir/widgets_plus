@@ -19,7 +19,7 @@ class CustomIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: size * 100 / 78.95,
-      backgroundColor: circleColor.withOpacity(0.15),
+      backgroundColor: circleColor.withValues(alpha: 0.15),
       child: CircleAvatar(
         radius: size,
         backgroundColor: circleColor,

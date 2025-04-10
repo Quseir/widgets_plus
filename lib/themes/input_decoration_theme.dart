@@ -99,7 +99,7 @@ class WPInputDecorationTheme {
       color: WPColors.grey4,
     ),
     errorMaxLines: 1,
-    fillColor: WPColors.fireboxBlack.withOpacity(0.015),
+    fillColor: WPColors.fireboxBlack.withValues(alpha: 0.015),
   );
 
   //
@@ -113,7 +113,7 @@ class WPInputDecorationTheme {
     //
     labelStyle: TextStyle(
       fontSize: 23,
-      color: WPColors.appWhite.withOpacity(0.8),
+      color: WPColors.appWhite.withValues(alpha: 0.8),
       decorationThickness: 60,
     ),
 
@@ -122,7 +122,7 @@ class WPInputDecorationTheme {
       // hint font size
       fontSize: 20.0,
       // hint color
-      color: WPColors.appWhite.withOpacity(0.3),
+      color: WPColors.appWhite.withValues(alpha: 0.3),
       fontWeight: FontWeight.normal,
     ),
     // border
@@ -133,7 +133,7 @@ class WPInputDecorationTheme {
       borderSide: BorderSide(
         width: TextFieldSettings.borderSideWidthMedium,
         //
-        color: WPColors.appWhite.withOpacity(0.3),
+        color: WPColors.appWhite.withValues(alpha: 0.3),
       ),
     ),
     // disabled Border
@@ -144,7 +144,7 @@ class WPInputDecorationTheme {
       borderSide: BorderSide(
         width: TextFieldSettings.borderSideWidthMedium,
         //
-        color: WPColors.appWhite.withOpacity(0.3),
+        color: WPColors.appWhite.withValues(alpha: 0.3),
       ),
     ),
     // enabled border
@@ -152,7 +152,7 @@ class WPInputDecorationTheme {
       borderSide: BorderSide(
         width: TextFieldSettings.borderSideWidthMedium,
         //
-        color: WPColors.appWhite.withOpacity(0.3),
+        color: WPColors.appWhite.withValues(alpha: 0.3),
       ),
       borderRadius: const BorderRadius.all(Radius.circular(
         TextFieldSettings.borderRadius,
@@ -198,6 +198,6 @@ class WPInputDecorationTheme {
     ),
     errorMaxLines: 1,
 
-    fillColor: WPColors.appWhite.withOpacity(0.025),
+    fillColor: WPColors.appWhite.withValues(alpha: 0.025),
   );
 }

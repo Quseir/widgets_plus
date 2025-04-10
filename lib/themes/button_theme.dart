@@ -38,7 +38,7 @@ class WPButtonTheme {
       side: BorderSide(
         width: 1,
         // strokeAlign: 5,
-        color: WPColors.appWhite.withOpacity(0.1),
+        color: WPColors.appWhite.withValues(alpha: 0.1),
       ),
     ),
     //

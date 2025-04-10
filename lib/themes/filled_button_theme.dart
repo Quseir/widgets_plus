@@ -6,16 +6,16 @@ class WPFilledButtonTheme {
   // private class
   WPFilledButtonTheme._();
 
-  static MaterialStatePropertyAll<EdgeInsets> paddings =
-      const MaterialStatePropertyAll(
+  static WidgetStatePropertyAll<EdgeInsets> paddings =
+      const WidgetStatePropertyAll(
     EdgeInsets.symmetric(
       horizontal: 20,
       vertical: 12,
     ),
   );
 
-  static MaterialStateProperty<double?>? elevation =
-      const MaterialStatePropertyAll(0);
+  static WidgetStateProperty<double?>? elevation =
+      const WidgetStatePropertyAll(0);
 
   static BorderRadiusGeometry borderRadius = BorderRadius.circular(50);
 
@@ -24,18 +24,18 @@ class WPFilledButtonTheme {
   //
   static FilledButtonThemeData light = FilledButtonThemeData(
     style: ButtonStyle(
-      iconColor: const MaterialStatePropertyAll<Color?>(WPColors.fireboxBlack),
+      iconColor: const WidgetStatePropertyAll<Color?>(WPColors.fireboxBlack),
       //
-      overlayColor: MaterialStatePropertyAll<Color?>(
+      overlayColor: WidgetStatePropertyAll<Color?>(
         Color.lerp(WPColors.fireboxBlack, WPColors.appWhite, 0.7),
       ),
       //
       padding: paddings,
       elevation: elevation,
-      backgroundColor: MaterialStatePropertyAll<Color?>(
+      backgroundColor: WidgetStatePropertyAll<Color?>(
         Color.lerp(WPColors.fireboxBlack, WPColors.appWhite, 0.97),
       ),
-      shape: MaterialStatePropertyAll<OutlinedBorder?>(
+      shape: WidgetStatePropertyAll<OutlinedBorder?>(
         RoundedRectangleBorder(
           borderRadius: borderRadius,
           side: BorderSide(
@@ -46,7 +46,7 @@ class WPFilledButtonTheme {
                   .toColor()),
         ),
       ),
-      shadowColor: const MaterialStatePropertyAll<Color?>(
+      shadowColor: const WidgetStatePropertyAll<Color?>(
         Colors.transparent,
       ),
     ),
@@ -57,18 +57,18 @@ class WPFilledButtonTheme {
   //
   static FilledButtonThemeData dark = FilledButtonThemeData(
     style: ButtonStyle(
-      iconColor: const MaterialStatePropertyAll(WPColors.appWhite),
+      iconColor: const WidgetStatePropertyAll(WPColors.appWhite),
       //
-      overlayColor: MaterialStatePropertyAll<Color?>(
+      overlayColor: WidgetStatePropertyAll<Color?>(
         Color.lerp(WPColors.appWhite, WPColors.fireboxBlack, 0.7),
       ),
       //
       padding: paddings,
       elevation: elevation,
-      backgroundColor: MaterialStatePropertyAll<Color?>(
+      backgroundColor: WidgetStatePropertyAll<Color?>(
         Color.lerp(WPColors.appWhite, WPColors.fireboxBlack, 0.9),
       ),
-      shape: MaterialStatePropertyAll<OutlinedBorder?>(
+      shape: WidgetStatePropertyAll<OutlinedBorder?>(
         RoundedRectangleBorder(
           borderRadius: borderRadius,
           side: BorderSide(
@@ -79,7 +79,7 @@ class WPFilledButtonTheme {
                   .toColor()),
         ),
       ),
-      shadowColor: const MaterialStatePropertyAll<Color?>(
+      shadowColor: const WidgetStatePropertyAll<Color?>(
         Colors.transparent,
       ),
     ),

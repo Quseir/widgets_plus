@@ -11,18 +11,18 @@ class WPIconButtonTheme {
   //
   static IconButtonThemeData light = IconButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(
-        WPColors.fireboxBlack.withOpacity(0.035),
+      backgroundColor: WidgetStateProperty.all<Color>(
+        WPColors.fireboxBlack.withValues(alpha: 0.035),
       ),
-      iconColor: MaterialStateProperty.all<Color>(
+      iconColor: WidgetStateProperty.all<Color>(
         WPColors.fireboxBlack,
       ),
       // elevation: MaterialStateProperty.all<double>(0),
       // shadowColor: MaterialStateProperty.all<Color>(
       //   WPColors.fireboxBlack.withOpacity(0.035),
       // ),
-      overlayColor: MaterialStateProperty.all<Color>(
-        WPColors.fireboxBlack.withOpacity(0.035),
+      overlayColor: WidgetStateProperty.all<Color>(
+        WPColors.fireboxBlack.withValues(alpha: 0.035),
       ),
       // iconSize: MaterialStateProperty.all<double>(24),
       // surfaceTintColor: MaterialStateProperty.all<Color>(
@@ -36,18 +36,18 @@ class WPIconButtonTheme {
   //
   static IconButtonThemeData dark = IconButtonThemeData(
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all<Color>(
-        WPColors.appWhite.withOpacity(0.25),
+      backgroundColor: WidgetStateProperty.all<Color>(
+        WPColors.appWhite.withValues(alpha: 0.25),
       ),
-      iconColor: MaterialStateProperty.all<Color>(
+      iconColor: WidgetStateProperty.all<Color>(
         WPColors.appWhite,
       ),
       // elevation: MaterialStateProperty.all<double>(0),
       // shadowColor: MaterialStateProperty.all<Color>(
       //   WPColors.fireboxBlack.withOpacity(0.25),
       // ),
-      overlayColor: MaterialStateProperty.all<Color>(
-        WPColors.appWhite.withOpacity(0.25),
+      overlayColor: WidgetStateProperty.all<Color>(
+        WPColors.appWhite.withValues(alpha: 0.25),
       ),
       // iconSize: MaterialStateProperty.all<double>(24),
       // surfaceTintColor: MaterialStateProperty.all<Color>(

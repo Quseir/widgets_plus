@@ -30,14 +30,14 @@ class ItemNavigation extends StatelessWidget {
               borderRadiusIcon,
             )),
             color: isActive
-                ? Theme.of(context).primaryColor.withOpacity(0.1)
-                : Theme.of(context).primaryColor.withOpacity(0.0),
+                ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
+                : Theme.of(context).primaryColor.withValues(alpha: 0.0),
           ),
           child: Icon(
             icon,
             color: isActive
                 ? Theme.of(context).primaryColor
-                : Theme.of(context).primaryColor.withOpacity(0.55),
+                : Theme.of(context).primaryColor.withValues(alpha: 0.55),
           ),
         ),
         SizedBox(height: height),
@@ -46,7 +46,8 @@ class ItemNavigation extends StatelessWidget {
           style: isActive
               ? Theme.of(context).textTheme.bodyMedium
               : Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  color: Theme.of(context).primaryColor.withOpacity(0.55)),
+                  color:
+                      Theme.of(context).primaryColor.withValues(alpha: 0.55)),
         ),
       ],
     );

@@ -57,7 +57,7 @@ class _WPIconImageButtonMessageState extends State<WPIconImageButtonMessage> {
           Radius.circular(50.0),
         ),
         border: Border.all(
-          color: widget.iconColor.withOpacity(0.15),
+          color: widget.iconColor.withValues(alpha: 0.15),
           width: widget.borderWidth,
         ),
         //
@@ -65,7 +65,7 @@ class _WPIconImageButtonMessageState extends State<WPIconImageButtonMessage> {
         //
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: Colors.grey.withValues(alpha: 0.3),
             spreadRadius: 0.03,
             blurRadius: 5,
             offset: const Offset(0, 0.05), // changes position of shadow
