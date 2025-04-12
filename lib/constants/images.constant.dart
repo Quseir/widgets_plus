@@ -57,4 +57,6 @@ class ImagesConst {
   static const String avatarGirlOrange = "$avatarPath/avatar-girl-orange.jpg";
   static const String avatarGirlRed = "$avatarPath/avatar-girl-red.jpg";
   static const String avatarGirlPink = "$avatarPath/avatar-girl-pink.jpg";
+
+  static var avatarWomanDefault;
 }

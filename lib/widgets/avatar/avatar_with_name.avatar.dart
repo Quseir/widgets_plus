@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'avatar_without_name.avatar.dart';
 
 class AvatarWithName extends StatelessWidget {
@@ -21,14 +20,13 @@ class AvatarWithName extends StatelessWidget {
     this.maxWidthName = 1,
     this.onTap,
     this.fontWeight = FontWeight.normal,
+    this.imageSource = ImageSource.local, // إضافة الخاصية الجديدة
   });
 
-  final bool? isStory;
-  final bool? isOnline;
-  final bool? isEdit;
-
+  final bool isStory;
+  final bool isOnline;
+  final bool isEdit;
   final void Function()? onTap;
-
   final String image;
   final double size;
   final double heightBetweenImageAndName;
@@ -41,45 +39,45 @@ class AvatarWithName extends StatelessWidget {
   final Color? nameColor;
   final Color onlineColor;
   final TextStyle? styleName;
+  final ImageSource imageSource; // مصدر الصورة
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        //
-        //
-        //
         AvatarWithoutName(
           image: image,
-          isStory: isStory!,
-          isOnline: isOnline!,
-          isEdit: isEdit!,
+          isStory: isStory,
+          isOnline: isOnline,
+          isEdit: isEdit,
           onlineColor: onlineColor,
           size: size,
           storyBorderwidth: storyBorderwidth,
           storyColor: storyColor,
           onTap: onTap,
+          imageSource: imageSource, // تمرير الخاصية الجديدة
         ),
-        //
-        //
-        //
         SizedBox(height: heightBetweenImageAndName),
         SizedBox(
           width: size * maxWidthName,
-          child: Text(
-            name,
-            style: Theme.of(context).textTheme.titleMedium!.merge(
-                  TextStyle(
-                    fontSize: nameSize != null
-                        ? nameSize! / 100 * 19
-                        : size / 100 * 19,
-                    fontWeight: fontWeight,
-                    overflow: TextOverflow.ellipsis,
-                    color: nameColor ?? Theme.of(context).primaryColor,
+          child: GestureDetector(
+            onTap: onTap,
+            child: Text(
+              name,
+              style: Theme.of(context).textTheme.titleMedium!.merge(
+                    TextStyle(
+                      fontSize: nameSize != null
+                          ? nameSize! / 100 * 19
+                          : size / 100 * 19,
+                      fontWeight: fontWeight,
+                      overflow: TextOverflow.ellipsis,
+                      color: nameColor ?? Theme.of(context).primaryColor,
+                    ),
                   ),
-                ),
-            textAlign: TextAlign.center,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+            ),
           ),
         ),
       ],

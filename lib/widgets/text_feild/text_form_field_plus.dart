@@ -28,7 +28,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.suffixIconEnable = true,
     this.labelEnable = true,
     this.suffixIconDefault = Icons.visibility_off_outlined,
-    this.suffixIconOther = Icons.remove_red_eye_outlined,
+    this.suffixIconOther,
     this.enabledBorderWidth,
     this.helperText,
     this.filled,
@@ -38,7 +38,7 @@ class TextFormFieldPlus extends StatefulWidget {
   final Color? fillColor;
 
   final IconData suffixIconDefault;
-  final IconData suffixIconOther;
+  final IconButton? suffixIconOther;
 
   final String hintText;
   final String? labelText;
@@ -158,24 +158,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
                 child: CircleAvatar(
                   backgroundColor: WPColors.appWhite.withValues(alpha: 0),
                   // radius: 12,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    icon: Icon(iconChange ?? widget.suffixIconDefault),
-                    color: WPColors.darkGray,
-                    onPressed: () {
-                      setState(() {
-                        iconChange = (iconChange == widget.suffixIconDefault)
-                            ? widget.suffixIconOther
-                            : widget.suffixIconDefault;
-
-                        suffixIconStatus =
-                            (suffixIconStatus == true) ? false : true;
-
-                        obscureTextBool =
-                            (suffixIconStatus == true) ? false : true;
-                      });
-                    },
-                  ),
+                  child: widget.suffixIconOther,
                 ),
               )
             : Padding(
