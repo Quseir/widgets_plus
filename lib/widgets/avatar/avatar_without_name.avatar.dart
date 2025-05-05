@@ -16,6 +16,7 @@ class AvatarWithoutName extends StatelessWidget {
     required this.image,
     this.onLineBorderColor,
     this.imageSource = ImageSource.local, // القيمة الافتراضية
+    this.placeholder, // صورة placeholder اختيارية
   });
 
   final bool? isStory;
@@ -28,15 +29,80 @@ class AvatarWithoutName extends StatelessWidget {
   final Color? onLineBorderColor;
   final double storyBorderwidth;
   final Color onlineColor;
-  final ImageSource imageSource; // مصدر الصورة
+  final ImageSource imageSource;
+  final String? placeholder; // إضافة متغير placeholder اختياري
 
   @override
   Widget build(BuildContext context) {
-    // دالة مساعدة لإنشاء ImageProvider المناسب
-    ImageProvider getImageProvider() {
-      return imageSource == ImageSource.network
-          ? NetworkImage(image)
-          : AssetImage(image) as ImageProvider;
+    // دالة مساعدة لإنشاء Widget الصورة مع دعم placeholder و error handling
+    Widget buildImageWidget() {
+      if (imageSource == ImageSource.network) {
+        // إذا كان هناك placeholder
+        if (placeholder != null) {
+          return ClipOval(
+            child: FadeInImage(
+              placeholder: AssetImage(placeholder!),
+              image: NetworkImage(image),
+              fit: BoxFit.cover,
+              width: size,
+              height: size,
+              imageErrorBuilder: (context, error, stackTrace) {
+                return Container(
+                  width: size,
+                  height: size,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AvatarColors.gray,
+                  ),
+                  child: Icon(Icons.error, color: Colors.red, size: size * 0.3),
+                );
+              },
+            ),
+          );
+        } else {
+          // بدون placeholder
+          return ClipOval(
+            child: Image.network(
+              image,
+              fit: BoxFit.cover,
+              width: size,
+              height: size,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  width: size,
+                  height: size,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AvatarColors.gray,
+                  ),
+                  child: Icon(Icons.error, color: Colors.red, size: size * 0.3),
+                );
+              },
+            ),
+          );
+        }
+      } else {
+        // صورة محلية
+        return ClipOval(
+          child: Image.asset(
+            image,
+            fit: BoxFit.cover,
+            width: size,
+            height: size,
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                width: size,
+                height: size,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AvatarColors.gray,
+                ),
+                child: Icon(Icons.error, color: Colors.red, size: size * 0.3),
+              );
+            },
+          ),
+        );
+      }
     }
 
     return SizedBox(
@@ -49,11 +115,12 @@ class AvatarWithoutName extends StatelessWidget {
                   width: size / 100 * 96.10,
                   height: size / 100 * 96.10,
                   decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        width: size / 100 * 2.8,
-                        color: storyColor,
-                      )),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      width: size / 100 * 2.8,
+                      color: storyColor,
+                    ),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(3.0),
                     child: GestureDetector(
@@ -61,20 +128,15 @@ class AvatarWithoutName extends StatelessWidget {
                       child: Container(
                         width: size / 100 * 90.90,
                         height: size / 100 * 90.90,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image:
-                                getImageProvider(), // استخدام الدالة المساعدة
-                            fit: BoxFit.cover,
-                          ),
+                        decoration: const BoxDecoration(
                           shape: BoxShape.circle,
                           color: AvatarColors.gray,
                         ),
+                        child: buildImageWidget(),
                       ),
                     ),
                   ),
                 )
-              // No Story
               : Padding(
                   padding: const EdgeInsets.all(3.0),
                   child: GestureDetector(
@@ -82,14 +144,11 @@ class AvatarWithoutName extends StatelessWidget {
                     child: Container(
                       width: size / 100 * 93.51,
                       height: size / 100 * 93.51,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: getImageProvider(), // استخدام الدالة المساعدة
-                          fit: BoxFit.cover,
-                        ),
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: AvatarColors.gray,
                       ),
+                      child: buildImageWidget(),
                     ),
                   ),
                 ),
@@ -103,13 +162,14 @@ class AvatarWithoutName extends StatelessWidget {
                     width: size / 100 * 25.97,
                     height: size / 100 * 25.97,
                     decoration: BoxDecoration(
-                        color: onlineColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          width: size / 100 * 2.8,
-                          color: onLineBorderColor ??
-                              Theme.of(context).scaffoldBackgroundColor,
-                        )),
+                      color: onlineColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        width: size / 100 * 2.8,
+                        color: onLineBorderColor ??
+                            Theme.of(context).scaffoldBackgroundColor,
+                      ),
+                    ),
                   ),
                 )
               : const SizedBox.shrink(),
