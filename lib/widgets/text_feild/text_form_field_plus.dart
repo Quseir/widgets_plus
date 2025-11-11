@@ -38,13 +38,13 @@ class TextFormFieldPlus extends StatefulWidget {
   final Color? fillColor;
 
   final IconData suffixIconDefault;
-  final IconButton? suffixIconOther;
+  final Widget? suffixIconOther;
 
   final String hintText;
   final String? labelText;
   final double? labelSize;
   final IconData? iconData;
-  final bool? obscureText;
+  final bool obscureText;
   final String? initialValues;
 
   final double? borderRadius;
@@ -81,7 +81,19 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
   // suffix Icon Status
   bool suffixIconStatus = true;
   //
-  late bool obscureTextBool;
+  late bool _obscureText;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscureText = widget.obscureText;
+  }
+
+  void _togglePasswordVisibility() {
+    setState(() {
+      _obscureText = !_obscureText;
+    });
+  }
 
   late IconData? iconChange = widget.suffixIconDefault;
 
@@ -106,9 +118,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
       /*
         @obscureText
       */
-      obscureText: widget.obscureText == null || widget.obscureText == true
-          ? true
-          : false,
+      obscureText: _obscureText == true ? true : false,
       initialValue: widget.initialValues,
       autofocus: false,
       decoration: InputDecoration(
@@ -152,25 +162,52 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
                 ),
               )
             : null,
-        suffixIcon: widget.suffixIconEnable == true
-            ? Padding(
-                padding: const EdgeInsets.all(5),
-                child: CircleAvatar(
-                  backgroundColor: WPColors.appWhite.withValues(alpha: 0),
-                  // radius: 12,
-                  child: widget.suffixIconOther,
-                ),
-              )
-            : Padding(
-                padding: const EdgeInsets.all(5),
-                child: CircleAvatar(
-                    backgroundColor: WPColors.appWhite.withValues(alpha: 0),
-                    // radius: 12,
-                    child: Icon(
-                      iconChange ?? widget.suffixIconDefault,
-                      color: WPColors.darkGray,
-                    )),
-              ),
+        suffixIcon: _buildSuffixIcon(),
+      ),
+    );
+  }
+
+  Widget? _buildSuffixIcon() {
+    if (widget.suffixIconEnable != true) {
+      return null;
+    }
+
+    // إذا كان حقل كلمة المرور مفعل، نعرض أيقونة إظهار/إخفاء الباسورد
+    if (widget.obscureText) {
+      return Padding(
+        padding: const EdgeInsets.all(5),
+        child: CircleAvatar(
+          backgroundColor: WPColors.appWhite.withOpacity(0),
+          child: GestureDetector(
+            onTap: _togglePasswordVisibility,
+            child: Icon(
+              _obscureText ? Icons.visibility_off : Icons.visibility,
+              color: WPColors.darkGray,
+            ),
+          ),
+        ),
+      );
+    }
+
+    // إذا لم يكن حقل باسورد، نعرض الأيقونة الافتراضية
+    if (widget.suffixIconOther != null) {
+      return Padding(
+        padding: const EdgeInsets.all(5),
+        child: CircleAvatar(
+          backgroundColor: WPColors.appWhite.withOpacity(0),
+          child: widget.suffixIconOther,
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.all(5),
+      child: CircleAvatar(
+        backgroundColor: WPColors.appWhite.withOpacity(0),
+        child: Icon(
+          widget.suffixIconDefault,
+          color: WPColors.darkGray,
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:widgets_plus/themes/expansion_tile_theme.dart'
+    show WPExpansionTileTheme;
 
 import 'badge_theme.dart';
 import 'bottom_app_bar_theme.dart';
@@ -44,7 +46,7 @@ class Themes {
     //
     // Bottom AppBar Theme
     //
-    bottomAppBarTheme: WPBottomAppBarTheme.light,
+    // bottomAppBarTheme: WPBottomAppBarTheme.light,
     //
     // input Decoration Theme
     //
@@ -82,6 +84,9 @@ class Themes {
     // Divider Theme
     //
     dividerTheme: WPDividerTheme.light,
+    //
+    // Expansion Tile Theme
+    expansionTileTheme: WPExpansionTileTheme.light,
   );
 
 //
@@ -156,5 +161,8 @@ class Themes {
     // Divider Theme
     //
     dividerTheme: WPDividerTheme.dark,
+    //
+    // Expansion Tile Theme
+    expansionTileTheme: WPExpansionTileTheme.dark,
   );
 }

@@ -60,6 +60,7 @@ class WPColors {
   static const Color pink = Color(0xffCD3292);
 
   static const Color deepBurgundy = Color(0xff5b2892);
+  static const Color deepBurgundy1 = Color(0xff43137a);
 
   static const Color blueGoogle = Color(0xff1a73e8);
   static const Color blueGoogle1 = Color(0xff1967d2);
@@ -70,6 +71,7 @@ class WPColors {
   static const Color yellowGoogle2 = Color(0xffea8700);
   static const Color redGoogle = Color(0xffe84335);
 
+  static const Color yellow1 = Color(0xffcc7300);
   //
   static const Color labanitaLightBlue = Color(0xff6bc3e7);
   static const Color labanitaDarkBlue = Color(0xff08295a);

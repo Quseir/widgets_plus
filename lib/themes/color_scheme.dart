@@ -16,8 +16,6 @@ class WPColorScheme {
     onSecondary: WPColors.fireboxBlack,
     error: WPColors.pink,
     onError: WPColors.appWhite,
-    background: WPColors.appWhite,
-    onBackground: WPColors.fireboxBlack,
     surface: WPColors.appWhite,
     onSurface: WPColors.fireboxBlack,
     brightness: Brightness.light,
@@ -33,10 +31,13 @@ class WPColorScheme {
     onSecondary: WPColors.appWhite,
     error: WPColors.pink,
     onError: WPColors.fireboxBlack,
-    background: WPColors.fireboxBlack,
-    onBackground: WPColors.appWhite,
     surface: WPColors.fireboxBlack,
     onSurface: WPColors.appWhite,
     brightness: Brightness.dark,
   );
+
+  //
+  //  Custom Color Scheme
+  //
+  static ColorScheme custom = dark.copyWith();
 }

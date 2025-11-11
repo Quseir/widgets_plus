@@ -16,7 +16,11 @@ class WPBottomAppBarTheme {
   //
   //  Dark Bottom App Bar Theme
   //
-  static const dark = BottomAppBarTheme(
+
+  static const dark = BottomAppBarThemeData(
     color: WPColors.fireboxBlack,
+    elevation: 8.0,
+    surfaceTintColor: Colors.transparent,
+    // أضف خصائص أخرى حسب احتياجك
   );
 }
