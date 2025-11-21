@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/themes/expansion_tile_theme.dart'
     show WPExpansionTileTheme;
+import 'package:widgets_plus/widgets/buttons/toggle_buttons_theme.dart';
 
 import 'badge_theme.dart';
 import 'bottom_app_bar_theme.dart';
@@ -87,6 +88,9 @@ class Themes {
     //
     // Expansion Tile Theme
     expansionTileTheme: WPExpansionTileTheme.light,
+    //
+    // Toggle Button Theme
+    toggleButtonsTheme: WPToggleButtonsTheme.light,
   );
 
 //
@@ -98,11 +102,9 @@ class Themes {
     useMaterial3: true,
     package: 'widgets_plus',
     fontFamily: 'SegoeUI',
-
     primaryColorLight: WPColors.appWhiteLight,
     primaryColor: WPColors.appWhite,
     primaryColorDark: WPColors.appWhiteDark,
-
     brightness: Brightness.dark,
 
     // splashColor: Colors.transparent,
@@ -164,5 +166,8 @@ class Themes {
     //
     // Expansion Tile Theme
     expansionTileTheme: WPExpansionTileTheme.dark,
+    //
+    // Toggle Button Theme
+    toggleButtonsTheme: WPToggleButtonsTheme.dark,
   );
 }
