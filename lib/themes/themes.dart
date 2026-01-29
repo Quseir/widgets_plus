@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:widgets_plus/themes/expansion_tile_theme.dart'
     show WPExpansionTileTheme;
 import 'package:widgets_plus/widgets/buttons/toggle_buttons_theme.dart';
+import 'package:widgets_plus/themes/gradient_theme.dart';
 
 import 'badge_theme.dart';
 import 'bottom_app_bar_theme.dart';
@@ -35,7 +36,10 @@ class Themes {
     //
     // Light Text Theme
     //
-    textTheme: WPTextTheme.light,
+    textTheme: WPTextTheme.light.apply(
+      fontFamily: 'SegoeUI',
+      package: 'widgets_plus',
+    ),
     //
     // Light Color Scheme
     //
@@ -113,7 +117,10 @@ class Themes {
     //
     // Dark Text Theme
     //
-    textTheme: WPTextTheme.dark,
+    textTheme: WPTextTheme.dark.apply(
+      fontFamily: 'SegoeUI',
+      package: 'widgets_plus',
+    ),
     //
     // Dark [colorScheme]
     //
@@ -169,5 +176,45 @@ class Themes {
     //
     // Toggle Button Theme
     toggleButtonsTheme: WPToggleButtonsTheme.dark,
+  );
+
+  static final labanita = dark.copyWith(
+    brightness: Brightness.light,
+    primaryColorLight: WPColors.labanitaPrimary.withOpacity(0.7),
+    primaryColor: WPColors.labanitaPrimary,
+    primaryColorDark: WPColors.labanitaPrimary,
+    scaffoldBackgroundColor: WPColors.labanitaBackground,
+    cardColor: WPColors.labanitaCardBackground,
+    colorScheme: WPColorScheme.labanita,
+    textTheme: WPTextTheme.light.apply(
+      fontFamily: 'SegoeUI',
+      package: 'widgets_plus',
+      bodyColor: WPColors.labanitaText,
+      displayColor: WPColors.labanitaText,
+    ),
+    bottomNavigationBarTheme: WPBottomNavigationBarTheme.labanita,
+    cardTheme: CardThemeData(
+      elevation: 4,
+      shadowColor: WPColors.labanitaShadow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: WPColors.labanitaBorder),
+      ),
+    ),
+    extensions: [
+      const WPThemeGradient(
+        topColor: WPColors.labanitaGradientTop,
+        bottomColor: WPColors.labanitaGradientBottom,
+      ),
+    ],
+  );
+
+  static final burgundy = dark.copyWith(
+    primaryColorLight: WPColors.deepBurgundy,
+    primaryColor: WPColors.deepBurgundy,
+    primaryColorDark: WPColors.deepBurgundy1,
+    scaffoldBackgroundColor: WPColors.charcoalBlack,
+    colorScheme: WPColorScheme.burgundy,
+    // نص يتبع الثيم الداكن الأصلي مع تغيير اللون فقط في الـ ColorScheme
   );
 }

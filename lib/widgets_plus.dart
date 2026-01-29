@@ -13,6 +13,8 @@ export 'package:widgets_plus/widgets/buttons/button.dart';
 //
 export 'themes/themes.dart';
 export 'themes/textstyle.themes.dart';
+export 'themes/gradient_theme.dart';
+export 'widgets/backgrounds/gradient_background.dart';
 
 //
 export 'constants/logos.constants.dart';

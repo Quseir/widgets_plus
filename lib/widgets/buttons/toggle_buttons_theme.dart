@@ -10,11 +10,20 @@ class WPToggleButtonsTheme {
   //
   static ToggleButtonsThemeData light = ToggleButtonsThemeData(
     // عندما يكون الزر غير محدد (الوضع الفاتح)
-    color: WPColors.fireboxBlack, // لون النص غير المحدد
+    color: WPColors.fireboxBlack.withValues(alpha: 0.5), // لون النص غير المحدد
     // عندما يكون الزر محدد (الوضع المظلم مفعل)
     selectedColor: WPColors.appWhite, // لون النص المحدد
-    fillColor: WPColors.fireboxBlack, // لون خلفية الزر المحدد
-    borderColor: WPColors.fireboxBlack, // لون الحدود العام
+    // fillColor: WPColors.fireboxBlack, // لون خلفية الزر المحدد
+    fillColor: WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return WPColors.fireboxBlack; // لون الزر المفعل
+      }
+      return Color.lerp(WPColors.fireboxBlack, WPColors.appWhite, 0.97)
+          as Color; // لون الزر غير المفعل
+    }),
+    borderColor:
+        WPColors.fireboxBlack.withValues(alpha: 0.3), // لون الحدود العام
+    // borderColor: WPColors.fireboxBlack, // لون الحدود العام
     selectedBorderColor: WPColors.fireboxBlack, // لون حدود الزر المحدد
     borderRadius: BorderRadius.circular(10), // زوايا دائرية (اختياري)
     textStyle: const TextStyle(
@@ -33,11 +42,19 @@ class WPToggleButtonsTheme {
   //
   static ToggleButtonsThemeData dark = ToggleButtonsThemeData(
     // عندما يكون الزر غير محدد (الوضع المظلم)
-    color: WPColors.appWhite, // لون النص غير المحدد
+    color: WPColors.appWhite.withValues(alpha: 0.5), // لون النص غير المحدد
     // عندما يكون الزر محدد (الوضع الفاتح مفعل)
     selectedColor: WPColors.fireboxBlack, // لون النص المحدد
-    fillColor: WPColors.appWhite, // لون خلفية الزر المحدد
-    borderColor: WPColors.darkBlackGray, // لون الحدود العام
+    // fillColor: WPColors.appWhite, // لون خلفية الزر المحدد
+    fillColor: WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return WPColors.appWhite; // لون الزر المفعل
+      }
+      return Color.lerp(WPColors.appWhite, WPColors.fireboxBlack, 0.97)
+          as Color; // لون الزر غير المفعل
+    }),
+    // borderColor: WPColors.darkBlackGray, // لون الحدود العام
+    borderColor: WPColors.appWhite.withValues(alpha: 0.3), // لون الحدود العام
     selectedBorderColor: WPColors.appWhite, // لون حدود الزر المحدد
     borderRadius: BorderRadius.circular(10), // زوايا دائرية (اختياري)
     textStyle: const TextStyle(

@@ -73,12 +73,20 @@ class WPColors {
 
   static const Color yellow1 = Color(0xffcc7300);
   //
-  static const Color labanitaLightBlue = Color(0xff6bc3e7);
-  static const Color labanitaDarkBlue = Color(0xff08295a);
+  static const Color labanitaPrimary = Color(0xffc5a36a);
+  static const Color labanitaBackground = Color(0xfff3f0e1);
+  static const Color labanitaTitle = Color(0xff3c3c3c);
+  static const Color labanitaBody = Color(0xff5e5e5e);
   static const Color labanitaYellow = Color(0xffeaa119);
   static const Color labanitaOrange = Color(0xffd55111);
-  static const Color labanitaDarkBeige = Color(0xffe48e7f);
-  static const Color labanitaLightBeige = Color(0xffebb6a8);
+  static const Color labanitaGradientTop = Color(0xfff3f0e1);
+  static const Color labanitaGradientBottom = Color(0xfff9f7ef);
+  static const Color labanitaText = Color(0xff1f1a16);
+  static const Color labanitaBorder = Color(0xfff0ebd8);
+  static const Color labanitaShadow = Color(0xfff0ebd8);
+  static const Color labanitaFilterBackground = Color(0xffeee7d4);
+  static const Color labanitaGolden = Color(0xffc7ab7c);
+  static const Color labanitaCardBackground = Color(0xfffbf9f4);
 //
 
   static const Color mapsYellow = Color(0xffd1bfab);

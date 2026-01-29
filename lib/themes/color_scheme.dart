@@ -37,6 +37,36 @@ class WPColorScheme {
   );
 
   //
+  //  Labanita Color Scheme
+  //
+  static ColorScheme labanita = const ColorScheme(
+    primary: WPColors.labanitaPrimary,
+    onPrimary: Colors.white,
+    secondary: WPColors.labanitaYellow,
+    onSecondary: Colors.white,
+    error: WPColors.labanitaOrange,
+    onError: Colors.white,
+    surface: WPColors.labanitaBackground,
+    onSurface: WPColors.labanitaTitle,
+    brightness: Brightness.light,
+  );
+
+  //
+  //  Burgundy Color Scheme
+  //
+  static ColorScheme burgundy = const ColorScheme(
+    primary: WPColors.deepBurgundy,
+    onPrimary: WPColors.appWhite,
+    secondary: WPColors.deepBurgundy1,
+    onSecondary: WPColors.appWhite,
+    error: WPColors.pink,
+    onError: WPColors.appWhite,
+    surface: WPColors.charcoalBlack,
+    onSurface: WPColors.appWhite,
+    brightness: Brightness.dark,
+  );
+
+  //
   //  Custom Color Scheme
   //
   static ColorScheme custom = dark.copyWith();

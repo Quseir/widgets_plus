@@ -99,7 +99,7 @@ class WPInputDecorationTheme {
       color: WPColors.grey4,
     ),
     errorMaxLines: 1,
-    fillColor: WPColors.fireboxBlack.withValues(alpha: 0.015),
+    fillColor: Color.lerp(WPColors.fireboxBlack, WPColors.appWhite, 0.97),
   );
 
   //
@@ -198,6 +198,6 @@ class WPInputDecorationTheme {
     ),
     errorMaxLines: 1,
 
-    fillColor: WPColors.appWhite.withValues(alpha: 0.025),
+    fillColor: Color.lerp(WPColors.appWhite, WPColors.fireboxBlack, 0.97),
   );
 }

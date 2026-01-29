@@ -38,4 +38,20 @@ class WPBottomNavigationBarTheme {
     ),
     unselectedItemColor: WPColors.appWhite.withValues(alpha: 0.55),
   );
+
+  //
+  // Labanita Bottom Navigation Bar ThemeData
+  //
+  static BottomNavigationBarThemeData labanita = BottomNavigationBarThemeData(
+    backgroundColor: Colors.white,
+    selectedItemColor: WPColors.labanitaText,
+    selectedLabelStyle: const TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 13,
+    ),
+    unselectedLabelStyle: const TextStyle(
+      fontSize: 13,
+    ),
+    unselectedItemColor: WPColors.labanitaText.withValues(alpha: 0.55),
+  );
 }
