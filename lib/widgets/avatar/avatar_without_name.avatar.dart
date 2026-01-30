@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
+import 'package:widgets_plus/widgets/images/wp_network_image.dart';
 
 /// نوع تعداد لمصدر الصورة
 enum ImageSource {
@@ -166,28 +167,22 @@ class AvatarWithoutName extends StatelessWidget {
 
   /// بناء صورة الشبكة مع placeholder
   Widget _buildNetworkImageWithPlaceholder() {
-    return ClipOval(
-      child: FadeInImage(
-        placeholder: AssetImage(placeholder!),
-        image: NetworkImage(image),
-        fit: BoxFit.cover,
-        width: size,
-        height: size,
-        imageErrorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
-      ),
+    return WPNetworkImage(
+      imageUrl: image,
+      width: size,
+      height: size,
+      isCircular: true,
+      placeholder: Image.asset(placeholder!, fit: BoxFit.cover),
     );
   }
 
   /// بناء صورة الشبكة بدون placeholder
   Widget _buildNetworkImage() {
-    return ClipOval(
-      child: Image.network(
-        image,
-        fit: BoxFit.cover,
-        width: size,
-        height: size,
-        errorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
-      ),
+    return WPNetworkImage(
+      imageUrl: image,
+      width: size,
+      height: size,
+      isCircular: true,
     );
   }
 

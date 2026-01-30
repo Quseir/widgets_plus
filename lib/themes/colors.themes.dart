@@ -86,6 +86,7 @@ class WPColors {
   static const Color labanitaShadow = Color(0xfff0ebd8);
   static const Color labanitaFilterBackground = Color(0xffeee7d4);
   static const Color labanitaGolden = Color(0xffc7ab7c);
+  static const Color labanitaFollow = Color(0xff97b9a5);
   static const Color labanitaCardBackground = Color(0xfffbf9f4);
 //
 

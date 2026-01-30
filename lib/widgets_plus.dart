@@ -8,6 +8,7 @@ export 'widgets/otp/text_field.otp.dart';
 export 'package:widgets_plus/widgets/avatar/avatar_without_name.avatar.dart';
 export 'package:widgets_plus/widgets/avatar/avatar_with_name.avatar.dart';
 export 'package:widgets_plus/widgets/avatar/avatar_with_name_message.avatar.dart';
+export 'package:widgets_plus/widgets/images/wp_network_image.dart';
 export 'package:widgets_plus/widgets/buttons/button.dart';
 
 //
