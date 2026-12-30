@@ -68,10 +68,12 @@ class AvatarCardMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth =
+    final double rawScreenWidth =
         MediaQuery.sizeOf(context).width - size - 30 - paddingValue * 2;
+    final double screenWidth = rawScreenWidth > 0 ? rawScreenWidth : 0.0;
 
-    int substrings = (14.60 * screenWidth / 100).round();
+    final int substrings =
+        screenWidth > 0 ? (14.60 * screenWidth / 100).round() : 0;
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -84,7 +86,7 @@ class AvatarCardMessage extends StatelessWidget {
           //
           //
           AvatarWithoutName(
-            isStory: true,
+            isStory: isStory,
             image: image,
             isOnline: isOnline,
             onlineColor: onlineColor,
@@ -96,21 +98,25 @@ class AvatarCardMessage extends StatelessWidget {
           //
           //
           const SizedBox(width: 10),
-          Row(
-            children: [
-              Container(
-                constraints: BoxConstraints(
-                  maxWidth: screenWidth,
-                ),
-                child: SizedBox(
-                  height: size,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          Expanded(
+            child: Row(
+              children: [
+                Flexible(
+                  child: Container(
+                    constraints: BoxConstraints(
+                      maxWidth: screenWidth,
+                      minHeight: size,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         name,
-                        style: Theme.of(context).textTheme.titleLarge!.merge(
+                        style: (Theme.of(context).textTheme.titleLarge ??
+                                const TextStyle())
+                            .merge(
                               isbold
                                   ? const TextStyle(
                                       fontWeight: FontWeight.w600,
@@ -134,7 +140,9 @@ class AvatarCardMessage extends StatelessWidget {
                                   : status == MessageStatus.read
                                       ? '✓ '
                                       : '',
-                          style: Theme.of(context).textTheme.titleMedium!.merge(
+                          style: (Theme.of(context).textTheme.titleMedium ??
+                                  const TextStyle())
+                              .merge(
                                 TextStyle(
                                   color: status == MessageStatus.received
                                       ? WPColors.fireboxBlack
@@ -153,9 +161,8 @@ class AvatarCardMessage extends StatelessWidget {
                               // string.substring(1, 4);
                               text:
                                   '${message.substringLoose(0, substrings)} ...',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium!
+                              style: (Theme.of(context).textTheme.titleMedium ??
+                                      const TextStyle())
                                   .merge(
                                     isbold
                                         ? const TextStyle(
@@ -175,10 +182,9 @@ class AvatarCardMessage extends StatelessWidget {
                             // time
                             //
                             TextSpan(
-                              text: messageTime!.toTimeAgo(),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium!
+                              text: messageTime?.toTimeAgo() ?? '',
+                              style: (Theme.of(context).textTheme.titleMedium ??
+                                      const TextStyle())
                                   .merge(
                                     isbold
                                         ? const TextStyle(
@@ -200,13 +206,14 @@ class AvatarCardMessage extends StatelessWidget {
                     ],
                   ),
                 ),
-              ),
-              const Icon(
-                Icons.circle,
-                size: 15,
-                color: Colors.blue,
-              )
-            ],
+                ),
+                const Icon(
+                  Icons.circle,
+                  size: 15,
+                  color: Colors.blue,
+                )
+              ],
+            ),
           ),
         ],
       ),

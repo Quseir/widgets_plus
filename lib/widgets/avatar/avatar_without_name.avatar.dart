@@ -15,6 +15,7 @@ class AvatarWithoutName extends StatelessWidget {
     this.isStory,
     this.isOnline,
     this.isEdit,
+    this.isVerified = false,
     this.onTap,
     this.size = 77,
     this.storyColor = Colors.blue,
@@ -24,11 +25,15 @@ class AvatarWithoutName extends StatelessWidget {
     this.onLineBorderColor,
     this.imageSource = ImageSource.local,
     this.placeholder,
+    this.editIcon = Icons.edit,
+    this.editIconColor,
+    this.editBackgroundColor,
   });
 
   final bool? isStory;
   final bool? isOnline;
   final bool? isEdit;
+  final bool? isVerified;
   final void Function()? onTap;
   final String image;
   final double size;
@@ -38,6 +43,9 @@ class AvatarWithoutName extends StatelessWidget {
   final Color onlineColor;
   final ImageSource imageSource;
   final String? placeholder;
+  final IconData editIcon;
+  final Color? editIconColor;
+  final Color? editBackgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -45,10 +53,12 @@ class AvatarWithoutName extends StatelessWidget {
       width: size,
       height: size,
       child: Stack(
+        alignment: Alignment.center,
         children: <Widget>[
           _buildMainAvatar(),
           _buildOnlineIndicator(context),
           _buildEditIndicator(context),
+          _buildVerifiedIndicator(context),
         ],
       ),
     );
@@ -63,7 +73,7 @@ class AvatarWithoutName extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                width: size / 100 * 2.8,
+                width: storyBorderwidth,
                 color: storyColor,
               ),
             ),
@@ -102,9 +112,9 @@ class AvatarWithoutName extends StatelessWidget {
 
   /// بناء مؤشر الحالة (أونلاين)
   Widget _buildOnlineIndicator(BuildContext context) {
-    return isOnline == true && isEdit == false
+    return isOnline == true && isEdit != true
         ? Positioned(
-            bottom: 8,
+            bottom: size / 100 * 10.4,
             left: size / 100 * 70.13,
             child: Container(
               width: size / 100 * 25.97,
@@ -123,11 +133,45 @@ class AvatarWithoutName extends StatelessWidget {
         : const SizedBox.shrink();
   }
 
+
+  /// بناء مؤشر التوثيق
+  Widget _buildVerifiedIndicator(BuildContext context) {
+    if (isVerified != true) return const SizedBox.shrink();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final badgeSize = size / 100 * 23;
+    return Positioned(
+      top: size / 100 * 7.8,
+      right: size / 100 * 71.5,
+      child: Container(
+        width: badgeSize,
+        height: badgeSize,
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF1D1D1E) : Colors.white,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFD4AF37).withValues(alpha: 0.35),
+              blurRadius: 5,
+              offset: const Offset(0, 1.5),
+            ),
+          ],
+        ),
+        child: Center(
+          child: Icon(
+            Icons.verified_rounded,
+            size: size / 100 * 15,
+            color: isDark ? const Color(0xFFFFD700) : const Color(0xFFD4AF37),
+          ),
+        ),
+      ),
+    );
+  }
+
   /// بناء مؤشر التعديل
   Widget _buildEditIndicator(BuildContext context) {
-    return isEdit == true && isOnline == false
+    return isEdit == true && isOnline != true
         ? Positioned(
-            bottom: 8,
+            bottom: size / 100 * 10.4,
             left: size / 100 * 70.13,
             child: GestureDetector(
               onTap: onTap,
@@ -135,18 +179,18 @@ class AvatarWithoutName extends StatelessWidget {
                 width: size / 100 * 28,
                 height: size / 100 * 28,
                 decoration: BoxDecoration(
-                  color: WPColors.grey2,
+                  color: editBackgroundColor ?? WPColors.grey2,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    width: size / 100 * 2.8,
+                    width: storyBorderwidth,
                     color: onLineBorderColor ??
                         Theme.of(context).scaffoldBackgroundColor,
                   ),
                 ),
                 child: Icon(
-                  Icons.edit,
+                  editIcon,
                   size: size / 100 * 18,
-                  color: WPColors.fireboxBlack,
+                  color: editIconColor ?? WPColors.fireboxBlack,
                 ),
               ),
             ),
@@ -167,12 +211,26 @@ class AvatarWithoutName extends StatelessWidget {
 
   /// بناء صورة الشبكة مع placeholder
   Widget _buildNetworkImageWithPlaceholder() {
+    final safePlaceholder = placeholder!.startsWith('http')
+        ? WPNetworkImage(
+            imageUrl: placeholder!,
+            width: size,
+            height: size,
+            isCircular: true,
+          )
+        : ClipOval(
+            child: Image.asset(
+              placeholder!,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
+            ),
+          );
     return WPNetworkImage(
       imageUrl: image,
       width: size,
       height: size,
       isCircular: true,
-      placeholder: Image.asset(placeholder!, fit: BoxFit.cover),
+      placeholder: safePlaceholder,
     );
   }
 
@@ -188,6 +246,9 @@ class AvatarWithoutName extends StatelessWidget {
 
   /// بناء صورة محلية
   Widget _buildLocalImage() {
+    if (image.startsWith('http')) {
+      return _buildNetworkImage();
+    }
     return ClipOval(
       child: Image.asset(
         image,
@@ -226,6 +287,7 @@ class AvatarWithoutName extends StatelessWidget {
     this.isStory,
     this.isOnline,
     this.isEdit,
+    this.isVerified = false,
     this.onTap,
     this.size = 77,
     this.storyColor = Colors.blue,
@@ -240,6 +302,7 @@ class AvatarWithoutName extends StatelessWidget {
   final bool? isStory;
   final bool? isOnline;
   final bool? isEdit;
+  final bool? isVerified;
   final void Function()? onTap;
   final String image;
   final double size;
@@ -257,9 +320,13 @@ class AvatarWithoutName extends StatelessWidget {
       if (imageSource == ImageSource.network) {
         // إذا كان هناك placeholder
         if (placeholder != null) {
+          final ImageProvider placeholderProvider =
+              placeholder!.startsWith('http')
+                  ? NetworkImage(placeholder!) as ImageProvider
+                  : AssetImage(placeholder!);
           return ClipOval(
             child: FadeInImage(
-              placeholder: AssetImage(placeholder!),
+              placeholder: placeholderProvider,
               image: NetworkImage(image),
               fit: BoxFit.cover,
               width: size,
@@ -299,6 +366,26 @@ class AvatarWithoutName extends StatelessWidget {
             ),
           );
         }
+      } else if (image.startsWith('http')) {
+        return ClipOval(
+          child: Image.network(
+            image,
+            fit: BoxFit.cover,
+            width: size,
+            height: size,
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                width: size,
+                height: size,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AvatarColors.gray,
+                ),
+                child: Icon(Icons.error, color: Colors.red, size: size * 0.3),
+              );
+            },
+          ),
+        );
       } else {
         // صورة محلية
         return ClipOval(

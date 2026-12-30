@@ -110,7 +110,14 @@ class _WPIconImageButtonMessageState extends State<WPIconImageButtonMessage> {
       child: GestureDetector(
         onTap: onTap,
         onTapUp: widget.onTapUp,
-        child: Image.asset(emojiImage),
+        child: Image.asset(
+          emojiImage,
+          errorBuilder: (_, __, ___) => Icon(
+            Icons.emoji_emotions_outlined,
+            size: widget.iconSize,
+            color: widget.iconColor,
+          ),
+        ),
       ),
     );
   }

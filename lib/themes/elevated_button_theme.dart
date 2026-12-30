@@ -16,8 +16,6 @@ class WPElevatedButton {
       foregroundColor: WPColors.appWhite,
       textStyle: const TextStyle(
         fontSize: 18,
-        fontFamily: 'SegoeUI',
-        package: 'widgets_plus',
       ),
       shape: RoundedRectangleBorder(
         borderRadius:
@@ -35,8 +33,6 @@ class WPElevatedButton {
       foregroundColor: WPColors.appWhite,
       textStyle: const TextStyle(
         fontSize: 18,
-        fontFamily: 'SegoeUI',
-        package: 'widgets_plus',
       ),
       shape: RoundedRectangleBorder(
         borderRadius:

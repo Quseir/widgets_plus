@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:widgets_plus/themes/colors.themes.dart';
 import 'package:widgets_plus/themes/gradient_theme.dart';
 
 class WPGradientBackground extends StatelessWidget {

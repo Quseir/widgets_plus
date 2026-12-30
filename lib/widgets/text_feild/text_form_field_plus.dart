@@ -21,6 +21,7 @@ class TextFormFieldPlus extends StatefulWidget {
     this.fillColor,
     this.minLines = 1,
     this.maxLines = 1,
+    this.maxLength,
     this.borderRadius,
     this.vertical,
     this.horizontal,
@@ -55,6 +56,7 @@ class TextFormFieldPlus extends StatefulWidget {
   final bool? filled;
   final int minLines;
   final int maxLines;
+  final int? maxLength;
   final TextEditingController? myController;
   final String? Function(String?) validator;
   //
@@ -89,6 +91,14 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
     _obscureText = widget.obscureText;
   }
 
+  @override
+  void didUpdateWidget(covariant TextFormFieldPlus oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.obscureText != widget.obscureText) {
+      _obscureText = widget.obscureText;
+    }
+  }
+
   void _togglePasswordVisibility() {
     setState(() {
       _obscureText = !_obscureText;
@@ -100,12 +110,13 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      // onFieldSubmitted: onFieldSubmitted,
+      onFieldSubmitted: widget.onFieldSubmitted,
       keyboardType: widget.keyboardType,
-      // onChanged: onChanged,
-      // onEditingComplete: onEditingComplete,
-      maxLines: widget.maxLines,
-      minLines: widget.minLines,
+      onChanged: widget.onChanged,
+      onEditingComplete: widget.onEditingComplete,
+      maxLines: _obscureText ? 1 : widget.maxLines,
+      minLines: _obscureText ? 1 : widget.minLines,
+      maxLength: widget.maxLength,
       style: const TextStyle(fontSize: 20),
       /*
         @validator
@@ -119,7 +130,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
         @obscureText
       */
       obscureText: _obscureText == true ? true : false,
-      initialValue: widget.initialValues,
+      initialValue: widget.myController == null ? widget.initialValues : null,
       autofocus: false,
       decoration: InputDecoration(
         // fill
@@ -138,7 +149,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
 
         hintStyle: TextStyle(
           color: widget.hintStyleColor ??
-              Theme.of(context).inputDecorationTheme.hintStyle!.color,
+              Theme.of(context).inputDecorationTheme.hintStyle?.color,
         ),
 
         helperText: widget.helperText,
@@ -148,19 +159,19 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
         // content Padding
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
 
-        // label
         label: widget.labelEnable == true
             ? Container(
-                margin: const EdgeInsets.symmetric(horizontal: 9),
+                margin: const EdgeInsets.only(left: 9, right: 9, bottom: 8),
                 child: Text(
                   widget.labelText ?? '',
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                        color: Theme.of(context)
-                            .textTheme
-                            .titleLarge!
-                            .color!
-                            .withValues(alpha: 0.85),
-                      ),
+                  style: Theme.of(context).inputDecorationTheme.labelStyle ??
+                      Theme.of(context).textTheme.titleLarge?.copyWith(
+                            color: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.color
+                                ?.withValues(alpha: 0.85),
+                          ),
                 ),
               )
             : null,
@@ -179,7 +190,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
       return Padding(
         padding: const EdgeInsets.all(5),
         child: CircleAvatar(
-          backgroundColor: WPColors.appWhite.withOpacity(0),
+          backgroundColor: WPColors.appWhite.withValues(alpha: 0),
           child: GestureDetector(
             onTap: _togglePasswordVisibility,
             child: Icon(
@@ -196,7 +207,7 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
       return Padding(
         padding: const EdgeInsets.all(5),
         child: CircleAvatar(
-          backgroundColor: WPColors.appWhite.withOpacity(0),
+          backgroundColor: WPColors.appWhite.withValues(alpha: 0),
           child: widget.suffixIconOther,
         ),
       );
@@ -204,11 +215,14 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
 
     return Padding(
       padding: const EdgeInsets.all(5),
-      child: CircleAvatar(
-        backgroundColor: WPColors.appWhite.withOpacity(0),
-        child: Icon(
-          widget.suffixIconDefault,
-          color: WPColors.darkGray,
+      child: GestureDetector(
+        onTap: widget.onTapIcon,
+        child: CircleAvatar(
+          backgroundColor: WPColors.appWhite.withValues(alpha: 0),
+          child: Icon(
+            widget.suffixIconDefault,
+            color: WPColors.darkGray,
+          ),
         ),
       ),
     );

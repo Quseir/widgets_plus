@@ -25,15 +25,31 @@ class WPNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (imageUrl.isEmpty || !imageUrl.startsWith('http')) {
+    final lower = imageUrl.trim().toLowerCase();
+    if (lower.isEmpty ||
+        (!lower.startsWith('http://') && !lower.startsWith('https://'))) {
       return placeholder ?? _buildErrorWidget();
     }
+
+    final int? resolvedMemCacheWidth =
+        (width != null && width!.isFinite && width! > 0)
+            ? (width! * 3).round().clamp(1, 4096)
+            : null;
+    final int? resolvedMemCacheHeight =
+        (height != null && height!.isFinite && height! > 0)
+            ? (height! * 3).round().clamp(1, 4096)
+            : null;
 
     Widget image = CachedNetworkImage(
       imageUrl: imageUrl,
       width: width,
       height: height,
+      memCacheWidth: resolvedMemCacheWidth,
+      memCacheHeight: resolvedMemCacheHeight,
       fit: fit,
+      fadeInDuration: Duration.zero,
+      fadeOutDuration: Duration.zero,
+      placeholderFadeInDuration: Duration.zero,
       placeholder: (context, url) => placeholder ?? _buildPlaceholder(),
       errorWidget: (context, url, error) =>
           errorWidget ?? placeholder ?? _buildErrorWidget(),
@@ -74,6 +90,9 @@ class WPNetworkImage extends StatelessWidget {
   }
 
   Widget _buildErrorWidget() {
+    final double iconSize = (width != null && width!.isFinite && width! > 0)
+        ? (width! * 0.4).clamp(12.0, 48.0)
+        : 24.0;
     return Container(
       width: width,
       height: height,
@@ -82,7 +101,7 @@ class WPNetworkImage extends StatelessWidget {
         child: Icon(
           Icons.image_not_supported_outlined,
           color: Colors.grey[400],
-          size: width != null ? width! * 0.4 : 24,
+          size: iconSize,
         ),
       ),
     );

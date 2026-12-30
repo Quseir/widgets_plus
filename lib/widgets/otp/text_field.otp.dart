@@ -42,7 +42,7 @@ class OtpPlus extends StatefulWidget {
   final bool? labelEnable;
   final String? code;
   final String? labelText;
-  final dynamic screen;
+  final Widget screen;
 
   final bool validate;
   final String? validateText;
@@ -59,6 +59,14 @@ class _OtpState extends State<OtpPlus> {
   late bool validate = widget.validate;
 
   @override
+  void didUpdateWidget(covariant OtpPlus oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.validate != widget.validate) {
+      validate = widget.validate;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return TextField(
       controller: widget.controller,
@@ -68,7 +76,7 @@ class _OtpState extends State<OtpPlus> {
         // fill color
         fillColor: widget.fillColor ??
             Theme.of(context).inputDecorationTheme.fillColor,
-        errorText: widget.validate ? widget.validateText : null,
+        errorText: validate ? widget.validateText : null,
         hintText: widget.hintText ?? 'Code',
 
         // label
@@ -136,7 +144,7 @@ class _OtpState extends State<OtpPlus> {
                         ),
                       )
                     : null,
-        suffixIcon: widget.controller!.text.isNotEmpty
+        suffixIcon: widget.controller?.text.isNotEmpty == true
             ? Container(
                 margin: const EdgeInsetsDirectional.symmetric(horizontal: 5),
                 child: Padding(
@@ -149,7 +157,7 @@ class _OtpState extends State<OtpPlus> {
                       icon: const Icon(Icons.close_outlined),
                       color: const Color(0xff5f6368),
                       onPressed: () {
-                        widget.controller!.clear();
+                        widget.controller?.clear();
                         codeStatus = CodeStatus.update;
                         validate = false;
                         setState(() {});
@@ -171,21 +179,27 @@ class _OtpState extends State<OtpPlus> {
       keyboardType: TextInputType.number,
       maxLines: 1,
       onChanged: (currentCode) {
-        setState(() {});
-        if (currentCode.length == 6 && (currentCode == widget.code)) {
-          codeStatus = CodeStatus.success;
-          validate = false;
-          //
-          // Automatic navigation after entering the value correctly
-          if (widget.autoNavigation == true) {
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (context) => widget.screen));
+        final int targetLength = widget.maxLength ?? 6;
+        bool shouldNavigate = false;
+        setState(() {
+          if (currentCode.length == targetLength &&
+              (currentCode == widget.code)) {
+            codeStatus = CodeStatus.success;
+            validate = false;
+            if (widget.autoNavigation == true) {
+              shouldNavigate = true;
+            }
+          } else if (currentCode.length == targetLength &&
+              (currentCode != widget.code)) {
+            codeStatus = CodeStatus.failed;
+            validate = true;
+          } else {
+            codeStatus = CodeStatus.update;
           }
-        } else if (currentCode.length == 6 && (currentCode != widget.code)) {
-          codeStatus = CodeStatus.failed;
-          validate = true;
-        } else {
-          codeStatus = CodeStatus.update;
+        });
+        if (shouldNavigate && mounted) {
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (context) => widget.screen));
         }
       },
     );

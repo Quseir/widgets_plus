@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:widgets_plus/colors/avatar.colors.dart';
 import 'package:widgets_plus/themes/colors.themes.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class MultiAvatarWithoutName extends StatelessWidget {
   const MultiAvatarWithoutName({
@@ -26,6 +27,18 @@ class MultiAvatarWithoutName extends StatelessWidget {
 
   final Color onlineColor;
 
+  ImageProvider _getImageProvider(dynamic imagePath) {
+    final String path = (imagePath ?? '').toString().trim();
+    if (path.isEmpty) {
+      return const AssetImage('assets/images/avatar/avatar-man-blue.jpg');
+    }
+    if (path.toLowerCase().startsWith('http')) {
+      return CachedNetworkImageProvider(path);
+    } else {
+      return AssetImage(path);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double twoImageSize = size / 1.35;
@@ -35,7 +48,16 @@ class MultiAvatarWithoutName extends StatelessWidget {
 
     double borderWidth = 3;
 
-    List randomAvatar = avatar.keys.toList()..shuffle();
+    final List randomAvatar = avatar.keys.toList();
+    Map itemAt(int index) {
+      final raw = avatar[randomAvatar[index]];
+      return raw is Map ? raw : const {};
+    }
+
+    VoidCallback? onTapAt(int index) {
+      final rawTap = itemAt(index)['onTap'];
+      return rawTap is VoidCallback ? rawTap : null;
+    }
 
     Map positionedList = {
       'two': {
@@ -101,78 +123,89 @@ class MultiAvatarWithoutName extends StatelessWidget {
       width: size,
       height: size,
       child: avatar.length == 1
-          ? Stack(
-              children: <Widget>[
-                avatar[0]['story'] == true
-                    ? GestureDetector(
-                        onTap: avatar[0]['onTap'],
-                        child: Container(
-                          // 74
-                          width: size / 100 * 96.10,
-                          height: size / 100 * 96.10,
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                width: size / 100 * 2.8,
-                                color: storyColor,
-                              )),
-                          child: Padding(
+          ? Builder(
+              builder: (context) {
+                final Map firstItem = avatar.values.first is Map
+                    ? avatar.values.first as Map
+                    : const {};
+                return Stack(
+                  children: <Widget>[
+                    firstItem['story'] == true
+                        ? GestureDetector(
+                            onTap: firstItem['onTap'],
+                            child: Container(
+                              // 74
+                              width: size / 100 * 96.10,
+                              height: size / 100 * 96.10,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    width: size / 100 * 2.8,
+                                    color: storyColor,
+                                  )),
+                              child: Padding(
+                                padding: const EdgeInsets.all(3.0),
+                                child: Container(
+                                  // 70
+                                  width: size / 100 * 90.90,
+                                  height: size / 100 * 90.90,
+                                  decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                      image:
+                                          _getImageProvider(firstItem['image']),
+                                      fit: BoxFit.cover,
+                                      onError: (_, __) {},
+                                    ),
+                                    shape: BoxShape.circle,
+                                    color: AvatarColors.gray,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+
+                        // No Story
+                        : Padding(
                             padding: const EdgeInsets.all(3.0),
                             child: Container(
-                              // 70
-                              width: size / 100 * 90.90,
-                              height: size / 100 * 90.90,
+                              // 72
+                              width: size / 100 * 93.51,
+                              height: size / 100 * 93.51,
                               decoration: BoxDecoration(
                                 image: DecorationImage(
-                                  image: AssetImage(avatar[0]['image']),
+                                  image: _getImageProvider(firstItem['image']),
                                   fit: BoxFit.cover,
+                                  onError: (_, __) {},
                                 ),
                                 shape: BoxShape.circle,
                                 color: AvatarColors.gray,
                               ),
                             ),
                           ),
-                        ),
-                      )
 
-                    // No Story
-                    : Padding(
-                        padding: const EdgeInsets.all(3.0),
-                        child: Container(
-                          // 72
-                          width: size / 100 * 93.51,
-                          height: size / 100 * 93.51,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(avatar[0]['image']),
-                              fit: BoxFit.cover,
+                    // online
+                    firstItem['online'] == true
+                        ? Positioned(
+                            bottom: 8,
+                            left: size / 100 * 70.13,
+                            child: Container(
+                              width: size / 100 * 25.97,
+                              height: size / 100 * 25.97,
+                              decoration: BoxDecoration(
+                                  color: onlineColor,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    width: size / 100 * 2.8,
+                                    color: onLineBorderColor ??
+                                        Theme.of(context)
+                                            .scaffoldBackgroundColor,
+                                  )),
                             ),
-                            shape: BoxShape.circle,
-                            color: AvatarColors.gray,
-                          ),
-                        ),
-                      ),
-
-                // online
-                avatar[0]['online'] == true
-                    ? Positioned(
-                        bottom: 8,
-                        left: size / 100 * 70.13,
-                        child: Container(
-                          width: size / 100 * 25.97,
-                          height: size / 100 * 25.97,
-                          decoration: BoxDecoration(
-                              color: onlineColor,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                width: size / 100 * 2.8,
-                                color: onLineBorderColor ??
-                                    Theme.of(context).scaffoldBackgroundColor,
-                              )),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
-              ],
+                          )
+                        : const SizedBox.shrink(),
+                  ],
+                );
+              },
             )
           //
           //
@@ -203,15 +236,15 @@ class MultiAvatarWithoutName extends StatelessWidget {
                         bottom: positionedList['two'][index]['bottom'],
                         right: positionedList['two'][index]['right'],
                         child: GestureDetector(
-                          onTap: avatar[randomAvatar[index]]['onTap'],
+                          onTap: onTapAt(index),
                           child: Container(
                             width: twoImageSize / 100 * 93.51,
                             height: twoImageSize / 100 * 93.51,
                             decoration: BoxDecoration(
                               image: DecorationImage(
-                                image: AssetImage(
-                                    avatar[randomAvatar[index]]['image']),
+                                image: _getImageProvider(itemAt(index)['image']),
                                 fit: BoxFit.cover,
+                                onError: (_, __) {},
                               ),
                               border: Border.all(
                                 width: size / 100 * borderWidth,
@@ -232,7 +265,7 @@ class MultiAvatarWithoutName extends StatelessWidget {
                     ...List.generate(avatar.length, (index) {
                       return
                           // isOnline
-                          avatar[randomAvatar[index]]['online'] == true
+                          itemAt(index)['online'] == true
                               ? Positioned(
                                   top: positionedListOnline['two'][index]
                                       ['top'],
@@ -291,15 +324,15 @@ class MultiAvatarWithoutName extends StatelessWidget {
                               bottom: positionedList['three'][index]['bottom'],
                               right: positionedList['three'][index]['right'],
                               child: GestureDetector(
-                                onTap: avatar[randomAvatar[index]]['onTap'],
+                                onTap: onTapAt(index),
                                 child: Container(
                                   width: threeImageSize / 100 * 93.51,
                                   height: threeImageSize / 100 * 93.51,
                                   decoration: BoxDecoration(
                                     image: DecorationImage(
-                                      image: AssetImage(
-                                          avatar[randomAvatar[index]]['image']),
+                                      image: _getImageProvider(itemAt(index)['image']),
                                       fit: BoxFit.contain,
+                                      onError: (_, __) {},
                                     ),
                                     border: Border.all(
                                       width: threeImageSize / 100 * borderWidth,
@@ -347,16 +380,15 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                       ['bottom'],
                                   right: positionedList['four'][index]['right'],
                                   child: GestureDetector(
-                                    onTap: avatar[randomAvatar[index]]['onTap'],
+                                    onTap: onTapAt(index),
                                     child: Container(
                                       width: fourImageSize / 100 * 93.51,
                                       height: fourImageSize / 100 * 93.51,
                                       decoration: BoxDecoration(
                                         image: DecorationImage(
-                                          image: AssetImage(
-                                              avatar[randomAvatar[index]]
-                                                  ['image']),
+                                          image: _getImageProvider(itemAt(index)['image']),
                                           fit: BoxFit.cover,
+                                          onError: (_, __) {},
                                         ),
                                         shape: BoxShape.circle,
                                         border: Border.all(
@@ -407,17 +439,15 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                       right: positionedList['five'][index]
                                           ['right'],
                                       child: GestureDetector(
-                                        onTap: avatar[randomAvatar[index]]
-                                            ['onTap'],
+                                        onTap: onTapAt(index),
                                         child: Container(
                                           width: fourImageSize / 100 * 93.51,
                                           height: fourImageSize / 100 * 93.51,
                                           decoration: BoxDecoration(
                                             image: DecorationImage(
-                                              image: AssetImage(
-                                                  avatar[randomAvatar[index]]
-                                                      ['image']),
+                                              image: _getImageProvider(itemAt(index)['image']),
                                               fit: BoxFit.cover,
+                                              onError: (_, __) {},
                                             ),
                                             shape: BoxShape.circle,
                                             border: Border.all(
@@ -474,9 +504,7 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                                 //
                                                 //
                                                 child: GestureDetector(
-                                                  onTap: avatar[
-                                                          randomAvatar[index]]
-                                                      ['onTap'],
+                                                  onTap: onTapAt(index),
                                                   child: Container(
                                                     width: fourImageSize /
                                                         100 *
@@ -486,11 +514,9 @@ class MultiAvatarWithoutName extends StatelessWidget {
                                                         93.51,
                                                     decoration: BoxDecoration(
                                                       image: DecorationImage(
-                                                        image: AssetImage(
-                                                            avatar[randomAvatar[
-                                                                    index]]
-                                                                ['image']),
+                                                        image: _getImageProvider(itemAt(index)['image']),
                                                         fit: BoxFit.cover,
+                                                        onError: (_, __) {},
                                                       ),
                                                       shape: BoxShape.circle,
                                                       border: Border.all(

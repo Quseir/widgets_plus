@@ -10,7 +10,7 @@ extension LooseSubstring on String {
   ///
   /// If `start` >= `end`, returns an empty string.
   String substringLoose(int start, [int? end]) {
-    start = min(length, start);
+    start = max(0, min(length, start));
     end = max(start, min(length, end ?? length));
     return substring(start, end);
   }

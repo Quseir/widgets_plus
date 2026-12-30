@@ -18,30 +18,38 @@ class WPGotoButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.of(context).size.width;
-    // double height = MediaQuery.of(context).size.height;
+    final double rawWidth = MediaQuery.of(context).size.width - deduct;
+    final double buttonWidth = rawWidth > 0 ? rawWidth : 0.0;
 
     return SizedBox(
-      width: width - deduct,
+      width: buttonWidth,
       child: FilledButton(
         onPressed: onPressed,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Icon(
-                  prefixIcon,
-                  size: 30,
-                ),
-                const SizedBox(width: 15),
-                Text(
-                  name,
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
+            Expanded(
+              child: Row(
+                children: [
+                  Icon(
+                    prefixIcon,
+                    size: 30,
+                  ),
+                  const SizedBox(width: 15),
+                  Flexible(
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: (Theme.of(context).textTheme.titleLarge ??
+                              const TextStyle())
+                          .copyWith(
                         fontSize: 19,
                       ),
-                ),
-              ],
+                    ),
+                  ),
+                ],
+              ),
             ),
             Icon(
               suffixIcon,

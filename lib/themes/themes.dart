@@ -22,8 +22,8 @@ class Themes {
 
   static final light = ThemeData(
     useMaterial3: true,
-    package: 'widgets_plus',
-    fontFamily: 'SegoeUI',
+    // package: 'widgets_plus',
+    fontFamily: 'DINNextLTArabicRegular',
     brightness: Brightness.light,
     primaryColorLight: WPColors.fireboxLight,
     primaryColor: WPColors.fireboxBlack,
@@ -37,8 +37,7 @@ class Themes {
     // Light Text Theme
     //
     textTheme: WPTextTheme.light.apply(
-      fontFamily: 'SegoeUI',
-      package: 'widgets_plus',
+      fontFamily: 'DINNextLTArabicRegular',
     ),
     //
     // Light Color Scheme
@@ -95,6 +94,12 @@ class Themes {
     //
     // Toggle Button Theme
     toggleButtonsTheme: WPToggleButtonsTheme.light,
+    extensions: const [
+      WPThemeGradient(
+        topColor: WPColors.appWhite,
+        bottomColor: WPColors.greyApp,
+      ),
+    ],
   );
 
 //
@@ -104,8 +109,8 @@ class Themes {
 
   static final dark = ThemeData(
     useMaterial3: true,
-    package: 'widgets_plus',
-    fontFamily: 'SegoeUI',
+    // package: 'widgets_plus',
+    fontFamily: 'DINNextLTArabicRegular',
     primaryColorLight: WPColors.appWhiteLight,
     primaryColor: WPColors.appWhite,
     primaryColorDark: WPColors.appWhiteDark,
@@ -118,8 +123,7 @@ class Themes {
     // Dark Text Theme
     //
     textTheme: WPTextTheme.dark.apply(
-      fontFamily: 'SegoeUI',
-      package: 'widgets_plus',
+      fontFamily: 'DINNextLTArabicRegular',
     ),
     //
     // Dark [colorScheme]
@@ -176,19 +180,24 @@ class Themes {
     //
     // Toggle Button Theme
     toggleButtonsTheme: WPToggleButtonsTheme.dark,
+    extensions: const [
+      WPThemeGradient(
+        topColor: WPColors.fireboxBlack,
+        bottomColor: WPColors.fireboxDark,
+      ),
+    ],
   );
 
   static final labanita = dark.copyWith(
     brightness: Brightness.light,
-    primaryColorLight: WPColors.labanitaPrimary.withOpacity(0.7),
+    primaryColorLight: WPColors.labanitaPrimary.withValues(alpha: 0.7),
     primaryColor: WPColors.labanitaPrimary,
     primaryColorDark: WPColors.labanitaPrimary,
     scaffoldBackgroundColor: WPColors.labanitaBackground,
     cardColor: WPColors.labanitaCardBackground,
     colorScheme: WPColorScheme.labanita,
     textTheme: WPTextTheme.light.apply(
-      fontFamily: 'SegoeUI',
-      package: 'widgets_plus',
+      fontFamily: 'DINNextLTArabicRegular',
       bodyColor: WPColors.labanitaText,
       displayColor: WPColors.labanitaText,
     ),

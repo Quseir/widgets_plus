@@ -46,22 +46,25 @@ class ElevatedButtonPlus extends StatelessWidget {
 
     // final disabledColor = backgroundColor!.withValues(alpha: 30);
     // final defaultDisabledColor = backgroundColor!.withValues(alpha: 30);
-    final defaultDisabledTextColor = backgroundColor!.withValues(alpha: 30);
+    final Color effectiveBg =
+        backgroundColor ?? Theme.of(context).colorScheme.primary;
+    final defaultDisabledTextColor = effectiveBg.withValues(alpha: 0.3);
 
     return SizedBox(
         width: widthStatus == ButtonWidthStatus.normal
             ? null
-            : widthStatus == ButtonWidthStatus.newSize
+            : widthStatus == ButtonWidthStatus.newSize && width != null
                 ? mediaQueryWidth * width!
                 : widthStatus == ButtonWidthStatus.infinity
                     ? double.infinity
                     : null,
         height: height ?? mediaQueryHeight * 0.06,
         child: ElevatedButton(
-          onPressed: enabled ? onPressed : null, // التعطيل هنا
+          onPressed: (enabled && !isLoading) ? onPressed : null, // التعطيل هنا
 
           style: ElevatedButton.styleFrom(
-            disabledBackgroundColor: backgroundColor!.withValues(alpha: 0.25),
+            disabledBackgroundColor:
+                disabledColor ?? effectiveBg.withValues(alpha: 0.25),
             backgroundColor: backgroundColor,
             foregroundColor: enabled
                 ? textColor
@@ -79,8 +82,7 @@ class ElevatedButtonPlus extends StatelessWidget {
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 3,
-                    // color: enabled ? textColor : disabledTextColor,
-                    color: backgroundColor,
+                    color: textColor ?? disabledTextColor ?? defaultDisabledTextColor,
                   ),
                 )
               : Text(

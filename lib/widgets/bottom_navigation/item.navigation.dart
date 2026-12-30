@@ -45,7 +45,7 @@ class ItemNavigation extends StatelessWidget {
           label,
           style: isActive
               ? Theme.of(context).textTheme.bodyMedium
-              : Theme.of(context).textTheme.bodyMedium!.copyWith(
+              : Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color:
                       Theme.of(context).primaryColor.withValues(alpha: 0.55)),
         ),

@@ -7,6 +7,7 @@ class AvatarWithName extends StatelessWidget {
     this.isStory = false,
     this.isOnline = false,
     this.isEdit = false,
+    this.isVerified = false,
     this.size = 77,
     this.storyColor = Colors.blue,
     this.storyBorderwidth = 2.5,
@@ -21,11 +22,15 @@ class AvatarWithName extends StatelessWidget {
     this.onTap,
     this.fontWeight = FontWeight.normal,
     this.imageSource = ImageSource.local, // إضافة الخاصية الجديدة
+    this.editIcon = Icons.edit,
+    this.editIconColor,
+    this.editBackgroundColor,
   });
 
   final bool isStory;
   final bool isOnline;
   final bool isEdit;
+  final bool isVerified;
   final void Function()? onTap;
   final String image;
   final double size;
@@ -40,6 +45,9 @@ class AvatarWithName extends StatelessWidget {
   final Color onlineColor;
   final TextStyle? styleName;
   final ImageSource imageSource; // مصدر الصورة
+  final IconData editIcon;
+  final Color? editIconColor;
+  final Color? editBackgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -51,12 +59,16 @@ class AvatarWithName extends StatelessWidget {
           isStory: isStory,
           isOnline: isOnline,
           isEdit: isEdit,
+          isVerified: isVerified,
           onlineColor: onlineColor,
           size: size,
           storyBorderwidth: storyBorderwidth,
           storyColor: storyColor,
           onTap: onTap,
           imageSource: imageSource, // تمرير الخاصية الجديدة
+          editIcon: editIcon,
+          editIconColor: editIconColor,
+          editBackgroundColor: editBackgroundColor,
         ),
         SizedBox(height: heightBetweenImageAndName),
         SizedBox(
@@ -65,7 +77,10 @@ class AvatarWithName extends StatelessWidget {
             onTap: onTap,
             child: Text(
               name,
-              style: Theme.of(context).textTheme.titleMedium!.merge(
+              style: (styleName ??
+                      Theme.of(context).textTheme.titleMedium ??
+                      const TextStyle())
+                  .merge(
                     TextStyle(
                       fontSize: nameSize != null
                           ? nameSize! / 100 * 19
