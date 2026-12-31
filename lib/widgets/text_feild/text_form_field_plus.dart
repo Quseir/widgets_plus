@@ -155,11 +155,16 @@ class TextFormFieldPlusState extends State<TextFormFieldPlus> {
         helperText: widget.helperText,
         // helperStyle: const TextStyle(fontSize: 16, color: Colors.green),
         // floating Label Behavior
-        floatingLabelBehavior: FloatingLabelBehavior.always,
+        floatingLabelBehavior:
+            (widget.labelEnable == true &&
+                    (widget.labelText?.isNotEmpty ?? false))
+                ? FloatingLabelBehavior.always
+                : null,
         // content Padding
         // contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 15),
 
-        label: widget.labelEnable == true
+        label: (widget.labelEnable == true &&
+                (widget.labelText?.isNotEmpty ?? false))
             ? Container(
                 margin: const EdgeInsets.only(left: 9, right: 9, bottom: 8),
                 child: Text(
