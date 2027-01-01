@@ -203,7 +203,7 @@ class ChatBubble extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                if (isMe && sendStatus == 'failed') ...[
+                if (isMe && sendStatus == 'failed' && !isVoice) ...[
                   GestureDetector(
                     onTap: onRetrySend,
                     behavior: HitTestBehavior.opaque,
@@ -707,30 +707,7 @@ class ChatBubble extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                   ],
-                  if (sendStatus == 'failed')
-                    GestureDetector(
-                      onTap: onRetrySend,
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.error_outline_rounded,
-                            size: 13,
-                            color: Color(0xFFE53935),
-                          ),
-                          SizedBox(width: 2),
-                          Text(
-                            'فشل',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: Color(0xFFE53935),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  else if (sendStatus == 'sending')
+                  if (sendStatus == 'sending')
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
