@@ -488,10 +488,15 @@ class ChatBubble extends StatelessWidget {
                                           final visibleUsers = showAvatars
                                               ? userIds.take(3).toList()
                                               : const <String>[];
-                                          final int extraCount = showAvatars
+                                           final int extraCount = showAvatars
                                               ? (userIds.length -
                                                   visibleUsers.length)
                                               : 0;
+                                          final double avatarSize =
+                                              (reactionFontSize + 2.0)
+                                                  .clamp(19.0, 22.0);
+                                          final double avatarStep =
+                                              avatarSize * 0.65;
                                           return Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 2,
@@ -509,11 +514,11 @@ class ChatBubble extends StatelessWidget {
                                                 if (showAvatars) ...[
                                                   const SizedBox(width: 4),
                                                   SizedBox(
-                                                    height: 18,
-                                                    width: 18.0 +
+                                                    height: avatarSize,
+                                                    width: avatarSize +
                                                         (visibleUsers.length -
                                                                 1) *
-                                                            12.0,
+                                                            avatarStep,
                                                     child: Stack(
                                                       clipBehavior: Clip.none,
                                                       children: [
@@ -523,11 +528,13 @@ class ChatBubble extends StatelessWidget {
                                                                     .length;
                                                             idx++)
                                                           Positioned(
-                                                            left: idx * 12.0,
+                                                            left: idx *
+                                                                avatarStep,
                                                             top: 0,
                                                             child: Container(
-                                                              width: 18,
-                                                              height: 18,
+                                                              width: avatarSize,
+                                                              height:
+                                                                  avatarSize,
                                                               decoration:
                                                                   BoxDecoration(
                                                                 shape: BoxShape
@@ -560,7 +567,9 @@ class ChatBubble extends StatelessWidget {
                                                                         hasAv &&
                                                                             !rawAv.startsWith('http');
                                                                     return ChatUserAvatar(
-                                                                      size: 16,
+                                                                      size:
+                                                                          avatarSize -
+                                                                              2.4,
                                                                       borderWidth:
                                                                           0,
                                                                       imageUrl:
