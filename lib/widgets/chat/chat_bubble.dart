@@ -18,6 +18,7 @@ class ChatBubble extends StatelessWidget {
   final bool isVoiceChatStatus;
   final String? reaction;
   final Map<String, String>? reactions;
+  final Map<String, String>? reactionAvatars;
   final Function(LongPressStartDetails)? onLongPressStart;
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
@@ -67,6 +68,7 @@ class ChatBubble extends StatelessWidget {
     this.isVoiceChatStatus = false,
     this.reaction,
     this.reactions,
+    this.reactionAvatars,
     this.onLongPressStart,
     this.onDelete,
     this.onEdit,
@@ -431,31 +433,33 @@ class ChatBubble extends StatelessWidget {
                                     final double countFontSize =
                                         (reactionFontSize - 5.5)
                                             .clamp(12.0, 14.0);
-                                    final Map<String, int> emojiCounts = {};
+                                    final Map<String, List<String>> emojiUsers =
+                                        {};
                                     if (reactions != null &&
                                         reactions!.isNotEmpty) {
-                                      for (final emoji in reactions!.values) {
-                                        final clean = emoji.trim();
+                                      for (final entry in reactions!.entries) {
+                                        final clean = entry.value.trim();
                                         if (clean.isNotEmpty) {
-                                          emojiCounts[clean] =
-                                              (emojiCounts[clean] ?? 0) + 1;
+                                          (emojiUsers[clean] ??= [])
+                                              .add(entry.key);
                                         }
                                       }
                                     }
-                                    if (emojiCounts.isEmpty &&
+                                    if (emojiUsers.isEmpty &&
                                         reaction != null &&
                                         reaction!.trim().isNotEmpty) {
-                                      emojiCounts[reaction!.trim()] = 1;
+                                      emojiUsers[reaction!.trim()] = const [];
                                     }
+                                    final Color pillBg = isDark
+                                        ? WPChatColors.darkElevatedSurface
+                                        : Colors.white;
                                     return Container(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 8,
                                         vertical: 3,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: isDark
-                                            ? WPChatColors.darkElevatedSurface
-                                            : Colors.white,
+                                        color: pillBg,
                                         borderRadius: BorderRadius.circular(16),
                                         border: isDark
                                             ? Border.all(
@@ -476,7 +480,18 @@ class ChatBubble extends StatelessWidget {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children:
-                                            emojiCounts.entries.map((entry) {
+                                            emojiUsers.entries.map((entry) {
+                                          final userIds = entry.value;
+                                          final bool showAvatars =
+                                              reactionAvatars != null &&
+                                                  userIds.isNotEmpty;
+                                          final visibleUsers = showAvatars
+                                              ? userIds.take(3).toList()
+                                              : const <String>[];
+                                          final int extraCount = showAvatars
+                                              ? (userIds.length -
+                                                  visibleUsers.length)
+                                              : 0;
                                           return Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 2,
@@ -491,10 +506,100 @@ class ChatBubble extends StatelessWidget {
                                                     height: 1.15,
                                                   ),
                                                 ),
-                                                if (entry.value > 1) ...[
+                                                if (showAvatars) ...[
+                                                  const SizedBox(width: 4),
+                                                  SizedBox(
+                                                    height: 18,
+                                                    width: 18.0 +
+                                                        (visibleUsers.length -
+                                                                1) *
+                                                            12.0,
+                                                    child: Stack(
+                                                      clipBehavior: Clip.none,
+                                                      children: [
+                                                        for (int idx = 0;
+                                                            idx <
+                                                                visibleUsers
+                                                                    .length;
+                                                            idx++)
+                                                          Positioned(
+                                                            left: idx * 12.0,
+                                                            top: 0,
+                                                            child: Container(
+                                                              width: 18,
+                                                              height: 18,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                shape: BoxShape
+                                                                    .circle,
+                                                                border: Border
+                                                                    .all(
+                                                                  color: pillBg,
+                                                                  width: 1.2,
+                                                                ),
+                                                              ),
+                                                              child: ClipOval(
+                                                                child:
+                                                                    Builder(
+                                                                  builder: (_) {
+                                                                    final uid =
+                                                                        visibleUsers[
+                                                                            idx];
+                                                                    final rawAv =
+                                                                        (reactionAvatars![uid] ??
+                                                                                (uid == '0'
+                                                                                    ? host.adminAvatar
+                                                                                    : ''))
+                                                                            .trim();
+                                                                    final bool
+                                                                        hasAv =
+                                                                        rawAv
+                                                                            .isNotEmpty;
+                                                                    final bool
+                                                                        isAsset =
+                                                                        hasAv &&
+                                                                            !rawAv.startsWith('http');
+                                                                    return ChatUserAvatar(
+                                                                      size: 16,
+                                                                      borderWidth:
+                                                                          0,
+                                                                      imageUrl:
+                                                                          (hasAv && !isAsset)
+                                                                              ? rawAv
+                                                                              : null,
+                                                                      assetPath:
+                                                                          (hasAv && isAsset)
+                                                                              ? rawAv
+                                                                              : null,
+                                                                    );
+                                                                  },
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  if (extraCount > 0) ...[
+                                                    const SizedBox(width: 2),
+                                                    Text(
+                                                      '+$extraCount',
+                                                      style: TextStyle(
+                                                        fontSize: countFontSize,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: isDark
+                                                            ? WPChatColors
+                                                                .darkTextPrimary
+                                                            : Colors.black87,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ] else if (userIds.length >
+                                                    1) ...[
                                                   const SizedBox(width: 2),
                                                   Text(
-                                                    '${entry.value}',
+                                                    '${userIds.length}',
                                                     style: TextStyle(
                                                       fontSize: countFontSize,
                                                       fontWeight:
